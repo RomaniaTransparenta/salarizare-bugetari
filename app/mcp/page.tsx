@@ -183,7 +183,7 @@ export default function McpPage() {
               </span>
               <span>
                 <strong>Add</strong>. Apoi într-o conversație nouă, în Search & Tools,
-                vei vedea cele 5 tool-uri disponibile.
+                vei vedea cele 6 tool-uri disponibile.
               </span>
             </li>
           </ol>

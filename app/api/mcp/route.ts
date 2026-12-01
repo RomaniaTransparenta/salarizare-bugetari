@@ -5,7 +5,7 @@ import {
   ListToolsRequestSchema,
 } from "@modelcontextprotocol/sdk/types.js";
 import { zodToJsonSchema } from "zod-to-json-schema";
-import { TOOL_DEFINITIONS } from "@/lib/tools";
+import { MCP_INSTRUCTIUNI, TOOL_DEFINITIONS } from "@/lib/tools";
 import { rateLimit, getClientIp } from "@/lib/rate-limit";
 import { baseUrl, oauthEnabled, verifyJwt } from "@/lib/oauth";
 
@@ -38,8 +38,10 @@ function buildServer() {
   server.setRequestHandler(ListToolsRequestSchema, async () => ({
     tools: TOOL_DEFINITIONS.map((t) => ({
       name: t.name,
+      title: t.title,
       description: t.description,
       inputSchema: zodToJsonSchema(t.schema as any, { target: "openApi3" }) as any,
+      annotations: { title: t.title, ...t.annotations },
     })),
   }));
 
@@ -104,7 +106,8 @@ async function handleRpc(body: any): Promise<any> {
           result: {
             protocolVersion: "2025-06-18",
             capabilities: { tools: {} },
-            serverInfo: { name: "salarizare-bugetari-ro", version: "1.0.0" },
+            serverInfo: { name: "salarizare-bugetari-ro", title: "Salarizare bugetari", version: "1.0.0" },
+            instructions: MCP_INSTRUCTIUNI,
           },
         });
         continue;
@@ -267,7 +270,9 @@ export async function GET(req: NextRequest) {
     documentation: `${baseUrl(req)}/mcp`,
     tools: TOOL_DEFINITIONS.map((t) => ({
       name: t.name,
+      title: t.title,
       description: t.description,
+      annotations: t.annotations,
     })),
     usage:
       "Send JSON-RPC requests via POST to this endpoint. Compatible with MCP clients (Claude.ai connector, mcp-cli, etc.)",

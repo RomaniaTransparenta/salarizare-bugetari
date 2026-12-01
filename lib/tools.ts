@@ -76,7 +76,7 @@ export const calculateSalarySchema = z.object({
     .enum(["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"])
     .optional()
     .describe(
-      "Anexa funcției (din search_function). Contează pentru gradații: Anexa VI folosește cele 7 gradații de 3% (Anexa VI art. 4), celelalte cele 6 gradații din art. 13. Lipsă → Anexa VI dacă e dat soldaGradCoef, altfel regimul general.",
+      "Anexa funcției. Contează pentru gradații: Anexa VI folosește cele 7 gradații de 3% (Anexa VI art. 4), celelalte cele 6 gradații din art. 13. Lipsă → Anexa VI dacă e dat soldaGradCoef, altfel regimul general.",
     ),
   valoareReferinta: z
     .number()
@@ -88,7 +88,7 @@ export const calculateSalarySchema = z.object({
     .boolean()
     .default(false)
     .describe(
-      "True DOAR pentru funcții unde gradația e deja inclusă: funcții de conducere, Anexa V (justiție — indemnizație de încadrare) și Anexa IX (demnitate publică). Pentru execuție (inclusiv învățământ și sănătate) lasă FALSE — coeficientul din anexă e la gradația 0 (art. 13 alin. 2), iar gradațiile de vechime în muncă se aplică pe deasupra. Câmpul vechime din grila de învățământ/sănătate e vechimea în specialitate care alege coeficientul, NU vechimea în muncă din art. 13"
+      "True pentru funcțiile la care gradația e deja inclusă în coeficient: funcțiile de conducere, Anexa V (justiție — indemnizație de încadrare) și Anexa IX (demnitate publică). False pentru funcțiile de execuție, inclusiv în învățământ și sănătate: coeficientul din anexă e la gradația 0 (art. 13 alin. 2), iar gradațiile de vechime în muncă se aplică peste el. Câmpul vechime din grila de învățământ/sănătate e vechimea în specialitate care alege coeficientul, NU vechimea în muncă din art. 13"
     ),
   sporuri: z
     .array(
@@ -124,7 +124,7 @@ export const calculateSalarySchema = z.object({
     .number()
     .optional()
     .describe(
-      "DOAR Anexa VI (militari/poliție/penitenciare): coeficientul soldei de grad / salariului gradului profesional (cap. I.2). Grila depinde de variantă: 25 mai 0.1 (soldat) … 1.0 (mareșal); 17 iulie și 20 august 0.40 (soldat) … 1.10 (mareșal) — vezi list_variante. Solda lunară = soldă de funcție (coeficient de mai sus, cu gradații) + soldă de grad (acest coef × val. ref., FĂRĂ gradații — art. 2 alin. 2, art. 4 alin. 3, art. 6 alin. 4). Omite pentru celelalte anexe.",
+      "DOAR Anexa VI (militari/poliție/penitenciare): coeficientul soldei de grad / salariului gradului profesional (cap. I.2). Grila depinde de variantă: 25 mai 0.1 (soldat) … 1.0 (mareșal); 17 iulie și 20 august 0.40 (soldat) … 1.10 (mareșal). Solda lunară = soldă de funcție (coeficient de mai sus, cu gradații) + soldă de grad (acest coef × val. ref., FĂRĂ gradații — art. 2 alin. 2, art. 4 alin. 3, art. 6 alin. 4). Nu se aplică celorlalte anexe.",
     ),
   persoaneInIntretinere: z
     .number()
@@ -345,7 +345,7 @@ export function getLawArticle(input: z.infer<typeof getLawArticleSchema>) {
     "Articol nedocumentat în rezumat.";
   return {
     avertisment:
-      "Pentru textul integral al articolului, descarcă proiectul oficial. Acest tool oferă doar rezumate cheie. Numerotarea articolelor finale diferă între variante (vezi list_variante).",
+      "Acesta e doar un rezumat; textul integral e în proiectul oficial (descarcaProiect). Numerotarea articolelor finale diferă între variante.",
     varianta: variant.id,
     descarcaProiect: variant.surse[0]?.url,
     articol: input.numar,
@@ -400,9 +400,33 @@ const LAW_SUMMARIES_BY_VARIANT: Record<VariantaId, Record<number, string>> = {
 
 /* ============ JSON Schema for OpenAI-style tool calling ============ */
 
+/**
+ * Adnotările MCP: toate uneltele sunt funcții pure peste datele proiectului de lege (fără scrieri, fără apeluri
+ * spre alte servicii), deci același apel dă mereu același rezultat.
+ */
+export const DOAR_CITIRE = {
+  readOnlyHint: true,
+  destructiveHint: false,
+  idempotentHint: true,
+  openWorldHint: false,
+} as const;
+
+/**
+ * Instrucțiunile serverului MCP (răspunsul la initialize). Aici stă ghidajul pentru model: ordinea apelurilor și
+ * parametrii care depind de anexă. Descrierile uneltelor spun doar ce face fiecare și ce întoarce.
+ */
+export const MCP_INSTRUCTIUNI =
+  "Calculatorul de salarii pentru personalul bugetar pe proiectul legii salarizării (MMFTSS, 2026), cu cele trei variante oficiale ale proiectului (25 mai, 17 iulie și 20 august 2026). " +
+  "Proiectul nu este lege în vigoare: rezultatele sunt estimări pe textul proiectului, spune asta când dai o cifră. " +
+  "Pentru un calcul, caută întâi funcția cu search_function: coeficientul și anexa pe care le întoarce sunt parametrii pentru calculate_salary. " +
+  "La funcțiile de conducere, la Anexa V și la Anexa IX trimite coefIncludeVechime=true. La Anexa VI (militari, poliție, penitenciare) trimite anexa VI și, pentru solda de grad, soldaGradCoef; grila soldelor de grad pe variante e în list_variante. " +
+  "Fără parametrul varianta se folosește ultimul text oficial; diferențele dintre variante le dă list_variante, iar numerotarea articolelor pe variantă o dă get_law_article.";
+
 export const TOOL_DEFINITIONS = [
   {
     name: "search_function",
+    title: "Caută o funcție bugetară",
+    annotations: DOAR_CITIRE,
     description:
       "Caută o funcție bugetară în datasetul legii (2.627 / 2.809 / 3.000 de funcții, în funcție de varianta proiectului: 25 mai / 17 iulie / 20 august 2026). Returnează numele funcției, coeficientul, anexa și detalii (grad, studii, vechime, treaptă de populație, coeficienți eșalonați pentru demnitari).",
     schema: searchFunctionSchema,
@@ -410,13 +434,17 @@ export const TOOL_DEFINITIONS = [
   },
   {
     name: "calculate_salary",
+    title: "Calculează salariul brut și net",
+    annotations: DOAR_CITIRE,
     description:
-      "Calculează salariul brut și net pentru o funcție, dat coeficientul. Aplică gradații de vechime, sporuri configurabile, deduce impozitele (CAS 25%, CASS 10%, impozit pe venit 10%). Valoarea de referință implicită depinde de variantă (4100 lei la 25 mai/17 iulie, 4000 lei la 20 august). Pentru funcții de conducere, Anexa V și Anexa IX setează coefIncludeVechime=true; pentru Anexa VI trimite anexa=\"VI\" (7 gradații de 3%).",
+      "Calculează salariul brut și net pentru o funcție, dat coeficientul. Aplică gradațiile de vechime și sporurile, apoi CAS 25%, CASS 10%, impozitul pe venit 10% și deducerea personală. Valoarea de referință implicită depinde de variantă (4100 lei la 25 mai și 17 iulie, 4000 lei la 20 august). Cu coefIncludeVechime=true gradația nu se mai adaugă (coeficientul o conține deja, ca la funcțiile de conducere, Anexa V și Anexa IX); cu anexa VI se aplică cele 7 gradații de 3% ale militarilor și polițiștilor.",
     schema: calculateSalarySchema,
     handler: calculateSalary,
   },
   {
     name: "list_anexe",
+    title: "Anexele legii salarizării",
+    annotations: DOAR_CITIRE,
     description:
       "Listează cele 9 anexe (familii ocupaționale) din lege cu numărul de funcții din fiecare, pentru varianta aleasă a proiectului.",
     schema: listAnexeSchema,
@@ -424,6 +452,8 @@ export const TOOL_DEFINITIONS = [
   },
   {
     name: "list_variante",
+    title: "Variantele proiectului de lege",
+    annotations: DOAR_CITIRE,
     description:
       "Listează cele trei variante oficiale ale proiectului de lege (25 mai, 17 iulie, 20 august 2026): valoarea de referință, data intrării în vigoare, referința diferenței tranzitorii, grila soldelor de grad, ce s-a schimbat și ce NU este modelat. Proiectul nu a fost adoptat (26 august 2026).",
     schema: z.object({}),
@@ -431,6 +461,8 @@ export const TOOL_DEFINITIONS = [
   },
   {
     name: "get_gradatii_table",
+    title: "Tabelul gradațiilor de vechime",
+    annotations: DOAR_CITIRE,
     description:
       "Returnează tabelul cu cele 6 gradații de vechime din art. 13 și, separat, cele 7 gradații de 3% ale militarilor/polițiștilor (Anexa VI art. 4) — identice în toate variantele.",
     schema: z.object({}),
@@ -438,6 +470,8 @@ export const TOOL_DEFINITIONS = [
   },
   {
     name: "get_law_article",
+    title: "Rezumatul unui articol din lege",
+    annotations: DOAR_CITIRE,
     description:
       "Returnează un rezumat al unui articol din proiectul de lege MMFTSS (1-41), pentru varianta aleasă (numerotarea articolelor finale diferă: intrarea în vigoare e art. 35 la 25 mai, art. 36 la 17 iulie, art. 38 la 20 august).",
     schema: getLawArticleSchema,
