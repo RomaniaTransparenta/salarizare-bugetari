@@ -22,8 +22,10 @@ import { ghid as salariuMedicPrimar } from "./salariu-medic-primar";
 import { ghid as salariuBibliotecar } from "./salariu-bibliotecar";
 import { ghid as salariuJudecator } from "./salariu-judecator";
 import { ghid as salariuMilitar } from "./salariu-militar";
+import { ghid as salariuInfirmiera } from "./salariu-infirmiera";
 
 const FABRICI: readonly (() => Ghid)[] = [
+  salariuInfirmiera,
   salariuMilitar,
   salariuJudecator,
   salariuBibliotecar,
