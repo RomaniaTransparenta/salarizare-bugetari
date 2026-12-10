@@ -40,10 +40,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   };
 }
 
+/** ghidurile publicate de la 4.12.2026 sunt semnate de redacție, cu legătură spre pagina „Despre”; cele vechi rămân neschimbate */
+const REDACTIA = { "@type": "Organization", name: "Redacția România Transparentă", url: "https://romaniatransparenta.eu/despre/" };
+
 export default async function GhidPage({ params }: { params: Promise<{ slug: string }> }) {
   const g = ghidDupaSlug((await params).slug);
   if (!g) notFound();
   const url = `${SITE_URL}/ghiduri/${g.slug}`;
+  const autor = g.publicat >= "2026-12-04" ? REDACTIA : RT_ORGANIZATIE;
   const h2 = titluriH2(g.corp);
   const altele = ghiduri().filter((x) => x.slug !== g.slug).slice(0, 4);
   const cale: [string, string][] = [
@@ -72,7 +76,7 @@ export default async function GhidPage({ params }: { params: Promise<{ slug: str
               url,
               mainEntityOfPage: url,
               image: OG_IMAGE,
-              author: RT_ORGANIZATIE,
+              author: autor,
               publisher: RT_ORGANIZATIE,
               isPartOf: { "@type": "Blog", "@id": `${SITE_URL}/ghiduri#blog` },
               breadcrumb: { "@id": `${url}#breadcrumb` },
@@ -105,7 +109,7 @@ export default async function GhidPage({ params }: { params: Promise<{ slug: str
         <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-brand-700">{g.categorie}</p>
         <h1 className="mt-1 text-2xl md:text-4xl font-bold tracking-tight text-slate-900">{g.titlu}</h1>
         <p className="mt-2 text-sm text-slate-500">
-          de <a href={RT_ORGANIZATIE.url} rel="author" className="underline-offset-2 hover:underline">{RT_ORGANIZATIE.name}</a> · Publicat pe <time dateTime={g.publicat}>{dataLunga(g.publicat)}</time>
+          de <a href={autor.url} rel="author" className="underline-offset-2 hover:underline">{autor.name}</a> · Publicat pe <time dateTime={g.publicat}>{dataLunga(g.publicat)}</time>
           {g.actualizat !== g.publicat && (
             <>
               {" "}· actualizat pe <time dateTime={g.actualizat}>{dataLunga(g.actualizat)}</time>

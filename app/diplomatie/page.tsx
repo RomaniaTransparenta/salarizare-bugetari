@@ -61,6 +61,13 @@ export default function DiplomatiePage() {
       </header>
 
       <section className="mx-auto max-w-3xl px-4 py-8 space-y-6">
+        <p className="text-sm text-slate-600">
+          Cauți coeficienții funcțiilor de la o ambasadă? Vezi ghidul{" "}
+          <Link href="/ghiduri/salariu-lucrator-ambasada" className="text-brand-700 underline underline-offset-2">
+            salariu lucrător ambasada României
+          </Link>
+          , cu coeficienții pe funcții în proiectul noii legi.
+        </p>
         {/* Avertisment cheie */}
         <div className="flex items-start gap-3 rounded-2xl border-2 border-amber-300 bg-amber-50 px-5 py-4 text-sm text-amber-900">
           <AlertTriangle className="shrink-0 w-5 h-5 text-amber-600 mt-0.5" />
