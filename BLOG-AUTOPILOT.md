@@ -302,3 +302,4 @@ Ultima linie a răspunsului, mereu: `PUBLICAT: https://romaniatransparenta.eu/re
 | 2026-11-27 | salariu-militar | salariu militar noua lege |
 | 2026-12-01 | salariu-infirmiera | salariu infirmiera noua lege |
 | 2026-12-04 | spor-de-vechime-bugetari | spor de vechime bugetari |
+| 2026-12-11 | actualizare: link din calculator (/) spre salariu-medic-primar | salariu medic primar |

@@ -121,6 +121,13 @@ export default function HomePage() {
             {" · "}
             <Link href="/widget" className="text-brand-700 underline underline-offset-2">Pune calculatorul pe site-ul tău</Link>
           </p>
+          <p className="mt-2 text-sm text-slate-600">
+            Lucrezi în sănătate? Vezi ghidul{" "}
+            <Link href="/ghiduri/salariu-medic-primar" className="text-brand-700 underline underline-offset-2">
+              salariu medic primar
+            </Link>
+            : cât ar fi în proiectul noii legi, cu net.
+          </p>
           <ul className="mt-4 grid gap-x-4 gap-y-1 sm:grid-cols-2 lg:grid-cols-3 text-sm">
             {GRILE.map((g) => (
               <li key={g.slug}>
