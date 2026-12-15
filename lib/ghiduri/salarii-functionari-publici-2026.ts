@@ -94,8 +94,8 @@ Un exemplu pas cu pas, pentru funcția de consilier, grad superior, cu studii su
 
 Regulile de calcul, pe larg, sunt în [ghidul despre salariul de bază](/ghiduri/cum-se-calculeaza-salariul-de-baza). Calculul pe funcția ta îl faci în [calculatorul de salarii](/).
 
-## Cât diferă salariul în administrația locală, pe trepte de populație?
-În administrația locală (capitolul CI A 3 din Anexa VIII) coeficienții depind de mărimea unității administrativ-teritoriale. Varianta din 20 august are 5 trepte de populație, nu 4. Tabelul arată funcția de consilier, grad superior (studii superioare), și funcția de referent debutant (studii medii); fiecare grad are în grilă două valori de coeficient, așa că arătăm intervalul dintre ele:
+## Cum arată grila de salarizare în administrația publică locală în 2026?
+Grila administrației publice locale e capitolul CI A 3 din Anexa VIII a proiectului: aceeași funcție are alt coeficient după mărimea unității administrativ-teritoriale, pe ${TREPTE.length} trepte de populație în varianta din 20 august. Pentru consilierul superior, salariul de bază ar fi între ${lei(local[0]!.consilier.min)} lei (sub 10.000 de locuitori) și ${lei(local[local.length - 1]!.consilier.max)} lei brut (peste 200.000 de locuitori). Pe legea în vigoare în 2026 (153/2017) salariile se plătesc după alte grile, necuprinse în acest ghid. Coeficienții depind de mărimea unității administrativ-teritoriale. Varianta din 20 august are 5 trepte de populație, nu 4. Tabelul arată funcția de consilier, grad superior (studii superioare), și funcția de referent debutant (studii medii); fiecare grad are în grilă două valori de coeficient, așa că arătăm intervalul dintre ele:
 
 | Unitatea administrativ-teritorială | Coeficient, consilier superior | Salariu de bază, consilier superior (lei brut) | Salariu de bază, referent debutant (lei brut) |
 |---|---|---|---|
@@ -123,7 +123,7 @@ Dacă salariul de bază din grilă iese sub salariul minim brut pe țară (${lei
 
 > Atenție: legea nu a fost adoptată. Pe 26 august 2026 partidele au anunțat că nu au ajuns la consens și s-au angajat să adopte legea până la sfârșitul anului. Salariile de mai sus sunt calcule din proiect, nu salarii garantate.
 
-Actualizat la 3 noiembrie 2026.`;
+Actualizat la 15 decembrie 2026.`;
 
   return {
     slug: "salarii-functionari-publici-2026",
@@ -140,7 +140,7 @@ Actualizat la 3 noiembrie 2026.`;
       "Legea nu a fost adoptată; în 2026 salariile se plătesc pe Legea 153/2017.",
     ],
     publicat: "2026-11-03",
-    actualizat: "2026-11-03",
+    actualizat: "2026-12-15",
     corp,
     faq: [
       {
@@ -152,8 +152,8 @@ Actualizat la 3 noiembrie 2026.`;
         a: `Coeficientul funcției din Anexa VIII se înmulțește cu valoarea de referință (${lei(VR)} lei) și se rotunjește în sus la leu. Se adaugă gradațiile pentru vechime, apoi sporurile; din brut se scad contribuțiile și impozitul.`,
       },
       {
-        q: "Unde găsesc grila de salarizare a funcționarilor publici?",
-        a: "În Anexa VIII, administrație, pe pagina grilelor a calculatorului: coeficienții pe funcții, grade și trepte de populație, în toate cele trei variante ale proiectului.",
+        q: "Unde găsesc grila de salarizare a administrației publice locale pe 2026?",
+        a: "În Anexa VIII, administrație (capitolul CI A 3 pentru administrația locală), pe pagina grilelor a calculatorului: coeficienții pe funcții, grade și trepte de populație, în toate cele trei variante ale proiectului.",
       },
       {
         q: "Cât diferă salariul între o comună și un oraș mare?",
