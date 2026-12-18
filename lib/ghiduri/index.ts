@@ -9,6 +9,7 @@ import { ghid as salariulDeBaza } from "./cum-se-calculeaza-salariul-de-baza";
 import { ghid as salariuProfesor } from "./salariu-profesor-noua-lege";
 import { ghid as salariuProfesorDebutant } from "./salariu-profesor-debutant";
 import { ghid as salariuEducatoare } from "./salariu-educatoare-noua-lege";
+import { ghid as salariuInvatator } from "./salariu-invatator";
 import { ghid as salariuUniversitar } from "./salariu-cadre-didactice-universitare";
 import { ghid as salariuCercetator } from "./salariu-cercetator-stiintific";
 import { ghid as legeaSalarizarii } from "./legea-salarizarii-2026-cele-trei-variante";
@@ -42,6 +43,7 @@ const FABRICI: readonly (() => Ghid)[] = [
   salariuCercetator,
   salariuUniversitar,
   salariuEducatoare,
+  salariuInvatator,
   salariuProfesorDebutant,
   salariuProfesor,
   salariuAsistentMedical,

@@ -304,3 +304,4 @@ Ultima linie a răspunsului, mereu: `PUBLICAT: https://romaniatransparenta.eu/re
 | 2026-12-04 | spor-de-vechime-bugetari | spor de vechime bugetari |
 | 2026-12-11 | actualizare: link din calculator (/) spre salariu-medic-primar | salariu medic primar |
 | 2026-12-15 | actualizare: grila administrației publice locale în salarii-functionari-publici-2026 | grila salarizare administratie publica locala 2026 |
+| 2026-12-18 | salariu-invatator | salariu invatator |
