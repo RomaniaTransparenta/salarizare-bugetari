@@ -230,7 +230,7 @@ git -c user.name="$(git log -1 --format=%an origin/HEAD 2>/dev/null || git log -
 Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>"
 git fetch -q origin
 git rebase origin/master    # dacă a avansat: reia tsc + build
-git push origin HEAD:master || git -c credential.helper= -c credential.helper='!gh auth git-credential' push https://github.com/Jamaalx/salarizare-bugetari.git HEAD:master
+git push origin HEAD:master || git -c credential.helper= -c credential.helper='!gh auth git-credential' push https://github.com/RomaniaTransparenta/salarizare-bugetari.git HEAD:master
 ```
 
 Push-ul pe `master` pornește singur deploy-ul Coolify (app 16, uuid `t12zhypplu3blercoor81t1k`).

@@ -1,6 +1,6 @@
 # Calculator Salariu Bugetari — Proiect Lege MMFTSS 2026
 
-[![CI](https://github.com/Jamaalx/salarizare-bugetari/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/Jamaalx/salarizare-bugetari/actions/workflows/ci.yml)
+[![CI](https://github.com/RomaniaTransparenta/salarizare-bugetari/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/RomaniaTransparenta/salarizare-bugetari/actions/workflows/ci.yml)
 [![Live](https://img.shields.io/badge/live-romaniatransparenta.eu%2Fregistre%2Fsalarii-2ea44f)](https://romaniatransparenta.eu/registre/salarii/)
 [![Licență MIT](https://img.shields.io/badge/licen%C8%9B%C4%83-MIT-blue)](LICENSE)
 
@@ -175,7 +175,7 @@ Setul din 25 mai (`data/coefficients.min.json`) este cel importat inițial și e
 
 ## Contribuții
 
-- **Bug-uri și sugestii**: deschide un [Issue](https://github.com/Jamaalx/salarizare-bugetari/issues). Include varianta proiectului, funcția/anexa, valorile introduse și rezultatul așteptat vs. cel obținut.
+- **Bug-uri și sugestii**: deschide un [Issue](https://github.com/RomaniaTransparenta/salarizare-bugetari/issues). Include varianta proiectului, funcția/anexa, valorile introduse și rezultatul așteptat vs. cel obținut.
 - **Corecții la coeficienți, sporuri sau formule**: obligatoriu cu trimitere la **varianta, anexa, capitolul și articolul** din proiectul de lege (sau la Excel-ul oficial) care susține corecția. Fără sursă citată, modificările de date/calcul nu se acceptă — instrumentul e folosit în discuții cu miză reală.
 - Pentru cod: PR-urile trebuie să treacă `npm run lint`, `npm run build` și `npm run verify:variants` (CI-ul le rulează automat). Nu modifica `lib/tax.ts` sau `data/**/*.json` în același PR cu schimbări de UI.
 

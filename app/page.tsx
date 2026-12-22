@@ -257,7 +257,7 @@ export default function HomePage() {
             <Heart className="w-3 h-3 inline text-rt-red fill-rt-red" />
             pentru bugetarii din România · Open-source ·{" "}
             <a
-              href="https://github.com/Jamaalx/salarizare-bugetari"
+              href="https://github.com/RomaniaTransparenta/salarizare-bugetari"
               target="_blank"
               rel="noopener noreferrer"
               className="text-white underline underline-offset-2 hover:text-rt-yellow"
