@@ -21,6 +21,10 @@ Fiecare regulă verificată pe sursa oficială; tabelul complet în `docs/verifi
 - Fără secret de rezervă public: fără `OAUTH_SIGNING_SECRET` (min. 32 caractere) OAuth e dezactivat cu 503 și mesaj clar, iar `/api/mcp` rămâne public.
 - `/api/mcp` verifică token-urile Bearer trimise (semnătură, expirare, tip); cererile fără token merg anonim, ca înainte.
 
+### Mentenanță (22 decembrie 2026)
+- Dependențe: `@modelcontextprotocol/sdk` 1.32.3, `hono` 4.13.28, `lucide-react` 1.94.0, `postcss` 8.5.35, `autoprefixer` 10.7.1; 0 vulnerabilități la `npm audit`. Nicio formulă, coeficient sau sumă nu s-a schimbat.
+- CI: testele de calcul și cele MCP (`npm test`) rulează la fiecare push și PR; până acum rulau doar local.
+
 ### Mentenanță (24 septembrie 2026)
 - Dependențe: `npm audit fix` (browserslist — high, qs, baseline-browser-mapping, postcss-selector-parser) → 0 vulnerabilități; actualizări patch/minor fără schimbări de major (Next.js 15.5.26, React 19.3, TypeScript 5.9, Tailwind 3.4.19, lucide-react 1.48). Nicio formulă, coeficient sau sumă nu s-a schimbat.
 - `/api/chat`, `/api/mcp`: limita pe IP folosește întâi `cf-connecting-ip` (primul element din `X-Forwarded-For` putea fi falsificat de client și ocolea limita).

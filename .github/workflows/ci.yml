@@ -39,6 +39,9 @@ jobs:
       - name: Install (npm ci)
         run: npm ci
 
+      - name: Teste
+        run: npm test
+
       - name: Lint
         run: npm run lint
 
