@@ -44,9 +44,8 @@ const ANTET_REZERVA = `<header class="rt-bar"><div class="rt-bar__inner">
 <div class="rt-bar__mpanel">${leg("")}<a href="${RT}/#implica-te" class="rt-btn rt-btn--primary">Implică-te</a></div></details>
 </div></header>`;
 
-/** subsolul de rezervă: creditul ZEDZEN (pe site e în subsolul site-ului) */
-const SUBSOL_REZERVA = `<footer class="sl-subsol"><p>Un registru <a href="${RT}/">România Transparentă</a></p>
-<p>Design, cod, funcționalități &amp; hosting: <a href="https://zed-zen.com" target="_blank" rel="noopener" title="ZEDZEN — web design, dezvoltare &amp; hosting">ZEDZEN</a></p></footer>`;
+/** subsolul de rezervă, când pagina nu trece prin nginx-ul site-ului */
+const SUBSOL_REZERVA = `<footer class="sl-subsol"><p>Un registru <a href="${RT}/">România Transparentă</a></p></footer>`;
 
 /** la începutul lui <body>: foile de stil ale site-ului (head.html) + antetul */
 export const SHELL_ANTET = include("head.html") + cuRezerva("antet.html", ANTET_REZERVA);
