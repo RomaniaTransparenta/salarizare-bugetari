@@ -1728,23 +1728,6 @@ function StepRezultat({
         <ExplicatiiFunctie e={functie} variantaId={variant.id} />
       </header>
 
-      <div className="flex items-start gap-3 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-900">
-        <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-rose-600" strokeWidth={2} aria-hidden="true" />
-        <p>
-          <strong>Nu e salariul de azi.</strong> E o estimare după un proiect de lege neadoptat. Ca să
-          verifici salariul de azi, uită-te în lista de salarii a instituției tale, făcută după {LEGEA_DE_AZI}.{" "}
-          <a
-            href={STADIU_SURSE.listaObligatorie.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="underline underline-offset-2"
-          >
-            Instituția trebuie s-o publice
-          </a>
-          .
-        </p>
-      </div>
-
       <div className="grid sm:grid-cols-3 gap-3">
         <BigCard
           label={areSoldaGrad ? "Salariu de bază (soldă lunară)" : "Salariu de bază"}
@@ -1768,6 +1751,27 @@ function StepRezultat({
           sub="după pensie, sănătate și impozit"
           highlight
         />
+      </div>
+
+      <div className="flex items-start gap-3 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-900">
+        <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-rose-600" strokeWidth={2} aria-hidden="true" />
+        <div>
+          <p>
+            <strong>Nu e salariul de azi.</strong> E o estimare după un proiect de lege neadoptat.
+          </p>
+          <details>
+            <summary className="inline-flex min-h-[44px] cursor-pointer items-center font-medium underline underline-offset-2 sm:min-h-[32px]">
+              Cum verific salariul de azi
+            </summary>
+            <p>
+              Uită-te în lista de salarii a instituției tale, făcută după {LEGEA_DE_AZI}.{" "}
+              <a href={STADIU_SURSE.listaObligatorie.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
+                Instituția trebuie s-o publice
+              </a>
+              .
+            </p>
+          </details>
+        </div>
       </div>
 
       {skipGradatii && (
@@ -2063,24 +2067,23 @@ function BigCard({
   return (
     <div
       className={
-        "rounded-2xl border-2 p-4 " +
+        /* pe telefon: numele la stânga, suma la dreapta, ca toate trei să se vadă deodată */
+        "grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 rounded-2xl border-2 px-4 py-3 sm:block sm:p-4 " +
         (highlight
           ? "bg-gradient-to-br from-emerald-50 to-emerald-100 border-emerald-300"
           : "bg-white border-slate-200")
       }
     >
-      <p className="text-[10px] uppercase tracking-wider text-slate-500 font-bold">
-        {label}
-      </p>
+      <p className="text-sm font-bold text-slate-700">{label}</p>
       <p
         className={
-          "mt-1 text-2xl md:text-3xl font-bold tabular-nums " +
+          "row-span-2 whitespace-nowrap text-2xl font-bold tabular-nums sm:mt-1 md:text-3xl " +
           (highlight ? "text-emerald-700" : "text-slate-900")
         }
       >
         {value}
       </p>
-      {sub && <p className="mt-1 text-[11px] text-slate-500">{sub}</p>}
+      {sub && <p className="mt-0.5 text-xs text-slate-600">{sub}</p>}
     </div>
   );
 }

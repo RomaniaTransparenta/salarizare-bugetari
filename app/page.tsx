@@ -47,9 +47,9 @@ export default function HomePage() {
       <BannerNeadoptat />
 
       <section className="rt-hero relative overflow-hidden bg-rt-navy text-white">
-        <div className="relative mx-auto max-w-6xl px-4 py-8 md:py-14">
+        <div className="relative mx-auto max-w-6xl px-4 py-4 md:py-8">
           {/* firimiturile site-ului (antetul pus prin SSI nu le are), ca pe celelalte registre */}
-          <nav aria-label="Firul paginii" className="mb-5 text-sm">
+          <nav aria-label="Firul paginii" className="mb-2 text-sm md:mb-4">
             <ol className="flex flex-wrap items-center gap-1.5">
               <li className="flex items-center">
                 <a
@@ -65,19 +65,22 @@ export default function HomePage() {
               </li>
             </ol>
           </nav>
-          <h1 className="text-3xl md:text-5xl font-black tracking-[-0.015em] leading-[1.05]">
+          <h1 className="text-2xl md:text-[2.5rem] font-black tracking-[-0.015em] leading-[1.1]">
             Calculator de salarii pentru bugetari
           </h1>
           <p className="mt-2 max-w-2xl text-sm md:text-base text-white/90 leading-relaxed">
             Afli cât ai câștiga după proiectul noii legi a salarizării, dacă ar fi adoptat așa cum e
             scris. Pornim de la varianta din {implicita.eticheta}. Poți alege și alta.
           </p>
-          <div className="mt-4 flex max-w-2xl items-start gap-3 rounded-2xl bg-white p-4 text-slate-800">
-            <CircleHelp className="mt-0.5 h-5 w-5 shrink-0 text-rt-navy" strokeWidth={2} aria-hidden="true" />
-            <div className="text-sm leading-relaxed">
+          <details className="group mt-3 max-w-2xl rounded-2xl bg-white text-sm leading-relaxed text-slate-800">
+            <summary className="flex min-h-[48px] cursor-pointer list-none items-center gap-3 px-4 py-2 [&::-webkit-details-marker]:hidden">
+              <CircleHelp className="h-5 w-5 shrink-0 text-rt-navy" strokeWidth={2} aria-hidden="true" />
+              <strong className="flex-1 text-slate-900">E corect salariul tău de azi?</strong>
+              <ChevronRight className="h-5 w-5 shrink-0 text-rt-navy group-open:rotate-90" aria-hidden="true" />
+            </summary>
+            <div className="border-t border-slate-200 px-4 py-3">
               <p>
-                <strong className="text-slate-900">E corect salariul tău de azi?</strong> Calculatorul nu poate
-                răspunde. Azi salariile se plătesc pe {LEGEA_DE_AZI}, iar grila ei nu e aici.
+                Calculatorul nu poate răspunde. Azi salariile se plătesc pe {LEGEA_DE_AZI}, iar grila ei nu e aici.
               </p>
               <p className="mt-1.5">
                 Caută-ți funcția în lista de salarii a instituției tale. Trebuie s-o publice pe site, la 31 martie și
@@ -97,7 +100,7 @@ export default function HomePage() {
                 .
               </p>
             </div>
-          </div>
+          </details>
           <div className="mt-3 flex flex-wrap items-center gap-x-4 text-sm text-white/85">
             <span className="inline-flex items-center gap-1.5">
               <FileCheck className="w-4 h-4" />
