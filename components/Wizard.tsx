@@ -1,5 +1,6 @@
 "use client";
 
+import { nrZec } from "@/lib/nr-zec";
 import { linkPartajare } from "@/lib/widget";
 import { useMemo, useState, useEffect, useRef } from "react";
 import { useVarianta } from "@/lib/varianta-context";
@@ -703,7 +704,7 @@ function StepFunctie({
                             : "bg-slate-100 text-slate-600 group-hover:bg-brand-100 group-hover:text-brand-700")
                         }
                       >
-                        {e.coeficient.toFixed(3)}
+                        {nrZec(e.coeficient, 3)}
                       </span>
                       <div className="flex-1 min-w-0">
                         <div className="font-medium text-slate-900 text-sm">
@@ -1361,14 +1362,14 @@ function StepActual({
                 <optgroup label="Înalta Curte și Parchetul de pe lângă ea (DNA, DIICOT)">
                   {COEFICIENTI_CONDUCERE_JUSTITIE.filter((c) => c.categorie === "ICCJ").map((c) => (
                     <option key={c.id} value={c.coef}>
-                      {c.coef.toFixed(2)} — {c.label}
+                      {nrZec(c.coef, 2)} — {c.label}
                     </option>
                   ))}
                 </optgroup>
                 <optgroup label="Curți de apel, tribunale, judecătorii">
                   {COEFICIENTI_CONDUCERE_JUSTITIE.filter((c) => c.categorie === "Curti").map((c) => (
                     <option key={c.id} value={c.coef}>
-                      {c.coef.toFixed(2)} — {c.label}
+                      {nrZec(c.coef, 2)} — {c.label}
                     </option>
                   ))}
                 </optgroup>
@@ -1401,7 +1402,7 @@ function StepActual({
               >
                 {variant.soldeGrad.map((g) => (
                   <option key={g.key} value={g.key}>
-                    {g.coef.toFixed(3)} — {g.label}
+                    {nrZec(g.coef, 3)} — {g.label}
                   </option>
                 ))}
               </select>
@@ -1752,8 +1753,8 @@ function StepRezultat({
             areSoldaGrad
               ? `soldă funcție ${fmt(salariuBaza)} + soldă grad ${fmt(soldaGrad)} lei`
               : skipGradatii
-              ? `coef ${functie.coeficient.toFixed(3)} × ${fmt(valRef)} lei`
-              : `coef ${functie.coeficient.toFixed(3)} × ${fmt(valRef)} cu gradația ${gradatie}`
+              ? `coef ${nrZec(functie.coeficient, 3)} × ${fmt(valRef)} lei`
+              : `coef ${nrZec(functie.coeficient, 3)} × ${fmt(valRef)} cu gradația ${gradatie}`
           }
         />
         <BigCard

@@ -1,5 +1,6 @@
 "use client";
 
+import { nrZec } from "@/lib/nr-zec";
 import { useMemo, useState } from "react";
 import { AlertTriangle, ArrowUp, Info } from "lucide-react";
 import { useVarianta } from "@/lib/varianta-context";
@@ -506,7 +507,7 @@ export default function Calculator({ initialData }: Props) {
           >
             {variant.soldeGrad.map((g) => (
               <option key={g.key} value={g.key}>
-                {g.coef.toFixed(3)} — {g.label}
+                {nrZec(g.coef, 3)} — {g.label}
               </option>
             ))}
           </select>

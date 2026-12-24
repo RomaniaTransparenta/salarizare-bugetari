@@ -95,15 +95,15 @@ export default function ModeSwitcher() {
               <Plug className="w-3.5 h-3.5" /> MCP pentru AI
             </Link>
           </div>
-          <div className="flex items-center gap-x-3 gap-y-2 ml-auto flex-wrap justify-end">
-            <label className="inline-flex items-center gap-1.5 text-xs text-slate-500">
+          <div className="flex w-full min-w-0 items-center gap-x-3 gap-y-2 flex-wrap justify-between sm:ml-auto sm:w-auto sm:justify-end">
+            <label className="inline-flex min-w-0 max-w-full items-center gap-1.5 text-xs text-slate-500">
               <Layers className="w-3.5 h-3.5 text-brand-600" strokeWidth={2} />
               <span>Varianta:</span>
               <select
                 aria-label="Varianta proiectului de lege"
                 value={variantaId}
                 onChange={(e) => schimbaVarianta(e.target.value as VariantaId)}
-                className="min-h-[44px] max-w-full rounded-full border border-brand-200 bg-brand-50 px-3 py-1.5 text-sm font-semibold text-brand-800 focus:outline-none focus:ring-2 focus:ring-brand-100"
+                className="min-h-[44px] min-w-0 max-w-full rounded-full border border-brand-200 bg-brand-50 px-3 py-1.5 text-sm font-semibold text-brand-800 focus:outline-none focus:ring-2 focus:ring-brand-100"
               >
                 {VARIANTE.map((v) => (
                   <option key={v.id} value={v.id}>

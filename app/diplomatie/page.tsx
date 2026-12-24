@@ -1,5 +1,6 @@
 "use client";
 
+import { nrZec } from "@/lib/nr-zec";
 import { useState, useMemo } from "react";
 import Link from "next/link";
 import {
@@ -110,7 +111,7 @@ export default function DiplomatiePage() {
             <option value="">— alege funcția —</option>
             {FUNCTII_DIPLOMATIE_MISIUNE.map((fn, idx) => (
               <option key={fn.nr} value={idx}>
-                {fn.nr}. coef {fn.coeficient.toFixed(2)} · {fn.functie.slice(0, 90)}{fn.functie.length > 90 ? "…" : ""}
+                {fn.nr}. coef {nrZec(fn.coeficient, 2)} · {fn.functie.slice(0, 90)}{fn.functie.length > 90 ? "…" : ""}
               </option>
             ))}
           </select>
@@ -119,7 +120,7 @@ export default function DiplomatiePage() {
               <p className="font-semibold mb-1">{f.functie}</p>
               <p className="text-xs">
                 Nivelul studiilor: <strong>{f.studii}</strong> · Coeficient ierarhizare:{" "}
-                <strong className="tabular-nums">{f.coeficient.toFixed(2)}</strong>
+                <strong className="tabular-nums">{nrZec(f.coeficient, 2)}</strong>
               </p>
             </div>
           )}
@@ -215,7 +216,7 @@ export default function DiplomatiePage() {
               {fmt(salariu)} {valuta}
             </p>
             <p className="mt-3 text-sm text-emerald-900">
-              {f.coeficient.toFixed(2)} × {fmt(bazaPeTara)} {valuta} = {fmt(salariu)} {valuta}
+              {nrZec(f.coeficient, 2)} × {fmt(bazaPeTara)} {valuta} = {fmt(salariu)} {valuta}
               {tara && <span> · {tara}</span>}
             </p>
           </div>
