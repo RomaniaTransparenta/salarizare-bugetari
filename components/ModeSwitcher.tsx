@@ -149,17 +149,20 @@ export default function ModeSwitcher() {
       <div className="bg-brand-50 border-b border-brand-100">
         <div className="mx-auto max-w-6xl px-4 py-2 flex items-start gap-2 text-xs text-brand-900">
           <Info className="w-4 h-4 shrink-0 mt-0.5 text-brand-600" strokeWidth={2} />
-          <p className="leading-snug">
-            <strong>Calculezi pe proiectul din {variant.eticheta}, neadoptat.</strong> Valoarea de referință,
-            suma cu care se înmulțește coeficientul funcției, este de{" "}
-            <strong className="tabular-nums">
-              {variant.valoareReferinta.toLocaleString("ro-RO")} de lei
-            </strong>{" "}
-            ({variant.articolValoareReferinta}). Proiectul spunea că se aplică de la {variant.intrareInVigoareText}.{" "}
-            <a href="#variante" className="underline underline-offset-2 hover:text-brand-700">
-              Ce s-a schimbat între variante
-            </a>
-          </p>
+          <details className="leading-snug">
+            <summary className="flex min-h-[32px] cursor-pointer flex-wrap items-center gap-x-2 -my-1.5">
+              <strong>Calculezi pe proiectul din {variant.eticheta}, neadoptat.</strong>
+              <span className="underline underline-offset-2">Detalii</span>
+            </summary>
+            <p className="pb-1 pt-1.5">
+              Valoarea de referință, suma cu care se înmulțește coeficientul funcției, este de{" "}
+              <strong className="tabular-nums">{variant.valoareReferinta.toLocaleString("ro-RO")} de lei</strong> (
+              {variant.articolValoareReferinta}). Proiectul spunea că se aplică de la {variant.intrareInVigoareText}.{" "}
+              <a href="#variante" className="underline underline-offset-2 hover:text-brand-700">
+                Ce s-a schimbat între variante
+              </a>
+            </p>
+          </details>
         </div>
       </div>
 

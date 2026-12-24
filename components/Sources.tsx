@@ -1,4 +1,5 @@
 import {
+  ChevronRight,
   FileText,
   FileSpreadsheet,
   Download,
@@ -134,12 +135,17 @@ export default function Sources() {
   // Ultima variantă prima.
   const variante = [...VARIANTE].reverse();
   return (
-    <section id="sources" className="bg-white border-t border-slate-200">
-      <div className="mx-auto max-w-6xl px-4 py-12">
+    <section className="bg-white border-t border-slate-200">
+      <details className="group/sec">
+        <summary className="mx-auto flex min-h-[64px] max-w-6xl cursor-pointer list-none items-center gap-4 px-4 py-4 [&::-webkit-details-marker]:hidden">
+          <span className="min-w-0 flex-1">
+            <h2 className="text-xl md:text-2xl font-bold text-slate-900 tracking-tight">Documentele folosite</h2>
+            <span className="mt-0.5 block text-sm text-slate-600">Textele și tabelele de coeficienți ale celor trei variante, de descărcat</span>
+          </span>
+          <ChevronRight className="h-6 w-6 shrink-0 text-rt-navy group-open/sec:rotate-90" aria-hidden="true" />
+        </summary>
+      <div id="sources" className="mx-auto max-w-6xl scroll-mt-20 px-4 pb-12">
         <div className="mb-8 max-w-2xl">
-          <h2 className="text-2xl md:text-3xl font-bold text-slate-900 tracking-tight">
-            Documente sursă
-          </h2>
           <p className="mt-2 text-slate-600">
             Toate calculele de pe acest site se bazează exclusiv pe textele și tabelele de
             coeficienți publicate pentru fiecare dintre cele trei variante ale
@@ -249,6 +255,7 @@ export default function Sources() {
           ))}
         </div>
       </div>
+      </details>
     </section>
   );
 }

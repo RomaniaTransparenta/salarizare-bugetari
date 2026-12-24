@@ -33,19 +33,38 @@ export function ExplicatiiFunctie({ e, variantaId, scurt }: { e: Rand; variantaI
   const prescurtari = prescurtariDin(`${e.functie} ${e.grad ?? ""}`);
   const note = noteFunctie(e, variantaId).filter((t) => !scurt || /^Se aplic/i.test(t));
   if (!prescurtari.length && !note.length) return null;
-  return (
-    <span className="mt-0.5 block text-xs leading-snug text-slate-500">
-      {prescurtari.map(([p, inteles]) => (
-        <span key={p} className="block">
-          {p} înseamnă {inteles}.
-        </span>
-      ))}
-      {note.map((t) => (
-        <span key={t} className={scurt ? "line-clamp-2" : "block"}>
-          {scurt ? t : `Nota din grilă: ${t}`}
-        </span>
-      ))}
+  const abrevieri = prescurtari.map(([p, inteles]) => (
+    <span key={p} className="block">
+      {p} înseamnă {inteles}.
     </span>
+  ));
+  if (scurt)
+    return (
+      <span className="mt-0.5 block text-xs leading-snug text-slate-500">
+        {abrevieri}
+        {note.map((t) => (
+          <span key={t} className="line-clamp-2">
+            {t}
+          </span>
+        ))}
+      </span>
+    );
+  return (
+    <div className="mt-1 text-xs leading-snug text-slate-500">
+      {abrevieri}
+      {note.length > 0 && (
+        <details>
+          <summary className="inline-flex min-h-[44px] cursor-pointer items-center text-sm font-medium text-brand-700 underline underline-offset-2 sm:min-h-[32px]">
+            {note.length === 1 ? "Nota din grilă pentru funcția ta" : `Cele ${note.length} note din grilă pentru funcția ta`}
+          </summary>
+          {note.map((t) => (
+            <p key={t} className="mb-2 max-w-prose text-sm leading-relaxed text-slate-600">
+              {t}
+            </p>
+          ))}
+        </details>
+      )}
+    </div>
   );
 }
 

@@ -526,9 +526,6 @@ function StepIntro({ onNext }: { onNext: () => void }) {
         </span>
         , care nu e adoptat.
       </p>
-      <p className="mt-3 text-slate-600 max-w-lg mx-auto leading-relaxed">
-        Rezultatul nu îți spune dacă salariul de azi e corect. Azi se aplică {LEGEA_DE_AZI}.
-      </p>
       <p className="mt-3 text-sm text-slate-500 max-w-md mx-auto">
         Durează cam un minut. Datele tale nu se trimit nicăieri: calculul se face în browserul tău.
       </p>
@@ -1728,23 +1725,6 @@ function StepRezultat({
         <ExplicatiiFunctie e={functie} variantaId={variant.id} />
       </header>
 
-      <div className="flex items-start gap-3 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-900">
-        <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-rose-600" strokeWidth={2} aria-hidden="true" />
-        <p>
-          <strong>Nu e salariul de azi.</strong> E o estimare după un proiect de lege neadoptat. Ca să
-          verifici salariul de azi, uită-te în lista de salarii a instituției tale, făcută după {LEGEA_DE_AZI}.{" "}
-          <a
-            href={STADIU_SURSE.listaObligatorie.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="underline underline-offset-2"
-          >
-            Instituția trebuie s-o publice
-          </a>
-          .
-        </p>
-      </div>
-
       <div className="grid sm:grid-cols-3 gap-3">
         <BigCard
           label={areSoldaGrad ? "Salariu de bază (soldă lunară)" : "Salariu de bază"}
@@ -1768,6 +1748,27 @@ function StepRezultat({
           sub="după pensie, sănătate și impozit"
           highlight
         />
+      </div>
+
+      <div className="flex items-start gap-3 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-900">
+        <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-rose-600" strokeWidth={2} aria-hidden="true" />
+        <div>
+          <p>
+            <strong>Nu e salariul de azi.</strong> E o estimare după un proiect de lege neadoptat.
+          </p>
+          <details>
+            <summary className="inline-flex min-h-[44px] cursor-pointer items-center font-medium underline underline-offset-2 sm:min-h-[32px]">
+              Cum verific salariul de azi
+            </summary>
+            <p>
+              Uită-te în lista de salarii a instituției tale, făcută după {LEGEA_DE_AZI}.{" "}
+              <a href={STADIU_SURSE.listaObligatorie.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
+                Instituția trebuie s-o publice
+              </a>
+              .
+            </p>
+          </details>
+        </div>
       </div>
 
       {skipGradatii && (
@@ -1852,7 +1853,7 @@ function StepRezultat({
         </div>
       )}
 
-      <details className="rounded-2xl border border-slate-200 bg-white p-5" open>
+      <details className="rounded-2xl border border-slate-200 bg-white px-5 py-2">
         <summary className="cursor-pointer py-3 text-sm font-semibold text-slate-800 select-none">
           Vezi cum am calculat
         </summary>
@@ -1935,20 +1936,28 @@ function StepRezultat({
       {tax.sporuriDepasescPlafon && (
         <div className="flex items-start gap-3 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">
           <AlertTriangle className="shrink-0 w-5 h-5 text-amber-600 mt-0.5" />
-          <div>
-            <strong>Atenție:</strong> suma sporurilor tale „în plafon" depășește 20% din
-            salariul de bază individual. Art. 21 alin. (2) impune limita de 20% ca medie
+          <details>
+            <summary className="cursor-pointer">
+              <strong>Sporurile tale „în plafon” trec de 20% din salariul de bază.</strong> Calculul rămâne neschimbat.
+            </summary>
+            <p className="mt-1.5">
+            Art. 21 alin. (2) impune limita de 20% ca medie
             pe ordonatorul principal de credite (instituție), nu pe persoană — angajatorul
             tău trebuie să se încadreze pe TOTAL angajați; tu individual poți depăși, dar
-            instituția trebuie să compenseze. Calculul tău rămâne neschimbat.
-          </div>
+            instituția trebuie să compenseze.
+            </p>
+          </details>
         </div>
       )}
 
       <div className="flex items-start gap-3 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-600">
         <Info className="shrink-0 w-4 h-4 text-slate-500 mt-0.5" />
-        <div>
-          <strong>Hrana și voucherele de vacanță nu sunt în calcul.</strong> Azi hrana e de 347 de lei
+        <details>
+          <summary className="cursor-pointer">
+            <strong>Hrana și voucherele de vacanță nu sunt în calcul.</strong>
+          </summary>
+          <p className="mt-1.5">
+          Azi hrana e de 347 de lei
           brut pe lună, doar pentru salarii de până la 6.000 de lei net. După proiect, ar intra în
           salariul de bază (
           <a href={STADIU_SURSE.hrana.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
@@ -1959,7 +1968,8 @@ function StepRezultat({
             {STADIU_SURSE.vouchere.titlu}
           </a>
           ). Nesigur: textul proiectului nu pomenește nici hrana, nici voucherele.
-        </div>
+          </p>
+        </details>
       </div>
 
       <div className="flex flex-col sm:flex-row gap-3 pt-2">
@@ -2063,24 +2073,23 @@ function BigCard({
   return (
     <div
       className={
-        "rounded-2xl border-2 p-4 " +
+        /* pe telefon: numele la stânga, suma la dreapta, ca toate trei să se vadă deodată */
+        "grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 rounded-2xl border-2 px-4 py-3 sm:block sm:p-4 " +
         (highlight
           ? "bg-gradient-to-br from-emerald-50 to-emerald-100 border-emerald-300"
           : "bg-white border-slate-200")
       }
     >
-      <p className="text-[10px] uppercase tracking-wider text-slate-500 font-bold">
-        {label}
-      </p>
+      <p className="text-sm font-bold text-slate-700">{label}</p>
       <p
         className={
-          "mt-1 text-2xl md:text-3xl font-bold tabular-nums " +
+          "row-span-2 whitespace-nowrap text-2xl font-bold tabular-nums sm:mt-1 md:text-3xl " +
           (highlight ? "text-emerald-700" : "text-slate-900")
         }
       >
         {value}
       </p>
-      {sub && <p className="mt-1 text-[11px] text-slate-500">{sub}</p>}
+      {sub && <p className="mt-0.5 text-xs text-slate-600">{sub}</p>}
     </div>
   );
 }
