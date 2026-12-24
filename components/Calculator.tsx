@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { AlertTriangle, ArrowUp, Info } from "lucide-react";
 import { useVarianta } from "@/lib/varianta-context";
 import {
   calcBrut,
@@ -14,8 +15,13 @@ import {
   soldaGradByKey,
   soldaGradPentruFunctie,
   esteRandSoldaDeGrad,
-  type Spor,
 } from "@/lib/tax";
+import { sporuriPeVarianta, sporuriIncompatibile } from "@/lib/sporuri-sanatate";
+import { cautaFunctii } from "@/lib/cautare";
+import { denumiriDinNote } from "@/lib/note";
+import { numeCurat } from "@/lib/denumiri";
+import { LEGEA_DE_AZI } from "@/lib/stadiu";
+import { ExplicatiiFunctie, MesajCautare, SporNesigur, detaliiFunctie } from "./FunctieText";
 
 type CoefEntry = {
   anexa: string;
@@ -36,17 +42,6 @@ type CoefEntry = {
 type Props = {
   initialData: { sheets: any[]; data: CoefEntry[] };
 };
-
-// Text fără diacritice, litere mici — pentru căutare.
-const foldText = (s: string) =>
-  s
-    .toLowerCase()
-    .replace(/[șş]/g, "s")
-    .replace(/[țţ]/g, "t")
-    .replace(/[ăâ]/g, "a")
-    .replace(/î/g, "i")
-    .replace(/\s+/g, " ")
-    .trim();
 
 export default function Calculator({ initialData }: Props) {
   const all = initialData.data;
@@ -78,7 +73,7 @@ export default function Calculator({ initialData }: Props) {
 
   // sporuri state
   const [sporuriState, setSporuriState] = useState(() =>
-    SPORURI_STANDARD.map((s) => ({
+    sporuriPeVarianta(SPORURI_STANDARD, variant.id).map((s) => ({
       spor: s,
       activ: false,
       procentCustom: undefined as number | undefined,
@@ -97,21 +92,14 @@ export default function Calculator({ initialData }: Props) {
   const [salariuActual, setSalariuActual] = useState<number>(0);
 
   // Filter dataset
-  const filtered = useMemo(() => {
+  const cautare = useMemo(() => {
     let list = all;
     if (anexa) list = list.filter((e) => e.anexa === anexa);
     // Anexa VI: soldele de grad (cap. I.2) nu sunt funcții — se aleg separat.
     list = list.filter((e) => !esteRandSoldaDeGrad(e, variant.soldeGrad));
-    // Toate cuvintele căutate trebuie să apară, fără diacritice.
-    const tokens = foldText(search).split(" ").filter(Boolean);
-    if (tokens.length) {
-      list = list.filter((e) => {
-        const h = foldText([e.functie, e.grad, e.capitol, e.subcapitol ?? "", e.cod].join(" "));
-        return tokens.every((t) => h.includes(t));
-      });
-    }
-    return list.slice(0, 200);
+    return cautaFunctii(list, search, (e) => denumiriDinNote(e, variant.id));
   }, [all, anexa, search, variant]);
+  const filtered = cautare.rezultate.slice(0, 200);
 
   const selected = selectedIdx !== null ? all[selectedIdx] : null;
 
@@ -147,7 +135,8 @@ export default function Calculator({ initialData }: Props) {
   // +100% weekend, ci +10% tarif majorat). Fără funcție selectată → niciunul.
   const sporuriVizibile = useMemo(() => {
     if (!selected) return [];
-    const ids = new Set(sporuriPentruAnexa(selected.anexa).map((s) => s.id));
+    const lista = sporuriState.map((s) => s.spor);
+    const ids = new Set(sporuriPentruAnexa(selected.anexa, lista).map((s) => s.id));
     return sporuriState.filter((s) => ids.has(s.spor.id));
   }, [selected, sporuriState]);
 
@@ -177,9 +166,13 @@ export default function Calculator({ initialData }: Props) {
   }, [selected, salariuBazaRot, sporuriVizibile, valRef, oreNorma, soldaGradCoef, variant.id]);
 
   const toggleSpor = (id: string) => {
-    setSporuriState((prev) =>
-      prev.map((s) => (s.spor.id === id ? { ...s, activ: !s.activ } : s))
-    );
+    setSporuriState((prev) => {
+      const activez = !prev.find((s) => s.spor.id === id)?.activ;
+      const deDebifat = activez ? sporuriIncompatibile(prev.map((s) => s.spor), id) : [];
+      return prev.map((s) =>
+        s.spor.id === id ? { ...s, activ: activez } : deDebifat.includes(s.spor.id) ? { ...s, activ: false } : s,
+      );
+    });
   };
   const updateProcent = (id: string, p: number) => {
     setSporuriState((prev) =>
@@ -216,10 +209,10 @@ export default function Calculator({ initialData }: Props) {
             <span className="text-sm text-slate-600">lei</span>
           </div>
           <p className="mt-2 text-xs text-slate-500">
-            Valoarea pentru <strong>{variant.perioadaValoareReferinta}</strong> este fixată
-            prin {variant.articolValoareReferinta} din proiect (varianta din{" "}
-            {variant.eticheta}): <strong>{variant.valoareReferinta} lei</strong>. Din 2028 încolo
-            va fi stabilită anual prin HG (art. 9 alin. 3).
+            Valoarea pentru <strong>{variant.perioadaValoareReferinta}</strong> e scrisă în
+            proiect ({variant.articolValoareReferinta}, varianta din {variant.eticheta}):{" "}
+            <strong>{variant.valoareReferinta} lei</strong>. Din 2028 ar fi stabilită în fiecare an
+            prin hotărâre de Guvern (art. 9 alin. 3).
           </p>
         </Panel>
 
@@ -250,7 +243,7 @@ export default function Calculator({ initialData }: Props) {
                 key={g.nivel}
                 onClick={() => setGradatieManual(g.nivel)}
                 className={
-                  "rounded border px-2 py-1 transition " +
+                  "min-h-[44px] rounded border px-2 py-1 text-sm transition " +
                   (gradatie === g.nivel
                     ? "border-brand-500 bg-brand-50 text-brand-700 font-semibold"
                     : "border-slate-200 text-slate-600 hover:bg-slate-50")
@@ -276,7 +269,7 @@ export default function Calculator({ initialData }: Props) {
               setAnexa(e.target.value);
               setSelectedIdx(null);
             }}
-            className="rounded-md border border-slate-300 px-3 py-2"
+            className="min-h-[44px] w-full min-w-0 rounded-md border border-slate-300 px-3 py-2"
           >
             <option value="">Toate familiile ocupaționale</option>
             {anexe.map(([k, v]) => (
@@ -287,20 +280,22 @@ export default function Calculator({ initialData }: Props) {
           </select>
           <input
             type="search"
-            placeholder="Caută după funcție (ex: profesor, medic, inspector, primar...)"
+            aria-label="Caută funcția"
+            placeholder="ex: asistentă medicală"
             value={search}
             onChange={(e) => {
               setSearch(e.target.value);
               setSelectedIdx(null);
             }}
-            className="rounded-md border border-slate-300 px-3 py-2"
+            className="min-h-[44px] w-full min-w-0 rounded-md border border-slate-300 px-3 py-2"
           />
         </div>
 
+        <MesajCautare corectat={cautare.corectat} ignorate={cautare.ignorate} gasite={filtered.length} />
         <div className="mt-4 max-h-[420px] overflow-y-auto rounded-md border border-slate-200 bg-white">
           {filtered.length === 0 ? (
             <p className="p-4 text-sm text-slate-500">
-              Niciun rezultat. Schimbă filtrele sau cuvântul cheie.
+              Nu am găsit funcția. Încearcă denumirea din contractul tău sau alege alt sector.
             </p>
           ) : (
             <ul className="divide-y divide-slate-100">
@@ -332,19 +327,13 @@ export default function Calculator({ initialData }: Props) {
                         </span>
                         <div className="flex-1 min-w-0">
                           <div className="font-medium text-slate-800">
-                            {e.functie}
+                            {numeCurat(e.functie)}
                           </div>
                           <div className="text-xs text-slate-500 mt-0.5">
-                            {[
-                              `Anexa ${e.anexa} · ${e.capitol}`,
-                              e.studii && `Studii: ${e.studii}`,
-                              e.grad,
-                              e.vechime,
-                              e.subcapitol,
-                            ]
-                              .filter(Boolean)
-                              .join(" · ")}
+                            Anexa {e.anexa} · {e.capitol}
+                            {detaliiFunctie(e) && ` · ${detaliiFunctie(e)}`}
                           </div>
+                          <ExplicatiiFunctie e={e} variantaId={variant.id} scurt />
                         </div>
                       </div>
                     </button>
@@ -354,10 +343,9 @@ export default function Calculator({ initialData }: Props) {
             </ul>
           )}
         </div>
-        {filtered.length === 200 && (
+        {cautare.rezultate.length > 200 && (
           <p className="mt-2 text-xs text-slate-500">
-            Se afișează primele 200 rezultate. Restrânge căutarea pentru mai multă
-            precizie.
+            Vezi primele 200 de funcții. Scrie mai multe cuvinte ca să ajungi mai repede la a ta.
           </p>
         )}
       </Panel>
@@ -365,7 +353,7 @@ export default function Calculator({ initialData }: Props) {
       {/* Pasul 4: Sporuri */}
       <Panel
         title="4. Sporuri și alte drepturi"
-        hint="Bifează ce ți se aplică. Plafon 20% pentru sporuri din plafon."
+        hint="Bifează doar ce primești."
       >
         {!selected ? (
           <p className="text-sm text-slate-500">
@@ -379,7 +367,7 @@ export default function Calculator({ initialData }: Props) {
                   Ore normă / lună (programul lunar de lucru)
                 </label>
                 <p className="text-xs text-slate-500 mt-0.5">
-                  Numitorul tarifului orar (tarif orar = salariu de bază ÷ ore normă). Completează numărul exact al lunii de pe fluturaș. Reper: ~{ORE_NORMA_REPER} h/lună.
+                  Câte ore ai de lucrat în luna aceea. Le găsești pe fluturaș. La normă întreagă sunt cam {ORE_NORMA_REPER}. Din ele iese salariul pe oră.
                 </p>
                 <div className="mt-2 flex items-center gap-2">
                   <input
@@ -389,13 +377,14 @@ export default function Calculator({ initialData }: Props) {
                     value={oreNorma || ""}
                     placeholder="ex: 168"
                     onChange={(e) => setOreNorma(clampNumber(Number(e.target.value), 0, 400))}
-                    className="w-24 rounded border border-slate-300 px-2 py-1 text-sm tabular-nums"
+                    className="w-24 min-h-[44px] rounded border border-slate-300 px-3 py-2 text-base tabular-nums"
                   />
                   <span className="text-xs text-slate-600">ore / lună</span>
                 </div>
                 {oreNorma <= 0 && (
-                  <p className="mt-2 text-xs font-medium text-amber-800">
-                    ⚠ Completează orele de normă ca sporurile orare bifate să fie calculate.
+                  <p className="mt-2 flex items-start gap-1.5 text-xs font-medium text-amber-800">
+                    <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" strokeWidth={2} aria-hidden="true" />
+                    Completează orele de normă. Fără ele, sporurile pe oră nu intră în calcul.
                   </p>
                 )}
               </div>
@@ -422,6 +411,7 @@ export default function Calculator({ initialData }: Props) {
                     {spor.descriere && (
                       <div className="text-xs text-slate-500 mt-0.5">{spor.descriere}</div>
                     )}
+                    {spor.nesigur && <SporNesigur text={spor.nesigur} />}
                     {activ && spor.inputKind === "orar" && (
                       <div className="mt-2 flex items-center gap-2 flex-wrap">
                         <input
@@ -433,10 +423,10 @@ export default function Calculator({ initialData }: Props) {
                           onChange={(e) =>
                             updateOre(spor.id, clampNumber(Number(e.target.value), 0, 400))
                           }
-                          className="w-20 rounded border border-slate-300 px-2 py-1 text-sm tabular-nums"
+                          className="w-24 min-h-[44px] rounded border border-slate-300 px-3 py-2 text-base tabular-nums"
                         />
                         <span className="text-xs text-slate-600">{spor.unitateOre ?? "ore / lună"}</span>
-                        <span className="text-[11px] text-slate-400">× {spor.valoare}% din tariful orar</span>
+                        <span className="text-xs text-slate-500">× {spor.valoare}% din salariul pe oră</span>
                       </div>
                     )}
                     {activ && spor.inputKind === "selectie" && (
@@ -444,7 +434,7 @@ export default function Calculator({ initialData }: Props) {
                         <select
                           value={procentCustom ?? spor.valoare}
                           onChange={(e) => updateProcent(spor.id, Number(e.target.value))}
-                          className="rounded border border-slate-300 px-2 py-1 text-sm"
+                          className="min-h-[44px] w-full min-w-0 rounded border border-slate-300 px-3 py-2 text-base"
                         >
                           {spor.optiuni?.map((o) => (
                             <option key={o.valoare} value={o.valoare}>
@@ -464,30 +454,31 @@ export default function Calculator({ initialData }: Props) {
                           onChange={(e) =>
                             updateFractie(spor.id, clampNumber(Number(e.target.value), 0, 100))
                           }
-                          className="w-16 rounded border border-slate-300 px-2 py-1 text-sm tabular-nums"
+                          className="w-24 min-h-[44px] rounded border border-slate-300 px-3 py-2 text-base tabular-nums"
                         />
-                        <span className="text-xs text-slate-600">% din timp lucrat în condiții</span>
-                        <span className="text-[11px] text-slate-400">→ {spor.valoare}% × fracțiune</span>
+                        <span className="text-xs text-slate-600">% din timp lucrat în aceste condiții</span>
                       </div>
                     )}
-                    {activ && spor.tip === "procent" && !spor.inputKind && (
+                    {activ && spor.tip === "procent" && (!spor.inputKind || (spor.inputKind === "proportional" && spor.maxim)) && (
                       <div className="mt-2 flex items-center gap-2">
                         <input
                           type="number"
                           min={0}
-                          max={spor.valoare}
+                          max={spor.maxim ?? spor.valoare}
                           step={1}
                           value={procentCustom ?? spor.valoare}
                           onChange={(e) =>
                             updateProcent(spor.id, clampNumber(Number(e.target.value), 0, 100))
                           }
-                          className="w-20 rounded border border-slate-300 px-2 py-1 text-sm"
+                          className="w-24 min-h-[44px] rounded border border-slate-300 px-3 py-2 text-base"
                         />
-                        <span className="text-xs text-slate-600">% din salariul de bază</span>
+                        <span className="text-xs text-slate-600">
+                          % din salariul de bază{spor.maxim ? ` (între ${spor.valoare} și ${spor.maxim})` : ""}
+                        </span>
                       </div>
                     )}
-                    <div className="mt-1 text-[11px] uppercase tracking-wide text-slate-400">
-                      {spor.inclusInPlafon20 ? "în plafonul 20%" : "exceptat de la plafon"}
+                    <div className="mt-1 text-xs text-slate-500">
+                      {spor.inclusInPlafon20 ? "Intră în limita de 20%" : "Nu intră în limita de 20%"}
                     </div>
                   </div>
                 </label>
@@ -531,9 +522,9 @@ export default function Calculator({ initialData }: Props) {
               <button
                 type="button"
                 onClick={() => setSoldaGradKey(null)}
-                className="font-medium text-brand-600 underline hover:text-brand-800"
+                className="min-h-[44px] px-2 font-medium text-brand-600 underline hover:text-brand-800"
               >
-                Revino la auto
+                Folosește gradul dedus
               </button>
             )}
           </div>
@@ -542,13 +533,16 @@ export default function Calculator({ initialData }: Props) {
 
       {/* Notificare gradații skip */}
       {selected && skipGradatii && (
-        <div className="rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">
-          <strong>ℹ️ Gradațiile de vechime nu se aplică pentru această funcție.</strong>{" "}
+        <div className="flex items-start gap-3 rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+          <Info className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" strokeWidth={2} aria-hidden="true" />
+          <p>
+          <strong>Gradațiile de vechime nu se aplică pentru această funcție.</strong>{" "}
           {selected.anexa === "V"
             ? "Anexa V (justiție) — indemnizația de încadrare include deja gradul, gradația și vechimea în funcție (art. 13 alin. 1)."
             : selected.anexa === "IX"
             ? "Anexa IX (demnitate publică) — se acordă indemnizație lunară, fără gradații de vechime."
             : `Funcție de conducere (${selected.grad || "gradația inclusă"}) — gradația este inclusă în coeficient conform art. 13 alin. (1).`}
+          </p>
         </div>
       )}
 
@@ -570,7 +564,8 @@ export default function Calculator({ initialData }: Props) {
         />
       ) : (
         <div className="rounded-xl border-2 border-dashed border-slate-300 bg-white p-8 text-center text-slate-500">
-          ⬆️ Selectează o funcție de mai sus pentru a vedea calculul
+          <ArrowUp className="mx-auto mb-2 h-6 w-6" strokeWidth={2} aria-hidden="true" />
+          Alege o funcție de mai sus ca să vezi calculul.
         </div>
       )}
     </section>
@@ -634,14 +629,14 @@ function ResultPanel({
   return (
     <div className="rounded-xl border-2 border-brand-500 bg-white shadow-lg overflow-hidden">
       <div className="bg-brand-600 text-white px-5 py-4">
-        <p className="text-xs uppercase tracking-wider text-white/80">Rezultat estimat</p>
-        <h2 className="text-xl font-bold mt-1">{functie.functie}</h2>
+        <p className="text-xs uppercase tracking-wider text-white/80">Estimare după proiectul din {variant.eticheta}, neadoptat</p>
+        <h2 className="text-xl font-bold mt-1">{numeCurat(functie.functie)}</h2>
         <p className="text-sm text-white/85 mt-0.5">
           Anexa {functie.anexa} · {functie.capitol}
-          {functie.studii && ` · Studii ${functie.studii}`}
-          {functie.grad && ` · ${functie.grad}`}
-          {functie.vechime && ` · ${functie.vechime}`}
-          {functie.subcapitol && ` · ${functie.subcapitol}`}
+          {detaliiFunctie(functie) && ` · ${detaliiFunctie(functie)}`}
+        </p>
+        <p className="mt-2 text-sm text-white/90">
+          Nu e salariul de azi. Azi se aplică {LEGEA_DE_AZI}.
         </p>
       </div>
 
@@ -662,7 +657,7 @@ function ResultPanel({
           value={fmt(taxResult.salariuBrut) + " lei"}
           sub={
             taxResult.sporuriDepasescPlafon
-              ? "⚠ sporurile din plafon depășesc 20% din bază — plafonul se aplică pe instituție (art. 21 alin. 2), nu au fost tăiate"
+              ? "sporurile trec de 20% din bază; limita e pe instituție (art. 21 alin. 2), așa că nu le-am tăiat"
               : "include sporurile bifate"
           }
         />
@@ -675,12 +670,12 @@ function ResultPanel({
       </div>
 
       <details className="px-5 py-4 border-t border-slate-200" open>
-        <summary className="cursor-pointer text-sm font-medium text-slate-700">
-          Breakdown detaliat
+        <summary className="cursor-pointer py-3 text-sm font-medium text-slate-700">
+          Vezi cum am calculat
         </summary>
         <div className="mt-3 grid md:grid-cols-2 gap-x-8 gap-y-2 text-sm">
           <LineItem
-            label={skipGradatii ? "Coeficient × valoare referință" : "Coeficient × valoare referință (gradația 0)"}
+            label={skipGradatii ? "Coeficient × valoarea de referință" : "Coeficient × valoarea de referință (gradația 0)"}
             value={`${fmt(Math.round(salariuG0))} lei`}
           />
           {!skipGradatii && (
@@ -711,12 +706,12 @@ function ResultPanel({
             />
           )}
           <LineItem
-            label="+ Sporuri (incluse în plafon 20%)"
+            label="+ Sporuri în limita de 20%"
             value={`+${fmt(taxResult.sporuriProcent)} lei`}
             positive
           />
           <LineItem
-            label="+ Sporuri exceptate de plafon"
+            label="+ Sporuri în afara limitei de 20%"
             value={`+${fmt(taxResult.sporuriExceptate)} lei`}
             positive
           />
@@ -737,15 +732,15 @@ function ResultPanel({
           Diferența salarială tranzitorie ({variant.articolDiferentaTranzitorie})
         </h3>
         <p className="text-xs text-slate-600 mb-3">
-          Dacă salariul brut din {variant.referintaDiferentaTranzitorie} este mai mare decât cel calculat aici, primești
-          diferența ca drept individual până la egalizare.
+          Dacă salariul brut din {variant.referintaDiferentaTranzitorie} este mai mare decât cel calculat aici, proiectul
+          ți-ar păstra diferența.
         </p>
         <div className="flex items-center gap-3 flex-wrap">
           <label className="text-sm text-slate-700">
             Salariul brut actual ({variant.referintaDiferentaTranzitorie}):
             <input
               type="number"
-              className="ml-2 w-32 rounded border border-slate-300 px-2 py-1"
+              className="ml-2 min-h-[44px] w-32 rounded border border-slate-300 px-3 py-2"
               value={salariuActual || ""}
               onChange={(e) => setSalariuActual(clampNumber(Number(e.target.value), 0, 1_000_000))}
               placeholder="lei"
@@ -755,7 +750,7 @@ function ResultPanel({
             <div className="text-sm">
               {diferentaTranzitorie > 0 ? (
                 <span className="text-emerald-700 font-medium">
-                  Primești diferență tranzitorie: +{fmt(diferentaTranzitorie)} lei/lună
+                  Ai păstra diferența: +{fmt(diferentaTranzitorie)} lei/lună
                 </span>
               ) : salariuActual < taxResult.salariuBrut ? (
                 <span className="text-brand-700 font-medium">

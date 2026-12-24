@@ -41,7 +41,6 @@ import {
   gradatieDinVechime,
   gradatiiForAnexa,
   sporuriPentruAnexa,
-  sporuriGrupate,
   clampNumber,
   COEFICIENTI_CONDUCERE_JUSTITIE,
   soldaGradByKey,
@@ -50,6 +49,12 @@ import {
   type GradatieInfo,
   type Spor,
 } from "@/lib/tax";
+import { sporuriPeVarianta, sporuriIncompatibile } from "@/lib/sporuri-sanatate";
+import { cautaFunctii } from "@/lib/cautare";
+import { denumiriDinNote } from "@/lib/note";
+import { numeCurat } from "@/lib/denumiri";
+import { LEGEA_DE_AZI, STADIU_SURSE } from "@/lib/stadiu";
+import { ExplicatiiFunctie, MesajCautare, SporNesigur, detaliiFunctie } from "./FunctieText";
 
 type CoefEntry = {
   anexa: string;
@@ -76,17 +81,6 @@ function EtichetaVarianta() {
   const v = useVarianta();
   return <>{v.eticheta}</>;
 }
-
-// Text fără diacritice, litere mici, spații normalizate — pentru căutare.
-const foldText = (s: string) =>
-  s
-    .toLowerCase()
-    .replace(/[șş]/g, "s")
-    .replace(/[țţ]/g, "t")
-    .replace(/[ăâ]/g, "a")
-    .replace(/î/g, "i")
-    .replace(/\s+/g, " ")
-    .trim();
 
 // Butoanele rapide pentru valoarea de referință: cea din varianta curentă + alte repere.
 const valoriRapide = (vr: number) =>
@@ -130,8 +124,7 @@ type WizardState = {
   soldaGradKey: string | null;
   // Anexa V — reducere -10% pentru specialiști PÎCCJ/DNA/DIICOT, polițiști judiciari
   reducerePiccj: boolean;
-  // Anexa II — Direcție Sănătate Publică (DSP) — Art. 7(6) limitează sporurile
-  // de condiții doar la lit. a, b, c, e (NU d "condiții grele" 5%)
+  // Anexa II — Direcția de Sănătate Publică (DSP): art. 7 alin. (6) scoate unele sporuri
   esteDsp: boolean;
   // Art. 32 alin. (2)-(4) — sporuri/stimulente actuale care se EXCLUD din
   // baza de comparație pentru calculul diferenței tranzitorii.
@@ -223,14 +216,15 @@ export default function Wizard({ initialData }: Props) {
 
   // Filtrăm sporurile aplicabile pe anexa selectată (ex: medicii nu primesc +100% weekend
   // ci doar +10% tarif majorat; demnitarii primesc doar sporul UE).
-  // Anexa II Art. 7(6): DSP (Direcție Sănătate Publică) poate primi doar
-  // sporurile lit. a, b, c, e — NU lit. d (condiții grele 5%).
+  // Procentele din sănătate diferă între variantele proiectului (lib/sporuri-sanatate.ts).
+  // Anexa II art. 7 alin. (6): personalul DSP nu primește sporurile marcate exclusDsp.
   const aplicaDsp = selected?.anexa === "II";
-  const sporuriAplicabile: Spor[] = selected
-    ? sporuriPentruAnexa(selected.anexa).filter(
-        (sp) => !(aplicaDsp && s.esteDsp && sp.id === "conditii-grele-sanatate"),
-      )
-    : SPORURI_STANDARD;
+  const sporuriVarianta = sporuriPeVarianta(SPORURI_STANDARD, variant.id);
+  const sporuriAnexa: Spor[] = selected
+    ? sporuriPentruAnexa(selected.anexa, sporuriVarianta)
+    : sporuriVarianta;
+  const sporuriFaraDsp = aplicaDsp ? sporuriAnexa.filter((sp) => sp.exclusDsp).map((sp) => sp.nume) : [];
+  const sporuriAplicabile = sporuriAnexa.filter((sp) => !(aplicaDsp && s.esteDsp && sp.exclusDsp));
 
   const sporuriState = sporuriAplicabile.map((sp) => ({
     spor: sp,
@@ -291,23 +285,19 @@ export default function Wizard({ initialData }: Props) {
   const sectionRef = useRef<HTMLElement | null>(null);
   const primaRandare = useRef(true);
   useEffect(() => {
-    // La schimbarea pasului, aducem conținutul wizard-ului în vizor (sub banner),
-    // ca utilizatorul să nu fie nevoit să scroleze peste header de fiecare dată.
+    // La schimbarea pasului, aducem conținutul în vizor, sub antetul lipit de sus.
+    // Distanța e în scroll-mt de pe secțiune, ca bara să nu acopere titlul pasului.
     // Nu și la încărcarea paginii: acolo pagina sărea peste titlu și firimituri.
     if (primaRandare.current) {
       primaRandare.current = false;
       return;
     }
-    if (typeof window === "undefined") return;
-    const el = sectionRef.current;
-    if (el) {
-      const top = el.getBoundingClientRect().top + window.scrollY - 12;
-      window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
-    }
+    const faraMiscare = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    sectionRef.current?.scrollIntoView({ block: "start", behavior: faraMiscare ? "auto" : "smooth" });
   }, [current?.id]);
 
   return (
-    <section ref={sectionRef} className="mx-auto max-w-3xl px-4 py-6 md:py-8">
+    <section ref={sectionRef} className="mx-auto max-w-3xl scroll-mt-[72px] px-4 py-6 md:scroll-mt-[140px] md:py-8">
       {/* Progress bar */}
       <div className="mb-8">
         <div className="flex items-center justify-between gap-1.5 mb-2">
@@ -321,8 +311,8 @@ export default function Wizard({ initialData }: Props) {
               }`}
               aria-current={i === currentIdx ? "step" : undefined}
               className={
-                // zona de atingere are cel puțin 24 px (py-[9px] + bara de 6 px); bara rămâne subțire
-                "flex-1 min-w-0 group flex flex-col items-center gap-2 py-[9px] " +
+                // zona de atingere are 44 px pe înălțime; bara rămâne subțire
+                "flex-1 min-w-0 min-h-[44px] group flex flex-col items-center justify-center gap-2 " +
                 (i <= currentIdx ? "cursor-pointer" : "cursor-not-allowed")
               }
             >
@@ -368,6 +358,7 @@ export default function Wizard({ initialData }: Props) {
             anexa={s.anexa}
             functieIdx={s.functieIdx}
             onPick={(idx) => setS((p) => ({ ...p, functieIdx: idx }))}
+            onAnexa={(a) => setS((p) => ({ ...p, anexa: a, functieIdx: null }))}
             onNext={next}
           />
         )}
@@ -387,15 +378,11 @@ export default function Wizard({ initialData }: Props) {
             anexaNume={FAMILII.find((x) => x.anexa === s.anexa)?.nume ?? ""}
             toggle={(id) =>
               setS((p) => {
-                const target = sporuriAplicabile.find((x) => x.id === id);
                 const willActivate = !p.sporuri[id]?.activ;
                 const nextSporuri = { ...p.sporuri, [id]: { ...p.sporuri[id], activ: willActivate } };
-                // Dacă activăm un spor cu groupExclusiv, dezactivăm celelalte din același grup
-                if (willActivate && target?.groupExclusiv) {
-                  for (const sp of sporuriAplicabile) {
-                    if (sp.id !== id && sp.groupExclusiv === target.groupExclusiv && nextSporuri[sp.id]?.activ) {
-                      nextSporuri[sp.id] = { ...nextSporuri[sp.id], activ: false };
-                    }
+                if (willActivate) {
+                  for (const altul of sporuriIncompatibile(sporuriAplicabile, id)) {
+                    if (nextSporuri[altul]?.activ) nextSporuri[altul] = { ...nextSporuri[altul], activ: false };
                   }
                 }
                 return { ...p, sporuri: nextSporuri };
@@ -453,6 +440,7 @@ export default function Wizard({ initialData }: Props) {
             setReducerePiccj={(b) => setS((p) => ({ ...p, reducerePiccj: b }))}
             aplicaDsp={aplicaDsp}
             esteDsp={s.esteDsp}
+            sporuriFaraDsp={sporuriFaraDsp}
             setEsteDsp={(b) => setS((p) => ({ ...p, esteDsp: b }))}
             salariuActualExcluderi={s.salariuActualExcluderi}
             setSalariuActualExcluderi={(n) =>
@@ -491,7 +479,7 @@ export default function Wizard({ initialData }: Props) {
             <button
               onClick={prev}
               disabled={currentIdx === 0}
-              className="inline-flex min-h-[42px] items-center gap-1.5 px-1 text-sm font-medium text-slate-600 hover:text-slate-900 disabled:opacity-30 disabled:cursor-not-allowed"
+              className="inline-flex min-h-[44px] items-center gap-1.5 px-1 text-sm font-medium text-slate-600 hover:text-slate-900 disabled:opacity-30 disabled:cursor-not-allowed"
             >
               <ArrowLeft className="w-4 h-4" /> Înapoi
             </button>
@@ -528,17 +516,20 @@ function StepIntro({ onNext }: { onNext: () => void }) {
         <CalculatorIcon className="w-10 h-10" strokeWidth={1.5} />
       </div>
       <h2 className="text-2xl md:text-3xl font-bold text-slate-900 tracking-tight">
-        Vrei să afli cum se va modifica salariul tău?
+        Cât ai câștiga după proiectul de lege?
       </h2>
       <p className="mt-4 text-slate-600 max-w-lg mx-auto leading-relaxed">
-        Te voi întreba câteva lucruri simple — sectorul în care lucrezi, funcția pe care
-        o ocupi, vechimea ta și sporurile pe care le primești. La final îți spun salariul
-        estimat în baza{" "}
-        <span className="font-semibold text-slate-800">noului proiect de lege</span>{" "}
-        (varianta din <EtichetaVarianta />).
+        Alegi sectorul, funcția, vechimea și sporurile. La final vezi salariul estimat după{" "}
+        <span className="font-semibold text-slate-800">
+          proiectul din <EtichetaVarianta />
+        </span>
+        , care nu e adoptat.
       </p>
-      <p className="mt-3 text-xs text-slate-500 max-w-md mx-auto">
-        Durează cam un minut. Datele nu se trimit nicăieri — calculul se face în browser-ul tău.
+      <p className="mt-3 text-slate-600 max-w-lg mx-auto leading-relaxed">
+        Rezultatul nu îți spune dacă salariul de azi e corect. Azi se aplică {LEGEA_DE_AZI}.
+      </p>
+      <p className="mt-3 text-sm text-slate-500 max-w-md mx-auto">
+        Durează cam un minut. Datele tale nu se trimit nicăieri: calculul se face în browserul tău.
       </p>
       <button
         onClick={onNext}
@@ -608,32 +599,33 @@ function StepFunctie({
   anexa,
   functieIdx,
   onPick,
+  onAnexa,
   onNext,
 }: {
   all: CoefEntry[];
   anexa: string;
   functieIdx: number | null;
   onPick: (idx: number) => void;
+  onAnexa: (anexa: string) => void;
   onNext: () => void;
 }) {
   const [query, setQuery] = useState("");
   const variant = useVarianta();
-  const filtered = useMemo(() => {
-    let list = all;
-    if (anexa) list = list.filter((e) => e.anexa === anexa);
+  const { filtered, total, cautare, inAlteSectoare } = useMemo(() => {
     // Anexa VI: rândurile cap. I.2 (soldele de grad, coef ≤ 1.0 / 1.1) NU sunt funcții —
     // se aleg separat ca grad militar. Le scoatem din lista de funcții.
-    list = list.filter((e) => !esteRandSoldaDeGrad(e, variant.soldeGrad));
-    // Toate cuvintele căutate trebuie să apară (în nume, grad, capitol sau treaptă),
-    // fără diacritice — „medic primar" găsește și „Medic *1)" + grad „primar".
-    const tokens = foldText(query).split(" ").filter(Boolean);
-    if (tokens.length) {
-      list = list.filter((e) => {
-        const h = foldText([e.functie, e.grad, e.capitol, e.subcapitol ?? ""].join(" "));
-        return tokens.every((t) => h.includes(t));
-      });
+    const functii = all.filter((e) => !esteRandSoldaDeGrad(e, variant.soldeGrad));
+    const extra = (e: CoefEntry) => denumiriDinNote(e, variant.id);
+    const cautare = cautaFunctii(anexa ? functii.filter((e) => e.anexa === anexa) : functii, query, extra);
+    // Dacă aici nu se potrivește tot ce a scris omul, poate funcția e la alt sector.
+    let inAlteSectoare: string[] = [];
+    if (anexa && query.trim().length >= 3 && (!cautare.rezultate.length || cautare.corectat || cautare.ignorate.length)) {
+      const peste = cautaFunctii(functii, query, extra);
+      if (!peste.ignorate.length) {
+        inAlteSectoare = [...new Set(peste.rezultate.map((e) => e.anexa))].filter((a) => a !== anexa).slice(0, 3);
+      }
     }
-    return list.slice(0, 150);
+    return { filtered: cautare.rezultate.slice(0, 150), total: cautare.rezultate.length, cautare, inAlteSectoare };
   }, [all, anexa, query, variant]);
 
   const fam = FAMILII.find((f) => f.anexa === anexa);
@@ -645,7 +637,9 @@ function StepFunctie({
         title="Ce funcție ocupi?"
         desc={
           fam
-            ? `Caută în ${fam.nume}. ${filtered.length === 150 ? "150+ funcții disponibile." : filtered.length + " funcții disponibile."}`
+            ? `Caută în ${fam.nume}. ${
+                total === 1 ? "O funcție găsită" : `${total} ${total % 100 >= 20 || (total > 0 && total % 100 === 0) ? "de " : ""}funcții găsite`
+              }${total > 150 ? ", vezi primele 150" : ""}.`
             : "Caută funcția ta."
         }
         IconFn={Briefcase}
@@ -655,16 +649,33 @@ function StepFunctie({
         <input
           autoFocus
           type="search"
-          placeholder="Caută... ex: profesor, medic, inspector, secretar"
+          aria-label="Caută funcția"
+          placeholder="ex: asistentă medicală"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           className="w-full rounded-xl border-2 border-slate-200 pl-12 pr-4 py-3 text-base focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-100 transition"
         />
       </div>
+      <MesajCautare corectat={cautare.corectat} ignorate={cautare.ignorate} gasite={total} />
+      {inAlteSectoare.length > 0 && (
+        <div className="mt-2 flex flex-wrap items-center gap-2 text-sm text-slate-600">
+          <span>Am găsit și în alt sector:</span>
+          {inAlteSectoare.map((a) => (
+            <button
+              key={a}
+              type="button"
+              onClick={() => onAnexa(a)}
+              className="min-h-[44px] rounded-full border border-brand-200 bg-brand-50 px-4 py-2 text-sm font-semibold text-brand-800 transition hover:border-brand-400"
+            >
+              {FAMILII.find((f) => f.anexa === a)?.nume ?? `Anexa ${a}`}
+            </button>
+          ))}
+        </div>
+      )}
       <div className="mt-3 max-h-[360px] overflow-y-auto rounded-xl border border-slate-200 bg-slate-50">
         {filtered.length === 0 ? (
           <p className="p-8 text-center text-sm text-slate-500">
-            Nu am găsit nimic. Încearcă alte cuvinte cheie sau revino la pasul anterior.
+            Nu am găsit funcția în acest sector. Încearcă denumirea din contractul tău sau alege alt sector.
           </p>
         ) : (
           <ul className="divide-y divide-slate-200 bg-white">
@@ -696,18 +707,12 @@ function StepFunctie({
                       </span>
                       <div className="flex-1 min-w-0">
                         <div className="font-medium text-slate-900 text-sm">
-                          {e.functie}
+                          {numeCurat(e.functie)}
                         </div>
                         <div className="text-xs text-slate-500 mt-0.5">
-                          {[
-                            e.studii && `Studii ${e.studii}`,
-                            e.grad,
-                            e.vechime,
-                            e.subcapitol,
-                          ]
-                            .filter(Boolean)
-                            .join(" · ")}
+                          {detaliiFunctie(e)}
                         </div>
+                        <ExplicatiiFunctie e={e} variantaId={variant.id} scurt />
                       </div>
                       {isSel && <Check className="shrink-0 w-5 h-5 text-brand-600" />}
                     </div>
@@ -721,9 +726,8 @@ function StepFunctie({
       <div className="mt-3 flex items-start gap-2 text-xs text-slate-500">
         <Lightbulb className="shrink-0 w-4 h-4 text-amber-500 mt-0.5" strokeWidth={2} />
         <p>
-          Pentru funcții cu grade (Grad I, Grad II) sau vechime specifică (ex.
-          „peste 25 ani") alege varianta exactă care ți se potrivește — coeficientul
-          diferă.
+          Numărul din stânga e coeficientul funcției. Diferă după grad și vechime
+          (de exemplu „peste 25 ani”), deci alege rândul care ți se potrivește.
         </p>
       </div>
     </div>
@@ -748,7 +752,7 @@ function StepVechime({
       <StepHeader
         nr={3}
         title="Câți ani de vechime în muncă ai?"
-        desc="Toată vechimea în muncă (inclusiv sectorul privat — art. 13 alin. 6). E diferită de vechimea în învățământ/specialitate din grilă (aceea a stabilit deja coeficientul); gradația se adaugă peste coeficient, fiindcă grila e la gradația 0."
+        desc="Pune toată vechimea în muncă, și cea de la privat (art. 13 alin. 6). Din ea iese gradația, adică majorarea pentru vechime."
         IconFn={Award}
       />
       <div className="flex items-center justify-center gap-4 py-6">
@@ -783,7 +787,7 @@ function StepVechime({
         </div>
       )}
       <details className="mt-5">
-        <summary className="cursor-pointer text-sm text-slate-600 hover:text-slate-900 select-none">
+        <summary className="cursor-pointer py-3 text-sm text-slate-600 hover:text-slate-900 select-none">
           Vezi tabelul complet al gradațiilor
         </summary>
         <div className="mt-3 overflow-hidden rounded-xl border border-slate-200">
@@ -860,7 +864,7 @@ function StepSporuri({
       <StepHeader
         nr={4}
         title="Beneficiezi de sporuri?"
-        desc="Bifează doar cele care ți se aplică efectiv. Plafonul de 20% (art. 21) se aplică agregat pe ordonatorul principal de credite, nu individual — îți semnalăm doar dacă suma ta personală îl depășește."
+        desc="Bifează doar sporurile pe care le primești. Limita de 20% din art. 21 e pentru toată instituția, nu pentru un om, așa că nu tăiem nimic din calcul."
         IconFn={TrendingUp}
       />
 
@@ -871,7 +875,7 @@ function StepSporuri({
               Ore normă / lună (programul lunar de lucru)
             </span>
             <span className="block text-xs text-slate-500 mt-0.5 leading-snug">
-              Numitorul tarifului orar (tarif orar = salariu de bază ÷ ore normă). Completează numărul exact de ore al lunii respective — îl găsești pe fluturaș. Reper orientativ: ~{ORE_NORMA_REPER} h/lună la normă întreagă.
+              Câte ore ai de lucrat în luna aceea. Le găsești pe fluturaș. La normă întreagă sunt cam {ORE_NORMA_REPER}. Din ele iese salariul pe oră.
             </span>
             <div className="mt-2 flex items-center gap-2">
               <input
@@ -881,14 +885,15 @@ function StepSporuri({
                 value={oreNorma || ""}
                 placeholder="ex: 168"
                 onChange={(e) => setOreNorma(clampNumber(Number(e.target.value), 0, 400))}
-                className="w-24 rounded border border-slate-300 px-2 py-1 text-sm tabular-nums"
+                className="w-24 min-h-[44px] rounded-lg border border-slate-300 px-3 py-2 text-base tabular-nums"
               />
               <span className="text-xs text-slate-600">ore / lună</span>
             </div>
           </label>
           {oreNorma <= 0 && (
-            <p className="mt-2 text-xs font-medium text-amber-800">
-              ⚠ Completează orele de normă ca sporurile orare bifate să fie calculate.
+            <p className="mt-2 flex items-start gap-1.5 text-xs font-medium text-amber-800">
+              <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" strokeWidth={2} aria-hidden="true" />
+              Completează orele de normă. Fără ele, sporurile pe oră nu intră în calcul.
             </p>
           )}
         </div>
@@ -896,8 +901,8 @@ function StepSporuri({
 
       {generale.length > 0 && (
         <SubSectionSporuri
-          title="Sporuri generale (Cap. IV)"
-          subtitle="Aplicabile transversal — CFP, fonduri UE, ore noapte/suplimentare, handicap, premii performanță, etc."
+          title="Sporuri generale"
+          subtitle="Se dau în mai multe sectoare: ore suplimentare, handicap, proiecte europene și altele."
           sporuri={sporuri}
           list={generale}
           toggle={toggle}
@@ -909,8 +914,8 @@ function StepSporuri({
 
       {specifice.length > 0 && (
         <SubSectionSporuri
-          title={`Sporuri specifice Anexei ${anexa}${anexaNume ? ` — ${anexaNume}` : ""}`}
-          subtitle="Reglementări proprii sectorului tău — vezi descrierea fiecăruia pentru articolul aplicabil."
+          title={`Sporuri pentru ${anexaNume || `Anexa ${anexa}`}`}
+          subtitle="Doar pentru sectorul tău. Articolul din proiect e scris la fiecare."
           sporuri={sporuri}
           list={specifice}
           toggle={toggle}
@@ -989,6 +994,7 @@ function SubSectionSporuri({
                   {spor.descriere && (
                     <div className="text-xs text-slate-500 mt-1 leading-snug">{spor.descriere}</div>
                   )}
+                  {spor.nesigur && <SporNesigur text={spor.nesigur} />}
                   {activ && spor.inputKind === "orar" && (
                     <div className="mt-2 flex items-center gap-2 flex-wrap">
                       <input
@@ -1001,10 +1007,10 @@ function SubSectionSporuri({
                           setOre(spor.id, clampNumber(Number(e.target.value), 0, 400))
                         }
                         onClick={(e) => e.stopPropagation()}
-                        className="w-20 rounded border border-slate-300 px-2 py-1 text-sm tabular-nums"
+                        className="w-24 min-h-[44px] rounded-lg border border-slate-300 px-3 py-2 text-base tabular-nums"
                       />
                       <span className="text-xs text-slate-600">{spor.unitateOre ?? "ore / lună"}</span>
-                      <span className="text-[11px] text-slate-400">× {spor.valoare}% din tariful orar</span>
+                      <span className="text-xs text-slate-500">× {spor.valoare}% din salariul pe oră</span>
                     </div>
                   )}
                   {activ && spor.inputKind === "selectie" && (
@@ -1013,7 +1019,7 @@ function SubSectionSporuri({
                         value={st?.procent ?? spor.valoare}
                         onChange={(e) => setProcent(spor.id, Number(e.target.value))}
                         onClick={(e) => e.stopPropagation()}
-                        className="rounded border border-slate-300 px-2 py-1 text-sm"
+                        className="min-h-[44px] w-full min-w-0 rounded-lg border border-slate-300 px-3 py-2 text-base"
                       >
                         {spor.optiuni?.map((o) => (
                           <option key={o.valoare} value={o.valoare}>
@@ -1034,26 +1040,27 @@ function SubSectionSporuri({
                           setFractie(spor.id, clampNumber(Number(e.target.value), 0, 100))
                         }
                         onClick={(e) => e.stopPropagation()}
-                        className="w-16 rounded border border-slate-300 px-2 py-1 text-sm tabular-nums"
+                        className="w-24 min-h-[44px] rounded-lg border border-slate-300 px-3 py-2 text-base tabular-nums"
                       />
-                      <span className="text-xs text-slate-600">% din timp lucrat în condiții</span>
-                      <span className="text-[11px] text-slate-400">→ {spor.valoare}% × fracțiune</span>
+                      <span className="text-xs text-slate-600">% din timp lucrat în aceste condiții</span>
                     </div>
                   )}
-                  {activ && spor.tip === "procent" && !spor.inputKind && (
+                  {activ && spor.tip === "procent" && (!spor.inputKind || (spor.inputKind === "proportional" && spor.maxim)) && (
                     <div className="mt-2 flex items-center gap-2">
                       <input
                         type="number"
                         min={0}
-                        max={spor.valoare}
+                        max={spor.maxim ?? spor.valoare}
                         value={st?.procent ?? spor.valoare}
                         onChange={(e) =>
                           setProcent(spor.id, clampNumber(Number(e.target.value), 0, 100))
                         }
                         onClick={(e) => e.stopPropagation()}
-                        className="w-16 rounded border border-slate-300 px-2 py-1 text-sm tabular-nums"
+                        className="w-24 min-h-[44px] rounded-lg border border-slate-300 px-3 py-2 text-base tabular-nums"
                       />
-                      <span className="text-xs text-slate-600">% din baza</span>
+                      <span className="text-xs text-slate-600">
+                        % din salariul de bază{spor.maxim ? ` (între ${spor.valoare} și ${spor.maxim})` : ""}
+                      </span>
                     </div>
                   )}
                   {activ && spor.tip === "lei" && (
@@ -1068,13 +1075,13 @@ function SubSectionSporuri({
                           setProcent(spor.id, clampNumber(Number(e.target.value), 0, 5000))
                         }
                         onClick={(e) => e.stopPropagation()}
-                        className="w-20 rounded border border-slate-300 px-2 py-1 text-sm tabular-nums"
+                        className="w-24 min-h-[44px] rounded-lg border border-slate-300 px-3 py-2 text-base tabular-nums"
                       />
                       <span className="text-xs text-slate-600">lei / lună</span>
                     </div>
                   )}
-                  <div className="mt-1.5 text-[10px] uppercase tracking-wider text-slate-400 font-semibold">
-                    {spor.inclusInPlafon20 ? "în plafonul 20%" : "exceptat de la plafon"}
+                  <div className="mt-1.5 text-xs text-slate-500">
+                    {spor.inclusInPlafon20 ? "Intră în limita de 20%" : "Nu intră în limita de 20%"}
                   </div>
                 </div>
               </div>
@@ -1115,6 +1122,7 @@ function StepActual({
   setReducerePiccj,
   aplicaDsp,
   esteDsp,
+  sporuriFaraDsp,
   setEsteDsp,
   salariuActualExcluderi,
   setSalariuActualExcluderi,
@@ -1152,6 +1160,7 @@ function StepActual({
   setReducerePiccj: (b: boolean) => void;
   aplicaDsp: boolean;
   esteDsp: boolean;
+  sporuriFaraDsp: string[];
   setEsteDsp: (b: boolean) => void;
   salariuActualExcluderi: number;
   setSalariuActualExcluderi: (n: number) => void;
@@ -1225,7 +1234,7 @@ function StepActual({
               <button
                 onClick={() => setConducereOverride(null)}
                 className={
-                  "text-xs px-3 py-1.5 rounded-lg border-2 transition " +
+                  "min-h-[44px] text-sm px-4 py-2 rounded-lg border-2 transition " +
                   (conducereOverride === null
                     ? "bg-amber-600 text-white border-amber-600"
                     : "bg-white border-amber-200 text-amber-900 hover:border-amber-400")
@@ -1236,13 +1245,13 @@ function StepActual({
               <button
                 onClick={() => setConducereOverride(false)}
                 className={
-                  "text-xs px-3 py-1.5 rounded-lg border-2 transition " +
+                  "min-h-[44px] text-sm px-4 py-2 rounded-lg border-2 transition " +
                   (conducereOverride === false
                     ? "bg-amber-600 text-white border-amber-600"
                     : "bg-white border-amber-200 text-amber-900 hover:border-amber-400")
                 }
               >
-                Nu, e funcție de execuție → aplică gradații
+                Nu, e funcție de execuție (adaugă gradații)
               </button>
             </div>
           </div>
@@ -1250,7 +1259,7 @@ function StepActual({
 
         {!esteConducereAuto && !coefIncludeVechime && (
           <details className="rounded-2xl border border-slate-200 bg-white p-4 text-sm">
-            <summary className="cursor-pointer text-slate-700 select-none">
+            <summary className="cursor-pointer py-3 text-slate-700 select-none">
               Ești pe funcție de conducere și nu am detectat-o?
             </summary>
             <div className="mt-3 flex flex-wrap items-center gap-2">
@@ -1258,7 +1267,7 @@ function StepActual({
               <button
                 onClick={() => setConducereOverride(null)}
                 className={
-                  "text-xs px-3 py-1.5 rounded-lg border-2 transition " +
+                  "min-h-[44px] text-sm px-4 py-2 rounded-lg border-2 transition " +
                   (conducereOverride === null
                     ? "bg-slate-700 text-white border-slate-700"
                     : "bg-white border-slate-200 text-slate-700 hover:border-slate-400")
@@ -1269,13 +1278,13 @@ function StepActual({
               <button
                 onClick={() => setConducereOverride(true)}
                 className={
-                  "text-xs px-3 py-1.5 rounded-lg border-2 transition " +
+                  "min-h-[44px] text-sm px-4 py-2 rounded-lg border-2 transition " +
                   (conducereOverride === true
                     ? "bg-slate-700 text-white border-slate-700"
                     : "bg-white border-slate-200 text-slate-700 hover:border-slate-400")
                 }
               >
-                Da, conducere → nu aplica gradații
+                Da, conducere (fără gradații)
               </button>
             </div>
           </details>
@@ -1305,12 +1314,12 @@ function StepActual({
             Deducerea de bază (art. 77 alin. 4 Cod fiscal) se acordă doar pentru un venit brut de până
             la salariul minim + 2.000 lei; peste, doar deducerile de mai jos.
           </span>
-          <label className="mt-4 flex items-center gap-2 text-sm text-slate-700">
+          <label className="mt-4 flex min-h-[44px] items-center gap-3 text-sm text-slate-700">
             <input
               type="checkbox"
               checked={sub26Ani}
               onChange={(e) => setSub26Ani(e.target.checked)}
-              className="h-4 w-4 rounded border-slate-300"
+              className="h-5 w-5 shrink-0 rounded border-slate-300"
             />
             Am până la 26 de ani (deducere suplimentară 15% din salariul minim, art. 77 alin. 10 lit. a)
           </label>
@@ -1349,7 +1358,7 @@ function StepActual({
                 className="mt-3 w-full rounded-xl border border-indigo-300 bg-white px-3 py-2.5 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-100"
               >
                 <option value="">— nu sunt conducere / nu se aplică —</option>
-                <optgroup label="ÎCCJ și Parchetul de pe lângă ÎCCJ (DNA / DIICOT)">
+                <optgroup label="Înalta Curte și Parchetul de pe lângă ea (DNA, DIICOT)">
                   {COEFICIENTI_CONDUCERE_JUSTITIE.filter((c) => c.categorie === "ICCJ").map((c) => (
                     <option key={c.id} value={c.coef}>
                       {c.coef.toFixed(2)} — {c.label}
@@ -1366,7 +1375,7 @@ function StepActual({
               </select>
               {coefSuplimentConducere > 0 && (
                 <p className="mt-2 text-xs text-indigo-700">
-                  Coef. ales: <strong className="tabular-nums">{coefSuplimentConducere}</strong> × val. ref. = adaos la indemnizația de încadrare.
+                  Coef. ales: <strong className="tabular-nums">{coefSuplimentConducere}</strong> × valoarea de referință se adaugă la indemnizația de încadrare.
                 </p>
               )}
             </label>
@@ -1404,9 +1413,9 @@ function StepActual({
                   <button
                     type="button"
                     onClick={() => setSoldaGradKey(null)}
-                    className="font-medium text-sky-700 underline hover:text-sky-900"
+                    className="min-h-[44px] px-2 font-medium text-sky-700 underline hover:text-sky-900"
                   >
-                    Revino la auto
+                    Folosește gradul dedus
                   </button>
                 )}
               </div>
@@ -1451,7 +1460,7 @@ function StepActual({
               {coefSuplimRiscAparare > 0 && (
                 <p className="mt-2 text-xs text-rose-700">
                   Solda de funcție crește cu{" "}
-                  <strong className="tabular-nums">{coefSuplimRiscAparare}</strong> × val. ref. înainte de gradații.
+                  <strong className="tabular-nums">{coefSuplimRiscAparare}</strong> × valoarea de referință, înainte de gradații.
                 </p>
               )}
             </label>
@@ -1486,11 +1495,11 @@ function StepActual({
               />
               <div className="flex-1 min-w-0">
                 <div className="font-semibold text-slate-900 text-sm">
-                  Reducere -10% (specialiști PÎCCJ / DNA / DIICOT / polițiști judiciari)
+                  Reducere de 10% (specialiști la Parchetul General, DNA, DIICOT și polițiști judiciari)
                 </div>
                 <div className="text-xs text-slate-600 mt-1 leading-snug">
-                  Anexa V Art. 20 / Art. 17 alin. (3)-(5) — pentru specialiștii din cadrul
-                  PÎCCJ, DNA, DIICOT și pentru ofițerii de poliție judiciară, salariul
+                  Anexa V Art. 20 / Art. 17 alin. (3)-(5) — pentru specialiștii din Parchetul
+                  de pe lângă Înalta Curte, DNA, DIICOT și pentru ofițerii de poliție judiciară, salariul
                   de bază se calculează cu reducere de 10% față de funcțiile asimilate.
                 </div>
               </div>
@@ -1529,9 +1538,9 @@ function StepActual({
                   Lucrez la Direcția de Sănătate Publică (DSP)
                 </div>
                 <div className="text-xs text-slate-600 mt-1 leading-snug">
-                  Anexa II Art. 7 alin. (6) — personalul DSP poate beneficia DOAR de
-                  sporurile condiții lit. a (neonatologie), b (nivel I), c (nivel II)
-                  și e (radiații). Sporul lit. d (condiții grele 5%) NU se aplică.
+                  Personalul DSP nu primește toate sporurile de condiții (Anexa II, art. 7 alin. 6).
+                  {sporuriFaraDsp.length > 0 &&
+                    ` Dacă bifezi, scoatem din calcul: ${sporuriFaraDsp.join("; ")}.`}
                 </div>
               </div>
             </div>
@@ -1544,9 +1553,8 @@ function StepActual({
               Salariul tău BRUT actual TOTAL ({variant.referintaDiferentaTranzitorie})
             </span>
             <span className="block text-xs text-slate-500 mt-0.5">
-              Opțional — pentru calcul diferență tranzitorie ({variant.articolDiferentaTranzitorie}). Introdu valoarea
-              TOTALĂ brută (cu toate sporurile/premiile/stimulentele). Excluderile le bifezi
-              mai jos.
+              Opțional. Pune brutul total de pe fluturaș, cu toate sporurile. Dacă după proiect ai
+              avea mai puțin, legea ți-ar păstra diferența ({variant.articolDiferentaTranzitorie}).
             </span>
             <div className="mt-3 flex items-center gap-2">
               <input
@@ -1610,11 +1618,12 @@ function StepActual({
               Valoarea de referință
             </span>
             <span className="block text-xs text-slate-500 mt-0.5">
-              Pentru <strong>{variant.perioadaValoareReferinta}</strong> este fixată prin
-              lege la{" "}
+              Pentru <strong>{variant.perioadaValoareReferinta}</strong> proiectul o fixează
+              la{" "}
               <strong>{variant.valoareReferinta.toLocaleString("ro-RO")} lei</strong> (
               {variant.articolValoareReferinta}, varianta din {variant.eticheta}). Din 2028
-              va fi stabilită anual prin HG. Modifică dacă vrei să simulezi alte valori.
+              ar fi stabilită în fiecare an prin hotărâre de Guvern. Schimb-o dacă vrei să
+              vezi alte variante.
             </span>
             <div className="mt-3 flex items-center gap-2 flex-wrap">
               <input
@@ -1625,13 +1634,13 @@ function StepActual({
                 className="w-32 rounded-xl border border-slate-300 px-3 py-2.5 text-lg tabular-nums focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100"
               />
               <span className="text-sm text-slate-600">lei</span>
-              <div className="ml-auto flex gap-1">
+              <div className="flex flex-wrap gap-2 sm:ml-auto">
                 {valoriRapide(variant.valoareReferinta).map((v) => (
                   <button
                     key={v}
                     onClick={() => setValRef(v)}
                     className={
-                      "text-xs px-2.5 py-1.5 rounded-lg border transition tabular-nums " +
+                      "min-h-[44px] text-sm px-3 py-2 rounded-lg border transition tabular-nums " +
                       (valRef === v
                         ? "bg-brand-600 text-white border-brand-600"
                         : "bg-white text-slate-600 border-slate-200 hover:border-brand-300")
@@ -1706,18 +1715,34 @@ function StepRezultat({
     <div className="space-y-5">
       <header className="mb-2">
         <div className="text-xs font-bold tracking-wider text-brand-600 uppercase mb-1">
-          Rezultatul tău
+          După proiectul din {variant.eticheta}
         </div>
         <h2 className="text-2xl md:text-3xl font-bold text-slate-900 leading-tight">
-          {functie.functie}
+          {numeCurat(functie.functie)}
         </h2>
         <p className="mt-1 text-sm text-slate-600">
           Anexa {functie.anexa} · {functie.capitol}
-          {functie.studii && ` · Studii ${functie.studii}`}
-          {functie.grad && ` · ${functie.grad}`}
-          {functie.vechime && ` · ${functie.vechime}`}
+          {detaliiFunctie(functie) && ` · ${detaliiFunctie(functie)}`}
         </p>
+        <ExplicatiiFunctie e={functie} variantaId={variant.id} />
       </header>
+
+      <div className="flex items-start gap-3 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-900">
+        <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-rose-600" strokeWidth={2} aria-hidden="true" />
+        <p>
+          <strong>Nu e salariul de azi.</strong> E o estimare după un proiect de lege neadoptat. Ca să
+          verifici salariul de azi, uită-te în lista de salarii a instituției tale, făcută după {LEGEA_DE_AZI}.{" "}
+          <a
+            href={STADIU_SURSE.listaObligatorie.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline underline-offset-2"
+          >
+            Instituția trebuie s-o publice
+          </a>
+          .
+        </p>
+      </div>
 
       <div className="grid sm:grid-cols-3 gap-3">
         <BigCard
@@ -1728,7 +1753,7 @@ function StepRezultat({
               ? `soldă funcție ${fmt(salariuBaza)} + soldă grad ${fmt(soldaGrad)} lei`
               : skipGradatii
               ? `coef ${functie.coeficient.toFixed(3)} × ${fmt(valRef)} lei`
-              : `coef ${functie.coeficient.toFixed(3)} × ${fmt(valRef)} × gr. ${gradatie}`
+              : `coef ${functie.coeficient.toFixed(3)} × ${fmt(valRef)} cu gradația ${gradatie}`
           }
         />
         <BigCard
@@ -1739,7 +1764,7 @@ function StepRezultat({
         <BigCard
           label="Salariu NET (în mână)"
           value={`${fmt(tax.salariuNet)} lei`}
-          sub="după CAS / CASS / impozit"
+          sub="după pensie, sănătate și impozit"
           highlight
         />
       </div>
@@ -1798,7 +1823,7 @@ function StepRezultat({
               <>
                 <TrendingDown className="w-5 h-5 text-amber-700" />
                 <span className="text-amber-800">
-                  Primești diferență tranzitorie: +{fmt(diferentaTranzitorie)} lei/lună
+                  Ai păstra diferența: +{fmt(diferentaTranzitorie)} lei/lună
                 </span>
               </>
             ) : cresterePotentiala > 0 ? (
@@ -1817,7 +1842,7 @@ function StepRezultat({
           </div>
           {diferentaTranzitorie > 0 && (
             <p className="mt-2 text-xs text-amber-800/80">
-              Drept individual până la egalizare — {variant.articolDiferentaTranzitorie}.
+              Dacă proiectul ar deveni lege, diferența s-ar plăti separat ({variant.articolDiferentaTranzitorie}).
               {variant.limitaDiferentaTranzitorie
                 ? ` Acordat lunar, cel târziu până la ${variant.limitaDiferentaTranzitorie}.`
                 : " Se reduce pe măsura creșterilor salariale ulterioare, până la stingere (fără dată-limită în această variantă)."}
@@ -1827,15 +1852,15 @@ function StepRezultat({
       )}
 
       <details className="rounded-2xl border border-slate-200 bg-white p-5" open>
-        <summary className="cursor-pointer text-sm font-semibold text-slate-800 select-none">
+        <summary className="cursor-pointer py-3 text-sm font-semibold text-slate-800 select-none">
           Vezi cum am calculat
         </summary>
         <div className="mt-4 grid sm:grid-cols-2 gap-x-8 gap-y-1.5 text-sm">
           <LineItem
             label={
               skipGradatii
-                ? "Coeficient × valoare referință"
-                : "Coeficient × val. ref. (gradația 0)"
+                ? "Coeficient × valoarea de referință"
+                : "Coeficient × valoarea de referință (gradația 0)"
             }
             value={`${fmt(Math.round(salariuG0))} lei`}
           />
@@ -1868,14 +1893,14 @@ function StepRezultat({
           )}
           {tax.sporuriProcent > 0 && (
             <LineItem
-              label="+ Sporuri în plafon"
+              label="+ Sporuri în limita de 20%"
               value={`+${fmt(tax.sporuriProcent)} lei`}
               positive
             />
           )}
           {tax.sporuriExceptate > 0 && (
             <LineItem
-              label="+ Sporuri exceptate"
+              label="+ Sporuri în afara limitei de 20%"
               value={`+${fmt(tax.sporuriExceptate)} lei`}
               positive
             />
@@ -1919,20 +1944,27 @@ function StepRezultat({
         </div>
       )}
 
-      <div className="flex items-start gap-3 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-xs text-slate-600">
+      <div className="flex items-start gap-3 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-600">
         <Info className="shrink-0 w-4 h-4 text-slate-500 mt-0.5" />
         <div>
-          <strong>Nu sunt incluse în calcul:</strong> indemnizația de hrană (circa 347 lei/lună),
-          voucherele de vacanță (1.450 lei/an) și alte drepturi reglementate prin acte
-          separate de proiectul MMFTSS. Aceste sume se adaugă peste salariul net afișat
-          aici, fără să fie supuse impozitului pe venit.
+          <strong>Hrana și voucherele de vacanță nu sunt în calcul.</strong> Azi hrana e de 347 de lei
+          brut pe lună, doar pentru salarii de până la 6.000 de lei net. După proiect, ar intra în
+          salariul de bază (
+          <a href={STADIU_SURSE.hrana.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
+            {STADIU_SURSE.hrana.titlu}
+          </a>
+          ), deci nu o aduna la rezultat. Voucherele sunt de 800 de lei în 2026 (
+          <a href={STADIU_SURSE.vouchere.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
+            {STADIU_SURSE.vouchere.titlu}
+          </a>
+          ). Nesigur: textul proiectului nu pomenește nici hrana, nici voucherele.
         </div>
       </div>
 
       <div className="flex flex-col sm:flex-row gap-3 pt-2">
         <button
           onClick={onReset}
-          className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-full border-2 border-slate-300 px-5 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition"
+          className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border-2 border-slate-300 px-5 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition"
         >
           <RefreshCw className="w-4 h-4" /> Calculează pentru alt rol
         </button>
@@ -1942,8 +1974,8 @@ function StepRezultat({
               if (typeof window !== "undefined" && navigator.share) {
                 navigator
                   .share({
-                    title: "Calculator Salariu Bugetari",
-                    text: `Salariu net estimat: ${fmt(tax.salariuNet)} lei pentru ${functie.functie}`,
+                    title: "Calculator de salarii pentru bugetari",
+                    text: `${numeCurat(functie.functie)}: ${fmt(tax.salariuNet)} lei net, estimare după proiectul de lege neadoptat`,
                     url: linkPartajare(window.location),
                   })
                   .catch(() => {});
@@ -1979,7 +2011,7 @@ function StepRezultat({
         Estimare orientativă. Proiectul de lege nu este adoptat; calculele se bazează pe
         varianta {variant.numar} a proiectului ({variant.eticheta}), cu valoarea de
         referință de {variant.valoareReferinta.toLocaleString("ro-RO")} lei.
-        Verifică fluturașul de salariu emis de angajator pentru valorile exacte.
+        Fluturașul de azi e făcut după {LEGEA_DE_AZI}.
       </p>
     </div>
   );

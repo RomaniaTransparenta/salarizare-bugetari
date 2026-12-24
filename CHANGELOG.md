@@ -5,6 +5,14 @@ Formatul urmează [Keep a Changelog](https://keepachangelog.com/ro/1.1.0/).
 
 ## [Nepublicat]
 
+### Calculatorul spune ce calculează (24 decembrie 2026)
+- **Titlul, primul ecran, bannerul și rezultatul** spun că suma e după un proiect de lege neadoptat și că nu arată dacă salariul de azi e corect. Pentru azi trimitem la lista de salarii a instituției (Legea 153/2017, art. 33). Stadiul proiectului stă într-un singur loc, `lib/stadiu.ts`, cu sursele lui.
+- **Căutarea funcției** găsește femininul, textul fără diacritice, greșelile mici și denumirile uzuale, inclusiv cele din notele de subsol ale grilei (`lib/cautare.ts`, 52 de denumiri în teste).
+- **Sporurile din sănătate** diferă acum pe variante (`lib/sporuri-sanatate.ts`): 20 august din anexa publicată (`public/sources/Anexa-II-cap-II-20-august-2026.pdf`), 17 iulie din presă, marcat „Nesigur”. Până acum toate variantele foloseau procentele din mai. Munca de noapte apare și la sănătate și nu se adună cu sporul de ture; ATI e doar la un spor.
+- **Hrana și voucherele**: textul vechi dădea sume greșite și spunea că se adună la net. Nu mai spune asta.
+- **Sporuri nesigure**: 13 sporuri de la justiție și apărare, cu baza de calcul sau articolul neclar, au nota „Nesigur”. Cifrele lor nu s-au schimbat.
+- **Pe ecran**: denumirile fără semnele notelor de subsol, notele și prescurtările explicate, ținte de 44 px, bara de sus nu mai acoperă titlul pasului pe telefon.
+
 ### Corecții de calcul — audit din 24 septembrie 2026
 Fiecare regulă verificată pe sursa oficială; tabelul complet în `docs/verificare-calcule-2026-09-24.md`.
 - **Deducerea personală** (Cod fiscal art. 77, forma OG 16/2022, consolidată pe legislatie.just.ro la 08.08.2026): codul folosea formula de dinainte de 2023 (510 lei + 160 lei/persoană, pe trepte de 100 lei). Acum: 20/25/30/35/45% din salariul minim, minus 0,5 pp pe fiecare tranșă de 50 lei, 0 peste minim + 2.000 lei; plus deducerile suplimentare (alin. 10): 15% din salariul minim sub 26 de ani, 100 lei/copil înscris în învățământ (câmpuri noi în Wizard și parametri opționali în MCP). Exemplu: brut 4.325 lei fără persoane — impozit 235 → 195 lei, net +40 lei.
