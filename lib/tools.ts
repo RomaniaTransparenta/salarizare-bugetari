@@ -4,7 +4,7 @@
  *
  * Toate tool-urile care depind de date acceptă parametrul opțional `varianta`
  * (2026-05-25 / 2026-07-17 / 2026-08-20). Lipsă → varianta implicită
- * (ultimul text oficial). Apelurile vechi, fără `varianta`, rămân valide.
+ * (ultima din calculator). Apelurile vechi, fără `varianta`, rămân valide.
  */
 import { z } from "zod";
 import {
@@ -24,6 +24,10 @@ import {
   type VariantaId,
 } from "./variants";
 import { getFunctii, numarFunctii } from "./variants-data";
+import { STADIU_TEXT } from "./stadiu";
+import { cautaFunctii } from "./cautare";
+import { numeCurat } from "./denumiri";
+import { denumiriDinNote, noteFunctie } from "./note";
 
 const VARIANTA_DESC =
   "Varianta proiectului de lege: " +
@@ -31,19 +35,9 @@ const VARIANTA_DESC =
     (v) =>
       `${v.id} = ${v.eticheta} (valoare de referință ${v.valoareReferinta} lei, în vigoare de la ${v.intrareInVigoareText})`,
   ).join("; ") +
-  `. Implicit: ${VARIANTA_IMPLICITA} (ultimul text oficial publicat).`;
+  `. Implicit: ${VARIANTA_IMPLICITA} (ultima variantă din calculator).`;
 
 const variantaSchema = z.enum(VARIANTA_IDS).optional().describe(VARIANTA_DESC);
-
-const fold = (s: string) =>
-  s
-    .toLowerCase()
-    .replace(/[șş]/g, "s")
-    .replace(/[țţ]/g, "t")
-    .replace(/[ăâ]/g, "a")
-    .replace(/î/g, "i")
-    .replace(/\s+/g, " ")
-    .trim();
 
 /* ============ SCHEMAS ============ */
 
@@ -165,32 +159,29 @@ export function searchFunction(input: z.infer<typeof searchFunctionSchema>) {
   const vid: VariantaId = input.varianta ?? VARIANTA_IMPLICITA;
   let list = getFunctii(vid);
   if (input.anexa) list = list.filter((e) => e.anexa === input.anexa);
-  // Căutare pe cuvinte (toate trebuie să apară), fără diacritice — „medic primar"
-  // găsește și rândul „Medic *1)" + grad „primar" din varianta 20 august.
-  const tokens = fold(input.query).split(" ").filter(Boolean);
-  if (tokens.length) {
-    list = list.filter((e) => {
-      const h = fold(`${e.functie} ${e.grad} ${e.capitol} ${e.subcapitol ?? ""} ${e.cod}`);
-      return tokens.every((t) => h.includes(t));
-    });
-  }
+  // Căutarea oamenilor: feminin sau masculin, fără diacritice, cu greșeli mici, denumiri uzuale.
+  const cautare = cautaFunctii(list, input.query, (e) => denumiriDinNote(e, vid));
+  list = cautare.rezultate;
   const results = list.slice(0, input.limit).map((e) => ({
-    functie: e.functie,
+    functie: numeCurat(e.functie),
     anexa: e.anexa,
     anexaNume: e.anexaNume,
     capitol: e.capitol,
     subcapitol: e.subcapitol,
     studii: e.studii || undefined,
-    grad: e.grad || undefined,
+    grad: numeCurat(e.grad) || undefined,
     vechime: e.vechime || undefined,
     coeficient: e.coeficient,
     coeficientEsalonat: e.coeficientEsalonat,
     cod: e.cod || undefined,
+    note: noteFunctie(e, vid).length ? noteFunctie(e, vid) : undefined,
   }));
   return {
     varianta: vid,
     total: list.length,
     afisate: results.length,
+    cautareCorectata: cautare.corectat ?? undefined,
+    cuvinteNegasite: cautare.ignorate.length ? cautare.ignorate : undefined,
     rezultate: results,
   };
 }
@@ -292,7 +283,7 @@ export function listVariante() {
   return {
     implicit: VARIANTA_IMPLICITA,
     context:
-      "Proiectul de lege NU a fost adoptat. Pe 26 august 2026 partidele au anunțat că nu au ajuns la consens (jalonul PNRR de 770 mil. € a fost pierdut) și s-au angajat să adopte legea până la sfârșitul anului. Cele trei variante de mai jos sunt textele oficiale publicate.",
+      `Proiectul de lege NU a fost adoptat. ${STADIU_TEXT} Cele trei variante de mai jos sunt textele din calculator. Forma publicată de Ministerul Muncii pe 27 august 2026 nu e inclusă. Salariile de azi se plătesc pe Legea 153/2017, care nu e în date.`,
     nemodelat: [
       "Sănătate (Anexa II cap. II, varianta 20 august): cele 6 categorii de unități și factorii de multiplicare pe grupe (min. 8/6/4/2%) se stabilesc anual prin HG — nu pot fi calculați.",
       "Indemnizația pentru titlul științific de doctor: 500 lei brut/lună, în afara plafonului (art. 39, varianta 20 august).",
@@ -420,7 +411,7 @@ export const MCP_INSTRUCTIUNI =
   "Proiectul nu este lege în vigoare: rezultatele sunt estimări pe textul proiectului, spune asta când dai o cifră. " +
   "Pentru un calcul, caută întâi funcția cu search_function: coeficientul și anexa pe care le întoarce sunt parametrii pentru calculate_salary. " +
   "La funcțiile de conducere, la Anexa V și la Anexa IX trimite coefIncludeVechime=true. La Anexa VI (militari, poliție, penitenciare) trimite anexa VI și, pentru solda de grad, soldaGradCoef; grila soldelor de grad pe variante e în list_variante. " +
-  "Fără parametrul varianta se folosește ultimul text oficial; diferențele dintre variante le dă list_variante, iar numerotarea articolelor pe variantă o dă get_law_article.";
+  "Fără parametrul varianta se folosește varianta din 20 august 2026; diferențele dintre variante le dă list_variante, iar numerotarea articolelor pe variantă o dă get_law_article.";
 
 export const TOOL_DEFINITIONS = [
   {
@@ -455,7 +446,7 @@ export const TOOL_DEFINITIONS = [
     title: "Variantele proiectului de lege",
     annotations: DOAR_CITIRE,
     description:
-      "Listează cele trei variante oficiale ale proiectului de lege (25 mai, 17 iulie, 20 august 2026): valoarea de referință, data intrării în vigoare, referința diferenței tranzitorii, grila soldelor de grad, ce s-a schimbat și ce NU este modelat. Proiectul nu a fost adoptat (26 august 2026).",
+      "Listează cele trei variante oficiale ale proiectului de lege (25 mai, 17 iulie, 20 august 2026): valoarea de referință, data intrării în vigoare, referința diferenței tranzitorii, grila soldelor de grad, ce s-a schimbat și ce NU este modelat. Proiectul nu a fost adoptat (stadiul la 24 decembrie 2026).",
     schema: z.object({}),
     handler: listVariante,
   },
