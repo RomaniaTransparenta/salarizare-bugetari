@@ -114,3 +114,27 @@ Legendă: **CORECT** · **GREȘIT → reparat** · **GREȘIT (nereparat)** · **
 2. `inputSchema` din `tools/list` e `{}` (zod v4 + zod-to-json-schema v3); soluția: `z.toJSONSchema()`.
 3. Plata orelor suplimentare (doar spor sau oră + spor) — de clarificat la adoptarea legii.
 4. Salariul minim și regulile fiscale din 2027 — de actualizat când apar.
+
+## Completare: 24 decembrie 2026
+
+Tabelul C spune „aceleași procente în 25 mai / 17 iul.”. La sănătate nu e așa: cele trei variante au procente diferite.
+Reparat în `lib/sporuri-sanatate.ts`, cu teste în `tests/sporuri-sanatate.test.mjs`.
+
+| Regulă | 25 mai | 17 iulie (din presă, nesigur) | 20 august (anexa publicată) |
+|---|---|---|---|
+| Ture | 10% | 15% | 15% |
+| Weekend și sărbători, tarif orar | +10% | +30% | +40% |
+| Gărzi în weekend | +10% | +20% | +30% |
+| Gardă la domiciliu | 15% | 40% | 40% |
+| Condiții, nivelul I | până la 40% (fără ATI) | până la 50% | 40–55% (cu ATI) |
+| Condiții, nivelul II | până la 50% (cu ATI) | până la 30% | 30–50% |
+| Condiții, nivelul III | nu există | nu știm | 15–30% |
+
+- Surse: Anexa II cap. II din [mai](../public/sources/ANEXA-II-Cap-II-REGLEMENTARI-specifice-varianta-20-mai-2026.docx)
+  și din [20 august](../public/sources/Anexa-II-cap-II-20-august-2026.pdf); pentru iulie,
+  [Digi24](https://www.digi24.ro/digieconomic/consumer/noua-lege-a-salarizarii-in-sanatate-sporuri-mai-mari-pentru-ture-si-garzi-bonusul-pentru-munca-in-weekend-creste-la-30-110671)
+  și [Medic24](https://medic24.ro/noua-lege-a-salarizarii-in-sanatate-cum-ar-urma-sa-fie-platite-turele-garzile-si-munca-in-weekend/).
+- Munca de noapte (art. 17, 25%) se dă și la sănătate, dar nu odată cu sporul de ture (Anexa II cap. II art. 1).
+- Sporurile marcate mai sus GREȘIT (nereparat) sau NEVERIFICABIL au acum nota „Nesigur” pe ecran. Cifrele nu s-au schimbat.
+- Rămâne: art. 14 din anexa din august (până la 30% pentru activități excepționale) nu e în calculator. Anexa pune
+  categoria III ca referință, iar grila xlsx scrie „Categoria II”: documentele se contrazic.

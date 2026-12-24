@@ -9,6 +9,7 @@ import { VARIANTE, VARIANTA_IMPLICITA, getVarianta, type Varianta } from "../var
 import { getFunctii, type CoefEntry } from "../variants-data";
 import { aplicaGradatie, calcBrut, GRADATII, SAL_MIN_BRUT } from "../tax";
 import { SITE_URL, de } from "../seo";
+import { STADIU_TEXT } from "../stadiu";
 import type { Ghid } from "./tip";
 
 const lei = (n: number) => n.toLocaleString("ro-RO");
@@ -105,7 +106,7 @@ export function ghid(): Ghid {
   if (farm.length < 3) throw new Error(`ghid medic rezident: lipsesc farmaciștii rezidenți în ${v.id}`);
   const tabelFarm = farm.map((e) => `| Anul ${anul(e)} | ${coef(e.coeficient)} | ${lei(baza(e.coeficient, v))} | ${lei(net(baza(e.coeficient, v), v))} |`).join("\n");
 
-  const raspuns = `În proiectul legii salarizării din ${v.eticheta}, un medic rezident ar avea salariul de bază de ${lei(b1)} lei brut în anul I (${lei(n1)} lei net) și ${lei(bU)} lei brut în anul ${anul(rUltim)}, la gradația 0, fără gărzi și sporuri, într-un spital de categoria a II-a. Proiectul nu a fost adoptat.`;
+  const raspuns = `În proiectul legii salarizării din ${v.eticheta}, un medic rezident ar avea salariul de bază de ${lei(b1)} lei brut în anul I (${lei(n1)} lei net) și ${lei(bU)} lei brut în anul ${anul(rUltim)}, la gradația 0, fără gărzi și sporuri, într-un spital din categoria de referință. Proiectul nu a fost adoptat.`;
 
   const corp = `## Cât ar fi salariul unui medic rezident pe noua lege?
 Un medic rezident în anul I ar avea un salariu de bază de **${lei(b1)} lei brut pe lună** în varianta din ${v.eticheta} a proiectului, adică ${lei(n1)} lei net fără sporuri și fără persoane în întreținere. Suma vine din coeficientul ${coef(r1.coeficient)} înmulțit cu valoarea de referință de ${lei(v.valoareReferinta)} lei (${v.articolValoareReferinta}), cu rotunjire în sus la leu (art. 10 alin. (4) din proiect).
@@ -115,7 +116,7 @@ Un medic rezident în anul I ar avea un salariu de bază de **${lei(b1)} lei bru
 ## Unde stau rezidenții în grilă?
 Medicii rezidenți sunt în Anexa II a proiectului (familia ocupațională „Sănătate și asistență socială”), capitolul I, la personalul de specialitate medico-sanitar din unitățile sanitare. În varianta din ${v.eticheta}, rezidenții au câte un rând pentru fiecare an de rezidențiat, iar nota *1) de sub grilă precizează că aceiași coeficienți se aplică și medicilor rezidenți din medicina dentară.
 
-**Important:** în varianta din 20 august, coeficienții din grilă sunt cei pentru unitățile sanitare de **categoria a II-a**. Proiectul împarte unitățile în 6 categorii și adaugă factori de multiplicare pe grupe de personal (minimum 8%, 6%, 4% și 2%), stabiliți anual prin hotărâre de guvern. Până la acea hotărâre, salariul unui rezident dintr-un spital de altă categorie nu poate fi calculat: cifrele de aici sunt pentru categoria a II-a.
+**Important:** în varianta din 20 august, coeficienții din grilă sunt cei pentru unitățile sanitare din **categoria de referință** (tabelul o numește categoria II, textul anexei o numește categoria III). Proiectul împarte unitățile în 6 categorii și adaugă factori de multiplicare pe grupe de personal (minimum 8%, 6%, 4% și 2%), stabiliți anual prin hotărâre de guvern. Până la acea hotărâre, salariul unui rezident dintr-un spital de altă categorie nu poate fi calculat: cifrele de aici sunt pentru categoria de referință.
 
 ## Cât ia un rezident în fiecare an de rezidențiat?
 Salariul de bază la gradația 0 și netul, varianta din ${v.eticheta}:
@@ -159,11 +160,11 @@ Farmaciștii rezidenți au rânduri separate în aceeași grilă, pe trei ani. V
 ${tabelFarm}
 
 ## Ce se adaugă peste salariul de bază?
-Gărzile și sporurile specifice sănătății sunt în Anexa II, capitolul II. Gărzile pentru completarea normei se plătesc la tariful orar al salariului de bază, iar gărzile peste norma legală se fac prin contract separat. Pe lângă ele: munca în trei ture (10%, în afara plafonului), orele din weekend și de sărbători (+10% din tariful orar), sporurile pentru condiții de muncă și sporul pentru radiații, pe categorii. Le poți adăuga pe cele pe care le ai în [calculator](/), cu orele tale de gardă.
+Gărzile și sporurile specifice sănătății sunt în Anexa II, capitolul II. În varianta din 20 august, gărzile de urgență în afara normei se plătesc la tariful orar al salariului de bază în zilele lucrătoare și cu 30% mai mult în weekend și de sărbători. Garda la domiciliu se plătește cu 40% din tariful orar. Pe lângă ele: munca în ture (15%, în locul sporului de noapte), orele din weekend și de sărbători din programul normal (+40%), sporurile pentru condiții de muncă și sporul pentru radiații, pe categorii. Le poți adăuga pe cele pe care le ai în [calculator](/), cu orele tale de gardă.
 
 Plafonul de 20% al sporurilor se calculează pe ordonatorul principal de credite, nu pe fiecare angajat (art. 21 alin. (2)). Dacă salariul pe legea nouă ar ieși mai mic decât cel de acum, proiectul prevede o diferență salarială tranzitorie (${v.articolDiferentaTranzitorie} în varianta din ${v.eticheta}), raportată la salariul din ${v.referintaDiferentaTranzitorie}. Salariile plătite azi în spitale, pe Legea 153/2017, sunt pe [romaniatransparenta.eu/registre/spitale/salarii](https://romaniatransparenta.eu/registre/spitale/salarii); pentru asistenți, vezi [ghidul asistentului medical](/ghiduri/salariu-asistent-medical-noua-lege).
 
-> Atenție: legea nu a fost adoptată. Pe 26 august 2026 partidele au anunțat că nu au ajuns la consens și s-au angajat să adopte legea până la sfârșitul anului. Cifrele de mai sus arată ce prevede proiectul, nu salariile în vigoare.`;
+> Atenție: legea nu a fost adoptată. ${STADIU_TEXT} Cifrele de mai sus arată ce prevede proiectul, nu salariile în vigoare.`;
 
   return {
     slug: "salariu-medic-rezident",
@@ -177,16 +178,16 @@ Plafonul de 20% al sporurilor se calculează pe ordonatorul principal de credite
       `Rezident anul I: ${lei(b1)} lei brut, ${lei(n1)} lei net fără gărzi și sporuri.`,
       `Rezident anul ${anul(rUltim)}: ${lei(bU)} lei brut, ${lei(nU)} lei net.`,
       `După rezidențiat: medic specialist ${lei(baza(mSpec.coeficient, v))} lei, medic primar ${lei(baza(mPrimar.coeficient, v))} lei brut.`,
-      `Coeficienții din ${v.eticheta} sunt pentru spitalele de categoria a II-a; celelalte categorii depind de o hotărâre de guvern.`,
+      `Coeficienții din ${v.eticheta} sunt pentru spitalele din categoria de referință; celelalte categorii depind de o hotărâre de guvern.`,
       `Valoarea de referință din ${v.eticheta}: ${lei(v.valoareReferinta)} lei (${v.articolValoareReferinta}).`,
     ],
     publicat: "2026-10-16",
-    actualizat: "2026-10-16",
+    actualizat: "2026-12-24",
     corp,
     faq: [
       {
         q: "Cât ar câștiga net un medic rezident în anul I pe noua lege?",
-        a: `În varianta din ${v.eticheta}: ${lei(n1)} lei net, din ${lei(b1)} lei brut, fără gărzi, fără sporuri și fără gradații, într-un spital de categoria a II-a.`,
+        a: `În varianta din ${v.eticheta}: ${lei(n1)} lei net, din ${lei(b1)} lei brut, fără gărzi, fără sporuri și fără gradații, într-un spital din categoria de referință.`,
       },
       {
         q: "Medicii dentiști rezidenți au aceeași grilă?",
@@ -194,7 +195,7 @@ Plafonul de 20% al sporurilor se calculează pe ordonatorul principal de credite
       },
       {
         q: "Se pot calcula salariile rezidenților din spitalele de altă categorie?",
-        a: "Nu încă. Coeficienții din varianta din 20 august sunt pentru unitățile de categoria a II-a. Cele 6 categorii și factorii de multiplicare pe grupe se stabilesc prin hotărâre de guvern, care nu există.",
+        a: "Nu încă. Coeficienții din varianta din 20 august sunt pentru unitățile din categoria de referință. Cele 6 categorii și factorii de multiplicare pe grupe se stabilesc prin hotărâre de guvern, care nu există.",
       },
       {
         q: "De când s-ar aplica noile salarii pentru rezidenți?",

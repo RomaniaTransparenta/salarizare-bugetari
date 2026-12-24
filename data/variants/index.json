@@ -95,7 +95,7 @@
       "id": "2026-08-20",
       "numar": "III",
       "eticheta": "20 august 2026",
-      "etichetaLunga": "Varianta III — proiectul din 20 august 2026 (ultimul text oficial)",
+      "etichetaLunga": "Varianta III — proiectul din 20 august 2026 (ultima din calculator)",
       "data": "2026-08-20",
       "valoareReferinta": 4000,
       "perioadaValoareReferinta": "decembrie 2026 și 2027",
@@ -131,12 +131,20 @@
         {
           "titlu": "Proiect lege 20 august 2026 (pdf, copie locală)",
           "url": "/sources/Proiect-lege-20-august-2026.pdf"
+        },
+        {
+          "titlu": "Medic24: sporurile din sănătate în varianta din 20 august (articol și anexă)",
+          "url": "https://medic24.ro/noua-lege-a-salarizarii-ce-prevede-ultima-varianta-pentru-sanatate/"
+        },
+        {
+          "titlu": "Anexa II cap. II, sănătate, 20 august 2026 (pdf, copie locală)",
+          "url": "/sources/Anexa-II-cap-II-20-august-2026.pdf"
         }
       ],
       "note": [
         "Valoarea de referință scade la 4.000 lei pentru decembrie 2026 și 2027 (art. 38 alin. 3); Guvernul o poate modifica prin HG în 2027 (alin. 4).",
         "Aproximativ 17% dintre codurile de funcție au coeficientul modificat față de 17 iulie (224 din 1.342), mai ales în Anexele I și II.",
-        "Anexa II (sănătate): coeficienții din xlsx sunt cei pentru „Categoria II” de unități; cap. II introduce 6 categorii de unități și factori de multiplicare pe grupe (min. 8/6/4/2%) stabiliți anual prin HG — NU pot fi modelați fără HG.",
+        "Anexa II (sănătate): tabelul de coeficienți scrie că e pentru „Categoria II” de unități, iar textul anexei (cap. II art. 10 alin. 2) spune că e pentru categoria III; cap. II introduce 6 categorii de unități și factori de multiplicare pe grupe (min. 8/6/4/2%) stabiliți anual prin HG — NU pot fi modelați fără HG.",
         "Anexa II cap. I.2: medicii și farmaciștii sunt pe un singur rând cu gradul (primar/specialist/fără grad); rezidenții sunt despărțiți pe ani (an VI 2,56; an V 2,45; an IV 2,35 …).",
         "Anexa III cap. V (case de cultură, cămine culturale) lipsește din xlsx-ul publicat — 43 de rânduri din varianta din mai nu au corespondent.",
         "Anexa VIII administrație locală: 5 trepte de populație în loc de 4 (noi: 120.001–200.000 și 50.001–120.000 locuitori — sheet-urile „(2)” din xlsx); funcționarii publici primesc gradele noi „superior 4/3/2”.",

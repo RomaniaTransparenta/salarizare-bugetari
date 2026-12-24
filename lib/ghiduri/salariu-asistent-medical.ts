@@ -7,6 +7,7 @@ import { VARIANTE, VARIANTA_IMPLICITA, getVarianta, type Varianta } from "../var
 import { getFunctii, type CoefEntry } from "../variants-data";
 import { aplicaGradatie, calcBrut, GRADATII, SAL_MIN_BRUT } from "../tax";
 import { SITE_URL } from "../seo";
+import { STADIU_TEXT } from "../stadiu";
 import type { Ghid } from "./tip";
 
 const lei = (n: number) => n.toLocaleString("ro-RO");
@@ -105,10 +106,10 @@ ${comparatie}
 Rândurile sunt potrivite între variante după codul funcției din grilă. ${frazaVariante}
 
 ## Ce e diferit pentru spitale în varianta din 20 august?
-În varianta din 20 august, coeficienții din grilă sunt cei pentru unitățile sanitare de **categoria a II-a**. Proiectul împarte unitățile în 6 categorii și adaugă factori de multiplicare pe grupe de personal (minimum 8%, 6%, 4% și 2%), stabiliți anual prin hotărâre de guvern. Până la acea hotărâre, salariul exact într-un spital de altă categorie nu poate fi calculat: cifrele de aici sunt pentru categoria a II-a.
+În varianta din 20 august, coeficienții din grilă sunt cei pentru unitățile sanitare din **categoria de referință** (tabelul o numește categoria II, textul anexei o numește categoria III). Proiectul împarte unitățile în 6 categorii și adaugă factori de multiplicare pe grupe de personal (minimum 8%, 6%, 4% și 2%), stabiliți anual prin hotărâre de guvern. Până la acea hotărâre, salariul exact într-un spital de altă categorie nu poate fi calculat: cifrele de aici sunt pentru categoria de referință.
 
 ## Ce sporuri se adaugă peste salariul de bază?
-Sporurile specifice sănătății sunt în Anexa II, capitolul II. În calculator le poți adăuga pe cele pe care le primești: munca în trei ture, orele lucrate în weekend și de sărbători (la tariful orar majorat), gărzile (plătite la tariful orar), sporurile pentru condiții de muncă (care nu se cumulează între ele) și sporul pentru radiații, pe categorii.
+Sporurile specifice sănătății sunt în Anexa II, capitolul II. În calculator le poți adăuga pe cele pe care le primești: munca în ture sau, dacă nu faci toate turele, orele de noapte, orele lucrate în weekend și de sărbători (la tariful orar majorat), gărzile, sporurile pentru condiții de muncă (care nu se cumulează între ele) și sporul pentru radiații, pe categorii.
 
 Plafonul de 20% al sporurilor se calculează pe ordonatorul principal de credite, nu pe fiecare angajat (art. 21 alin. (2)): un asistent poate avea sporuri de peste 20% din salariul lui, cât timp media pe instituție nu trece de plafon. Unele sporuri, cum e cel pentru munca în trei ture, nu intră în plafon.
 
@@ -118,7 +119,7 @@ Proiectul prevede o diferență salarială tranzitorie (${v.articolDiferentaTran
 ## Cât câștigă azi un asistent medical?
 Pe legea în vigoare (Legea 153/2017), salariile reale depind de spital, de sporuri și de vechime. Salariile plătite efectiv, din listele publicate de spitalele publice, sunt pe [romaniatransparenta.eu/registre/spitale/salarii](https://romaniatransparenta.eu/registre/spitale/salarii). Pentru salariul tău pe proiect, cu gradație, sporuri și net, folosește [calculatorul](/).
 
-> Atenție: legea nu a fost adoptată. Pe 26 august 2026 partidele au anunțat că nu au ajuns la consens și s-au angajat să adopte legea până la sfârșitul anului. Cifrele de mai sus arată ce prevede proiectul, nu salariile în vigoare.`;
+> Atenție: legea nu a fost adoptată. ${STADIU_TEXT} Cifrele de mai sus arată ce prevede proiectul, nu salariile în vigoare.`;
 
   return {
     slug: "salariu-asistent-medical-noua-lege",
@@ -132,11 +133,11 @@ Pe legea în vigoare (Legea 153/2017), salariile reale depind de spital, de spor
       `Asistent medical cu studii superioare: ${lei(baza(rs, v))} lei brut la gradația 0, ${lei(net(baza(rs, v), v))} lei net fără sporuri.`,
       `Cu peste 20 de ani vechime: ${lei(baza(rs, v, g5))} lei brut (gradațiile din art. 13).`,
       `Debutant cu studii medii: ${lei(baza(rm, v))} lei brut.`,
-      `Coeficienții din ${v.eticheta} sunt pentru spitalele de categoria a II-a; celelalte categorii depind de o hotărâre de guvern.`,
+      `Coeficienții din ${v.eticheta} sunt pentru spitalele din categoria de referință; celelalte categorii depind de o hotărâre de guvern.`,
       `Asistent medical-șef: ${sefi.length ? `${lei(Math.min(...sefi.map((e) => baza(e, v))))}–${lei(Math.max(...sefi.map((e) => baza(e, v))))} lei brut` : "fără rând în această variantă"}.`,
     ],
     publicat: "2026-09-24",
-    actualizat: "2026-09-24",
+    actualizat: "2026-12-24",
     corp,
     faq: [
       {
