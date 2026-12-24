@@ -1,4 +1,4 @@
-import { ChevronRight, CircleHelp, FileCheck, ExternalLink, Heart, Coffee } from "lucide-react";
+import { ChevronRight, CircleHelp, ExternalLink, Heart, Coffee } from "lucide-react";
 
 // Moștenire: îndemnul la donații („Buy me a coffee") și textul la persoana întâi.
 // Calculatorul apare acum ca parte din România Transparentă; se reactivează la build cu
@@ -10,7 +10,6 @@ import BannerNeadoptat from "@/components/BannerNeadoptat";
 import Variante from "@/components/Variante";
 import { VARIANTE, VARIANTA_IMPLICITA } from "@/lib/variants";
 import { LEGEA_DE_AZI, STADIU_SURSE } from "@/lib/stadiu";
-import { numarFunctii } from "@/lib/variants-data";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { GRILE, RT_ORGANIZATIE, RT_SITE, SITE_URL, VARIANTE_TEXT, grilaDupaSlug, jsonLd } from "@/lib/seo";
@@ -19,7 +18,6 @@ export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default function HomePage() {
   const implicita = VARIANTE.find((v) => v.id === VARIANTA_IMPLICITA)!;
-  const functii = VARIANTE.map((v) => ({ id: v.id, eticheta: v.eticheta, n: numarFunctii(v.id) }));
 
   return (
     <main className="min-h-screen">
@@ -70,7 +68,7 @@ export default function HomePage() {
           </h1>
           <p className="mt-2 max-w-2xl text-sm md:text-base text-white/90 leading-relaxed">
             Afli cât ai câștiga după proiectul noii legi a salarizării, dacă ar fi adoptat așa cum e
-            scris. Pornim de la varianta din {implicita.eticheta}. Poți alege și alta.
+            scris.
           </p>
           <details className="group mt-3 max-w-2xl rounded-2xl bg-white text-sm leading-relaxed text-slate-800">
             <summary className="flex min-h-[48px] cursor-pointer list-none items-center gap-3 px-4 py-2 [&::-webkit-details-marker]:hidden">
@@ -101,24 +99,11 @@ export default function HomePage() {
               </p>
             </div>
           </details>
-          <div className="mt-3 flex flex-wrap items-center gap-x-4 text-sm text-white/85">
-            <span className="inline-flex items-center gap-1.5">
-              <FileCheck className="w-4 h-4" />
-              {functii.map((f) => `${f.n.toLocaleString("ro-RO")} (${f.eticheta})`).join(", ")}: rânduri din grilă, pentru
-              fiecare variantă a legii
-            </span>
-            <a
-              href="#variante"
-              className="inline-flex min-h-[44px] items-center gap-1.5 underline-offset-2 hover:underline"
-            >
-              <ChevronRight className="w-4 h-4" aria-hidden="true" />
-              Ce s-a schimbat între variante
+          <div className="mt-1 flex flex-wrap items-center gap-x-5 text-sm text-white/90">
+            <a href="#variante" className="inline-flex min-h-[44px] items-center underline underline-offset-[3px] decoration-1 hover:decoration-2">
+              Variantele legii
             </a>
-            <a
-              href="#sources"
-              className="inline-flex min-h-[44px] items-center gap-1.5 underline-offset-2 hover:underline"
-            >
-              <ChevronRight className="w-4 h-4" aria-hidden="true" />
+            <a href="#sources" className="inline-flex min-h-[44px] items-center underline underline-offset-[3px] decoration-1 hover:decoration-2">
               Documentele folosite
             </a>
           </div>
@@ -213,9 +198,16 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="sl-disclaimer" aria-label="Disclaimer">
-        <div className="mx-auto max-w-6xl px-6 py-10 md:px-10 md:py-14 text-sm space-y-3">
-          <p className="text-white font-bold">Disclaimer</p>
+      <section className="sl-disclaimer" aria-label="Limitele calculatorului">
+        <div className="mx-auto max-w-6xl px-6 py-6 md:px-10 md:py-8 text-sm space-y-3">
+          <p className="text-white/85 leading-relaxed">
+            <strong className="text-white">Instrument neoficial, informativ și gratuit.</strong> Nu garantăm corectitudinea
+            calculelor. Pentru sume oficiale, uită-te pe fluturașul de salariu de la angajator.
+          </p>
+          <details className="space-y-3">
+            <summary className="inline-flex min-h-[44px] cursor-pointer items-center font-medium text-white underline underline-offset-[3px]">
+              Condițiile întregi și sursa coeficienților
+            </summary>
           <p className="text-white/85 leading-relaxed">
             Acesta este un <strong className="text-white">instrument neoficial,
             informativ</strong>, dezvoltat independent și oferit{" "}
@@ -273,6 +265,7 @@ export default function HomePage() {
             </a>{" "}
             (20 august).
           </p>
+          </details>
           <p className="text-white/85 text-xs pt-2 border-t border-white/20 flex items-center justify-center flex-wrap gap-1">
             Construit cu
             <Heart className="w-3 h-3 inline text-rt-red fill-rt-red" />

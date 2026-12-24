@@ -1,4 +1,4 @@
-import { Ban, ChevronRight, GitCompare } from "lucide-react";
+import { Ban, ChevronRight } from "lucide-react";
 import { VARIANTE, VARIANTA_IMPLICITA } from "@/lib/variants";
 import { STADIU_SURSE } from "@/lib/stadiu";
 
@@ -85,15 +85,17 @@ const NEMODELAT = [
 
 export default function Variante() {
   return (
-    <section id="variante" className="bg-slate-50 border-t border-slate-200">
-      <div className="mx-auto max-w-6xl px-4 py-12">
+    <section className="bg-slate-50 border-t border-slate-200">
+      <details className="group/sec">
+        <summary className="mx-auto flex min-h-[64px] max-w-6xl cursor-pointer list-none items-center gap-4 px-4 py-4 [&::-webkit-details-marker]:hidden">
+          <span className="min-w-0 flex-1">
+            <h2 className="text-xl md:text-2xl font-bold text-slate-900 tracking-tight">Ce s-a schimbat între variante</h2>
+            <span className="mt-0.5 block text-sm text-slate-600">25 mai, 17 iulie și 20 august 2026, față în față</span>
+          </span>
+          <ChevronRight className="h-6 w-6 shrink-0 text-rt-navy group-open/sec:rotate-90" aria-hidden="true" />
+        </summary>
+      <div id="variante" className="mx-auto max-w-6xl scroll-mt-20 px-4 pb-12">
         <div className="mb-6 max-w-3xl">
-          <div className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-brand-100 text-brand-700 mb-3">
-            <GitCompare className="w-5 h-5" strokeWidth={2} />
-          </div>
-          <h2 className="text-2xl md:text-3xl font-bold text-slate-900 tracking-tight">
-            Ce s-a schimbat între variante
-          </h2>
           <p className="mt-2 text-slate-600">
             Calculatorul are trei texte publicate în 2026: <strong>25 mai</strong> (MMFTSS),{" "}
             <strong>17 iulie</strong> (MMFTSS) și <strong>20 august</strong> (publicat de
@@ -191,6 +193,7 @@ export default function Variante() {
           </ul>
         </div>
       </div>
+      </details>
     </section>
   );
 }
