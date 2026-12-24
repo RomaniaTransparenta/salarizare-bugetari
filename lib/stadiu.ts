@@ -22,7 +22,7 @@ export const STADIU_SURSE = {
     url: "https://adevarul.ro/economie/salariile-bugetarilor-ar-urma-sa-creasca-din-2028-2581434.html",
   },
   forma27August: {
-    titlu: "Edupedu, 27 august 2026",
+    titlu: "Edupedu, 31 august 2026",
     url: "https://www.edupedu.ro/ministerul-muncii-a-publicat-forma-finala-a-legii-salarizarii-unitare-salariile-sunt-de-la-1-la-8-valoarea-de-referinta-ramane-4-000-de-lei-iar-profesorii-cu-peste-30-de-ani-de-vechime-ar-primi-o-i/",
   },
   salariiSpitale: {
