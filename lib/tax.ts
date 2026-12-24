@@ -63,6 +63,13 @@ export interface Spor {
   // art. 7(1) lit. a-d nu se cumulează). Activarea unui spor dezactivează
   // celelalte din același grup în UI.
   groupExclusiv?: string;
+  // Capătul de sus al intervalului, când textul dă un minim și un maxim („de la 40%
+  // până la 55%"). `valoare` e atunci minimul. Lipsă = `valoare` e maximul.
+  maxim?: number;
+  // Ce nu am putut verifica la acest spor. Se arată pe ecran, lângă descriere.
+  nesigur?: string;
+  // Nu se dă personalului din direcțiile de sănătate publică (Anexa II art. 7 alin. (6)).
+  exclusDsp?: boolean;
   // Mecanismul de calcul (vezi SporInputKind). Lipsă = standard.
   inputKind?: SporInputKind;
   // Eticheta câmpului de ore pentru inputKind="orar" (ex: "ore de noapte / lună").
@@ -530,11 +537,11 @@ export const SPORURI_STANDARD: Spor[] = [
   // === Cap. IV proiect (aplicabile general) ===
   {
     id: "control-fin",
-    nume: "Control financiar preventiv (10%)",
+    nume: "Control financiar preventiv, CFP (10%)",
     tip: "procent",
     valoare: 10,
     inclusInPlafon20: true,
-    descriere: "Art. 14 — personal care exercită CFP.",
+    descriere: "Pentru angajații numiți să verifice cheltuielile înainte să fie plătite. Art. 14.",
   },
   {
     id: "fonduri-eu",
@@ -551,8 +558,12 @@ export const SPORURI_STANDARD: Spor[] = [
     tip: "procent",
     valoare: 25,
     inclusInPlafon20: false,
-    descriere: "Art. 17 — spor de 25% din tariful orar, DOAR pentru orele lucrate între 22:00–06:00. Se aplică pe orele de noapte introduse, nu pe tot salariul. Exceptat de la plafon.",
-    aplicabilAnexe: ["I", "III", "IV", "V", "VI", "VII", "VIII", "IX"],
+    // Sănătatea (Anexa II) e inclusă: Anexa II cap. II art. 1 dă sporul de ture „în locul
+    // sporului pentru munca prestată în timpul nopții, prevăzut la art. 17". Cine lucrează
+    // noaptea fără să facă toate turele rămâne deci pe art. 17. Cele două nu se adună.
+    descriere: "Doar pentru orele lucrate între 22:00 și 6:00, dacă ai cel puțin 3 ore de noapte în programul normal. În sănătate și asistență socială, cine primește spor de ture nu îl primește și pe acesta. Art. 17.",
+    aplicabilAnexe: ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"],
+    groupExclusiv: "noapte-sau-ture",
     inputKind: "orar",
     unitateOre: "ore de noapte / lună (22:00–06:00)",
   },
@@ -579,7 +590,7 @@ export const SPORURI_STANDARD: Spor[] = [
   },
   {
     id: "handicap",
-    nume: "Persoane cu handicap grav/accentuat (15% din val. referință)",
+    nume: "Persoane cu handicap grav/accentuat (15% din valoarea de referință)",
     tip: "valoare",
     valoare: 15,
     inclusInPlafon20: false,
@@ -606,8 +617,9 @@ export const SPORURI_STANDARD: Spor[] = [
     valoare: 15,
     inclusInPlafon20: true,
     descriere:
-      "Pentru personalul cu titlul științific de doctor obținut în domeniul postului ocupat. Inclus în plafonul de 20%. " +
-      "⚠️ STATUS INCERT: nu apare explicit în noul proiect MMFTSS — bază legală anterioară Legea 153/2017 art. 14 alin. (8). Probabil va fi păstrat prin HG/regulament-cadru, dar de confirmat la adoptare.",
+      "Pentru personalul cu titlul științific de doctor obținut în domeniul postului ocupat. Inclus în plafonul de 20%.",
+    nesigur:
+      "Procentul de 15% nu apare în proiect. Varianta din 20 august pomenește doar o indemnizație de 500 de lei brut pe lună, prin schimbarea Legii 153/2017 (art. 39).",
     aplicabilAnexe: ["I", "VII"],
   },
   {
@@ -632,12 +644,13 @@ export const SPORURI_STANDARD: Spor[] = [
   // === Anexa II — Sănătate ===
   {
     id: "tura-sanatate",
-    nume: "Spor pentru activitate în 3 ture (10%)",
+    nume: "Lucru în ture (10%)",
     tip: "procent",
     valoare: 10,
     inclusInPlafon20: false,
-    descriere: "Anexa II art. 1 — personalul medical în program de 3 ture (sau 2 ture 12-24h). Exceptat de plafonul de 20% conform art. 1 alin. (2).",
+    descriere: "Pentru cine lucrează în fiecare lună în toate cele trei ture sau în sistem 12 cu 24. Se dă în locul sporului de noapte, nu pe lângă el. Anexa II, cap. II, art. 1.",
     aplicabilAnexe: ["II"],
+    groupExclusiv: "noapte-sau-ture",
   },
   {
     id: "weekend-sanatate",
@@ -669,15 +682,27 @@ export const SPORURI_STANDARD: Spor[] = [
   },
   {
     id: "garzi-medic",
-    nume: "Gărzi (plată la tarif orar)",
+    nume: "Gărzi în zile lucrătoare (tarif orar întreg)",
     tip: "procent",
     valoare: 100,
     inclusInPlafon20: false,
     descriere:
-      "Anexa II art. 3-5 — gărzile pentru completarea normei se plătesc cu tariful orar al salariului de bază (100% pe oră). Introdu orele de gardă/lună. Gărzile peste norma legală se prestează prin contract separat; verifică fluturașul pentru valoarea exactă pe specialitate.",
+      "Pentru personal sanitar cu studii superioare, gărzi în afara normei de la funcția de bază. Ora de gardă se plătește cât ora de program. Anexa II, cap. II, art. 3 alin. (1).",
     aplicabilAnexe: ["II"],
     inputKind: "orar",
     unitateOre: "ore de gardă / lună",
+  },
+  {
+    id: "garzi-weekend-sanatate",
+    nume: "Gărzi în weekend și de sărbători (110% din tariful orar)",
+    tip: "procent",
+    valoare: 110,
+    inclusInPlafon20: false,
+    descriere:
+      "Gărzi în afara normei, sâmbăta, duminica și de sărbători: tariful orar plus 10%. Anexa II, cap. II, art. 3 alin. (2).",
+    aplicabilAnexe: ["II"],
+    inputKind: "orar",
+    unitateOre: "ore de gardă în weekend / lună",
   },
   {
     id: "indemnizatie-permanenta-sanatate",
@@ -687,8 +712,8 @@ export const SPORURI_STANDARD: Spor[] = [
     inclusInPlafon20: false,
     descriere:
       "Sumă fixă lunară pentru personalul medical care asigură permanență/continuitate în unitate. " +
-      "Valori uzuale: 300, 500, 800 sau 1000 lei (în funcție de poziție și regulamentul unității). Editează cuantumul după caz. " +
-      "⚠️ STATUS INCERT: nu apare explicit în noul proiect MMFTSS — bază legală anterioară OUG 115/2004 + HG 153/2018. Probabil păstrată prin act normativ separat, de confirmat la adoptare.",
+      "Valori uzuale: 300, 500, 800 sau 1000 lei (în funcție de poziție și regulamentul unității). Scrie suma ta.",
+    nesigur: "Nu apare în proiectul de lege. Nu știm dacă ar rămâne.",
     aplicabilAnexe: ["II"],
   },
   {
@@ -716,34 +741,34 @@ export const SPORURI_STANDARD: Spor[] = [
   },
   {
     id: "periculoase-nivel-1-sanatate",
-    nume: "Condiții deosebit periculoase nivel I (până la 40%)",
+    nume: "Condiții deosebit de periculoase, nivelul I (până la 40%)",
     tip: "procent",
     valoare: 40,
     inclusInPlafon20: true,
     descriere:
-      "Anexa II art. 7(1) lit.b) — dializă, oncologie, ATI, paliative, chirurgie cardio, psihiatrie. Max 40%. Nu se cumulează cu lit. a/c/d (art. 7 alin. 5).",
+      "Dializă, îngrijiri paliative, oncologie, radioterapie, neurologie, neurochirurgie, endoscopie intervențională, boli infecțioase, secții de chirurgie, ortopedie, cabinete de psihiatrie, centre de sănătate mintală. ATI și secțiile de psihiatrie sunt la nivelul II. Anexa II, cap. II, art. 7 alin. (1) lit. b).",
     aplicabilAnexe: ["II"],
     groupExclusiv: "sanatate-conditii-art7",
   },
   {
     id: "tesa-leprozerii-sanatate",
-    nume: "Personal TESA în leprozerii/TBC/psihiatrie (până la 20%)",
+    nume: "Personal nemedical din TBC, psihiatrie, boli infecțioase, leprozerii (până la 20%)",
     tip: "procent",
     valoare: 20,
     inclusInPlafon20: true,
     descriere:
-      "Anexa II art. 7(1) lit.b) — personal nemedical/TESA din leprozerii, TBC, psihiatrie. Max 20%. Nu se cumulează cu lit. a/c/d (art. 7 alin. 5).",
+      "Pentru angajații care nu sunt personal medical (tehnic, economic, administrativ), dar lucrează în aceste unități. Anexa II, cap. II, art. 7 alin. (1) lit. b).",
     aplicabilAnexe: ["II"],
     groupExclusiv: "sanatate-conditii-art7",
   },
   {
     id: "periculoase-nivel-2-sanatate",
-    nume: "Condiții deosebit periculoase nivel II (până la 50%)",
+    nume: "Condiții deosebit de periculoase, nivelul II (până la 50%)",
     tip: "procent",
     valoare: 50,
     inclusInPlafon20: true,
     descriere:
-      "Anexa II art. 7(1) lit.c) — anatomie patologică, SIDA, TBC, UPU/SMURD, ATI, transplant, arși. Max 50%. Nu se cumulează cu lit. a/b/d (art. 7 alin. 5).",
+      "ATI, UPU, SMURD, CPU, ambulanță, psihiatrie, TBC, SIDA, leprozerii, anatomie patologică, medicină legală, transplant, arși, bloc operator, cardiologie și radiologie intervențională, transfuzii și altele. Anexa II, cap. II, art. 7 alin. (1) lit. c).",
     aplicabilAnexe: ["II"],
     groupExclusiv: "sanatate-conditii-art7",
   },
@@ -756,6 +781,7 @@ export const SPORURI_STANDARD: Spor[] = [
     descriere:
       "Anexa II art. 7(1) lit.d) — spor 5% din salariul de bază, proporțional cu timpul efectiv lucrat în acele condiții. Introdu fracțiunea de timp lucrat. Nu se cumulează cu lit. a/b/c (art. 7 alin. 5).",
     aplicabilAnexe: ["II"],
+    exclusDsp: true,
     groupExclusiv: "sanatate-conditii-art7",
     inputKind: "proportional",
   },
@@ -831,6 +857,8 @@ export const SPORURI_STANDARD: Spor[] = [
     inclusInPlafon20: true,
     descriere:
       "Anexa V art. 10(3) — 25% din indemnizația brută lunară maximă a judecătorului ÎCCJ, membri CSM aleși.",
+    nesigur:
+      "Legea socotește procentul din indemnizația maximă a judecătorului de la Înalta Curte. Aici e socotit din salariul tău, deci suma e aproximativă.",
     aplicabilAnexe: ["V"],
   },
   {
@@ -841,6 +869,8 @@ export const SPORURI_STANDARD: Spor[] = [
     inclusInPlafon20: true,
     descriere:
       "Anexa V art. 10(4) — 50% din indemnizația brută lunară maximă a judecătorului ÎCCJ, membri de drept.",
+    nesigur:
+      "Legea socotește procentul din indemnizația maximă a judecătorului de la Înalta Curte. Aici e socotit din salariul tău, deci suma e aproximativă.",
     aplicabilAnexe: ["V"],
   },
   {
@@ -887,7 +917,7 @@ export const SPORURI_STANDARD: Spor[] = [
   // === Anexa VI — Apărare, ordine publică, siguranță națională ===
   {
     id: "conditii-periculoase-aparare",
-    nume: "Condiții periculoase / grele apărare (până la 15% val. ref.)",
+    nume: "Condiții periculoase / grele apărare (până la 15% din valoarea de referință)",
     tip: "valoare",
     valoare: 15,
     inclusInPlafon20: true,
@@ -897,17 +927,17 @@ export const SPORURI_STANDARD: Spor[] = [
   },
   {
     id: "izolare-aparare",
-    nume: "Spor de izolare (15% val. ref.)",
+    nume: "Spor de izolare (15% din valoarea de referință)",
     tip: "valoare",
     valoare: 15,
     inclusInPlafon20: false,
     descriere:
-      "Anexa VI art. 8 alin. (5) — pentru personal în zone izolate / detașat. Până la 15% din val. ref.",
+      "Anexa VI art. 8 alin. (5) — pentru personal în zone izolate / detașat. Până la 15% din valoarea de referință.",
     aplicabilAnexe: ["VI"],
   },
   {
     id: "risc-misiuni-aparare",
-    nume: "Compensație lunară de risc misiuni externe (val. ref.)",
+    nume: "Compensație lunară de risc misiuni externe (valoarea de referință)",
     tip: "valoare",
     valoare: 100,
     inclusInPlafon20: false,
@@ -917,7 +947,7 @@ export const SPORURI_STANDARD: Spor[] = [
   },
   {
     id: "munitii-explozivi-aparare",
-    nume: "Activități cu muniții/explozivi/calamități (până la 50% val. ref.)",
+    nume: "Activități cu muniții/explozivi/calamități (până la 50% din valoarea de referință)",
     tip: "valoare",
     valoare: 50,
     inclusInPlafon20: false,
@@ -1007,17 +1037,19 @@ export const SPORURI_STANDARD: Spor[] = [
   },
   {
     id: "compensatie-civil-aparare",
-    nume: "Compensație personal civil apărare (1/3 val. ref.)",
+    nume: "Compensație personal civil apărare (1/3 din valoarea de referință)",
     tip: "valoare",
     valoare: 33,
     inclusInPlafon20: true,
     descriere:
       "Anexa VI — compensație lunară personal civil ~1/3 din valoarea de referință.",
+    nesigur:
+      "Nu am găsit articolul în textele proiectului pe care le avem. Suma poate fi greșită.",
     aplicabilAnexe: ["VI"],
   },
   {
     id: "indemnizatie-mutare-aparare",
-    nume: "Indemnizație de mutare (val. ref., one-off)",
+    nume: "Indemnizație de mutare (valoarea de referință, o singură dată)",
     tip: "valoare",
     valoare: 100,
     inclusInPlafon20: false,
@@ -1028,7 +1060,7 @@ export const SPORURI_STANDARD: Spor[] = [
   },
   {
     id: "indemnizatie-instalare-aparare",
-    nume: "Indemnizație de instalare (val. ref., one-off)",
+    nume: "Indemnizație de instalare (valoarea de referință, o singură dată)",
     tip: "valoare",
     valoare: 100,
     inclusInPlafon20: false,
@@ -1038,7 +1070,7 @@ export const SPORURI_STANDARD: Spor[] = [
   },
   {
     id: "indemnizatie-campanie-aparare",
-    nume: "Indemnizație de campanie (val. ref., one-off)",
+    nume: "Indemnizație de campanie (valoarea de referință, o singură dată)",
     tip: "valoare",
     valoare: 100,
     inclusInPlafon20: false,
@@ -1230,7 +1262,7 @@ export const SPORURI_STANDARD: Spor[] = [
   // === Adăugiri Anexa VI — Apărare ===
   {
     id: "cfp-aparare",
-    nume: "CFP / audit apărare (+10% soldă funcție)",
+    nume: "Control financiar preventiv (CFP) sau audit, apărare (+10% din solda de funcție)",
     tip: "procent",
     valoare: 10,
     inclusInPlafon20: true,
@@ -1240,47 +1272,53 @@ export const SPORURI_STANDARD: Spor[] = [
   },
   {
     id: "indemnizatie-studiu-aparare",
-    nume: "Indemnizație de studiu elevi/studenți (0,40-0,50 val. ref.)",
+    nume: "Indemnizație de studiu elevi/studenți (0,40-0,50 din valoarea de referință)",
     tip: "valoare",
     valoare: 50,
     inclusInPlafon20: false,
     descriere:
-      "Anexa VI art. 41 alin. (1) — student 50% val. ref.; elev 40%. Lunară, pe perioada studiilor. Exceptată de plafon (art. 41 alin. 5).",
+      "Anexa VI art. 41 alin. (1) — student 50% din valoarea de referință; elev 40%. Lunară, pe perioada studiilor. Exceptată de plafon (art. 41 alin. 5).",
+    nesigur:
+      "Nu am găsit articolul în textele proiectului pe care le avem. Suma poate fi greșită.",
     aplicabilAnexe: ["VI"],
   },
   {
     id: "indemnizatie-comanda-aparare",
-    nume: "Indemnizație de comandă elevi/studenți (0,10-0,20 val. ref.)",
+    nume: "Indemnizație de comandă elevi/studenți (0,10-0,20 din valoarea de referință)",
     tip: "valoare",
     valoare: 20,
     inclusInPlafon20: false,
     descriere:
       "Anexa VI art. 41 alin. (2) — plt. adj. 20%, plt. major 18%, plt. companie 16%, locțiitor 12%, șef grupă 10%. Lunară, exceptată de plafon.",
+    nesigur:
+      "Nu am găsit articolul în textele proiectului pe care le avem. Suma poate fi greșită.",
     aplicabilAnexe: ["VI"],
   },
   {
     id: "indemnizatie-curs-aparare",
-    nume: "Indemnizație curs formare militari (0,40-0,50 val. ref.)",
+    nume: "Indemnizație curs formare militari (0,40-0,50 din valoarea de referință)",
     tip: "valoare",
     valoare: 50,
     inclusInPlafon20: false,
     descriere:
       "Anexa VI art. 41 alin. (3) — ofițeri 50%; maiștri militari/subofițeri 40%. Pe durata cursului. Exceptată de plafon.",
+    nesigur:
+      "Nu am găsit articolul în textele proiectului pe care le avem. Suma poate fi greșită.",
     aplicabilAnexe: ["VI"],
   },
   {
     id: "indemnizatie-militar-termen-aparare",
-    nume: "Indemnizație militar în termen (0,30-0,40 val. ref.)",
+    nume: "Indemnizație militar în termen (0,30-0,40 din valoarea de referință)",
     tip: "valoare",
     valoare: 40,
     inclusInPlafon20: false,
     descriere:
-      "Anexa VI art. 41 alin. (4) — fruntaș 40% val. ref.; soldat 30%. Lunară, exceptată de plafon.",
+      "Anexa VI art. 41 alin. (4) — fruntaș 40% din valoarea de referință; soldat 30%. Lunară, exceptată de plafon.",
     aplicabilAnexe: ["VI"],
   },
   {
     id: "indemnizatie-mutare-familie-aparare",
-    nume: "Indemnizație mutare per soț/copil (1/4 val. ref., one-off)",
+    nume: "Indemnizație mutare per soț/copil (1/4 din valoarea de referință, o singură dată)",
     tip: "valoare",
     valoare: 25,
     inclusInPlafon20: false,
@@ -1296,6 +1334,8 @@ export const SPORURI_STANDARD: Spor[] = [
     inclusInPlafon20: false,
     descriere:
       "Anexa VI art. 46 — pentru militarii care îndeplinesc condițiile pentru pensia de serviciu și rămân activi. 1/3 din solda de grad, NETĂ (fără CAS/CASS/impozit). Exceptată de plafon. NOTĂ: calculul nostru tratează ca procent peste salariul de bază; valoarea reală e netă — diferență de tratament fiscal.",
+    nesigur:
+      "Nu am găsit articolul în textele proiectului pe care le avem. Suma poate fi greșită.",
     aplicabilAnexe: ["VI"],
   },
 
@@ -1308,6 +1348,8 @@ export const SPORURI_STANDARD: Spor[] = [
     inclusInPlafon20: true,
     descriere:
       "Anexa VI art. 11 — per oră de zbor; majorabilă +50-200% după misiune. Membri echipaj: 50-85% din prima pilotului. Editează procentul pentru ora medie.",
+    nesigur:
+      "Legea socotește suma din solda comandantului. Aici e socotită din solda ta, deci e aproximativă.",
     aplicabilAnexe: ["VI"],
   },
   {
@@ -1318,16 +1360,18 @@ export const SPORURI_STANDARD: Spor[] = [
     inclusInPlafon20: true,
     descriere:
       "Anexa VI art. 12 alin. (1) — per parașutare; combinate (alin. 2) +1-5%.",
+    nesigur:
+      "Legea socotește suma din solda comandantului. Aici e socotită din solda ta, deci e aproximativă.",
     aplicabilAnexe: ["VI"],
   },
   {
     id: "prima-catapultare",
-    nume: "Primă catapultare (1-2 × sumă soldă funcție + grad, one-off)",
+    nume: "Primă catapultare (1-2 × sumă soldă funcție + grad, o singură dată)",
     tip: "lei",
     valoare: 4100,
     inclusInPlafon20: true,
     descriere:
-      "Anexa VI art. 12 alin. (3) — catapultare reală 1×, test 2×. Plată one-off. Suma e ESTIMATIVĂ (echivalentul soldei funcție+grad) — verifică fluturașul.",
+      "Anexa VI art. 12 alin. (3) — catapultare reală 1×, test 2×. Se plătește o singură dată. Suma e ESTIMATIVĂ (echivalentul soldei funcție+grad) — verifică fluturașul.",
     aplicabilAnexe: ["VI"],
   },
   {
@@ -1368,6 +1412,8 @@ export const SPORURI_STANDARD: Spor[] = [
     inclusInPlafon20: true,
     descriere:
       "Anexa VI art. 20 — per coborâre: 2% rapel, 3% coborâre rapidă, din sd. funcție comandant.",
+    nesigur:
+      "Legea socotește suma din solda comandantului. Aici e socotită din solda ta, deci e aproximativă.",
     aplicabilAnexe: ["VI"],
   },
 
@@ -1400,6 +1446,8 @@ export const SPORURI_STANDARD: Spor[] = [
     inclusInPlafon20: true,
     descriere:
       "Anexa VI art. 23 — per salt din elicopter în apă, 1% sd. funcție comandant divizion scafandri.",
+    nesigur:
+      "Legea socotește suma din solda comandantului. Aici e socotită din solda ta, deci e aproximativă.",
     aplicabilAnexe: ["VI"],
   },
   {
@@ -1410,6 +1458,8 @@ export const SPORURI_STANDARD: Spor[] = [
     inclusInPlafon20: true,
     descriere:
       "Anexa VI art. 24 alin. (2) — interval combinat după modul: autonomă deschisă/alim. suprafață 1-5%, semi-închisă 1,5-6%, închisă 2-3%, unitară 3-7%, saturație 12-50% zilnic. Majorări: -20% antrenament adâncime, +25% apă <10°C/testare, +100% misiuni EOD.",
+    nesigur:
+      "Legea socotește suma din solda comandantului. Aici e socotită din solda ta, deci e aproximativă.",
     aplicabilAnexe: ["VI"],
   },
   {
@@ -1420,6 +1470,8 @@ export const SPORURI_STANDARD: Spor[] = [
     inclusInPlafon20: true,
     descriere:
       "Anexa VI art. 25 — tabel: 2/3/4/5/5,5/6% după modalitate (vedetă, elicopter, submarin, viteză, etc.). +100% misiuni reale.",
+    nesigur:
+      "Legea socotește suma din solda comandantului. Aici e socotită din solda ta, deci e aproximativă.",
     aplicabilAnexe: ["VI"],
   },
   {
@@ -1454,30 +1506,30 @@ export const SPORURI_STANDARD: Spor[] = [
   },
   {
     id: "prima-proba-submarin",
-    nume: "Probă imersiune mare adâncime (2 solde funcție, one-off)",
+    nume: "Probă imersiune mare adâncime (2 solde funcție, o singură dată)",
     tip: "lei",
     valoare: 8200,
     inclusInPlafon20: true,
     descriere:
-      "Anexa VI art. 32 — plată one-off pentru proba la mare adâncime, echivalent 2× soldă funcție comandant. Verifică valoarea exactă pe fluturaș.",
+      "Anexa VI art. 32 — se plătește o singură dată pentru proba la mare adâncime, echivalent 2× soldă funcție comandant. Verifică valoarea exactă pe fluturaș.",
     aplicabilAnexe: ["VI"],
   },
   {
     id: "prima-iesire-submarin-avariat",
-    nume: "Ieșire submarin avariat (4 solde funcție, one-off)",
+    nume: "Ieșire submarin avariat (4 solde funcție, o singură dată)",
     tip: "lei",
     valoare: 16400,
     inclusInPlafon20: true,
     descriere:
-      "Anexa VI art. 33 — plată one-off pentru ieșirea dintr-un submarin avariat, echivalent 4× soldă funcție. Valoare ESTIMATIVĂ.",
+      "Anexa VI art. 33 — se plătește o singură dată pentru ieșirea dintr-un submarin avariat, echivalent 4× soldă funcție. Valoare ESTIMATIVĂ.",
     aplicabilAnexe: ["VI"],
   },
 ];
 
 /** Filtrează sporurile aplicabile pe anexa selectată. */
-export function sporuriPentruAnexa(anexa: string): Spor[] {
-  if (!anexa) return SPORURI_STANDARD;
-  return SPORURI_STANDARD.filter(
+export function sporuriPentruAnexa(anexa: string, lista: Spor[] = SPORURI_STANDARD): Spor[] {
+  if (!anexa) return lista;
+  return lista.filter(
     (s) => !s.aplicabilAnexe || s.aplicabilAnexe.includes(anexa),
   );
 }

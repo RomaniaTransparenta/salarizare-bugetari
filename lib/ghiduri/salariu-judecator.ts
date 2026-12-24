@@ -10,6 +10,7 @@ import { VARIANTE, VARIANTA_IMPLICITA, getVarianta, type Varianta } from "../var
 import { getFunctii, type CoefEntry } from "../variants-data";
 import { aplicaGradatie, calcBrut, COEFICIENTI_CONDUCERE_JUSTITIE, SAL_MIN_BRUT } from "../tax";
 import { SITE_URL } from "../seo";
+import { STADIU_TEXT } from "../stadiu";
 import type { Ghid } from "./tip";
 
 const lei = (n: number) => n.toLocaleString("ro-RO");
@@ -92,7 +93,7 @@ export function ghid(): Ghid {
 
   const raspuns = `În proiectul legii salarizării din ${v.eticheta}, un judecător de judecătorie ar avea indemnizația de încadrare între ${lei(judecatorie.bJos)} lei brut, la început de carieră, și ${lei(judecatorie.bSus)} lei brut, după 20 de ani de vechime, calculată cu o valoare de referință de ${lei(VR)} lei. Judecătorii mai sus în ierarhie au mai mult. Proiectul nu a fost adoptat.`;
 
-  const atentie = `> Atenție: legea nu a fost adoptată. Pe 26 august 2026 partidele au anunțat că nu au ajuns la consens și s-au angajat să adopte legea până la sfârșitul anului. Cifrele din acest ghid arată ce prevede proiectul, nu ce se plătește azi.`;
+  const atentie = `> Atenție: legea nu a fost adoptată. ${STADIU_TEXT} Cifrele din acest ghid arată ce prevede proiectul, nu ce se plătește azi.`;
 
   const corp = `## Cât ar câștiga un judecător pe noua lege?
 În varianta din ${v.eticheta} a proiectului, indemnizația de încadrare brută a unui judecător de judecătorie pornește de la ${lei(judecatorie.bJos)} lei pe lună și ajunge la ${lei(judecatorie.bSus)} lei la peste 20 de ani de vechime. La ultima treaptă, netul calculat (fără sporuri) este de ${lei(net(judecatorie.bSus, v))} lei. Un judecător stagiar pornește de la ${lei(stagiar.bJos)} lei brut, iar cel mai bine plătit rând din grilă, judecătorul la Înalta Curte de Casație și Justiție cu peste 20 de ani de vechime, are ${lei(iccj.bSus)} lei brut.
@@ -166,7 +167,7 @@ Actualizat la 24 noiembrie 2026.`;
       "Legea nu a fost adoptată; sporurile și indemnizațiile de conducere nu sunt incluse în tabele.",
     ],
     publicat: "2026-11-24",
-    actualizat: "2026-11-24",
+    actualizat: "2026-12-24",
     corp,
     faq: [
       {

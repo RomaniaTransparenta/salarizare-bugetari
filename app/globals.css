@@ -30,7 +30,7 @@ footer :focus-visible { outline-color: #f2c41a; }
   font-size: 1rem; line-height: 1; text-decoration: none; cursor: pointer;
   transition: background-color 150ms cubic-bezier(.2,.7,.2,1), color 150ms, box-shadow 150ms, transform 150ms;
 }
-.rt-btn--sm { min-height: 42px; padding: 0 20px; font-size: .9375rem; }
+.rt-btn--sm { min-height: 44px; padding: 0 20px; font-size: .9375rem; }
 .rt-btn:active { transform: translateY(1px); }
 .rt-btn--primary { background: #0a2257; color: #fff; }
 .rt-btn--primary:hover { background: #2f66c4; }

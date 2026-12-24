@@ -9,6 +9,7 @@ import { ANEXE, VARIANTE, VARIANTA_IMPLICITA, getVarianta, type Varianta } from 
 import { getFunctii, type CoefEntry } from "../variants-data";
 import { aplicaGradatie, calcBrut } from "../tax";
 import { GRILE, SITE_URL, de } from "../seo";
+import { STADIU_TEXT } from "../stadiu";
 import type { Ghid } from "./tip";
 
 const lei = (n: number) => n.toLocaleString("ro-RO");
@@ -73,7 +74,7 @@ export function ghid(): Ghid {
   const EX = [
     { cod: "11.00501004.01.1", nume: "Profesor debutant (studii superioare de lungă durată)" },
     { cod: "11.00501003.01.6", nume: "Profesor cu grad didactic definitiv, vechime 1–5 ani" },
-    { cod: "21.00201003.01.1", nume: "Medic specialist (spital de categoria a II-a)" },
+    { cod: "21.00201003.01.1", nume: "Medic specialist (spital din categoria de referință)" },
     { cod: "81.20108002.04.1", nume: "Consilier, funcționar public superior (administrație)" },
   ] as const;
   const exemple = EX.map((x) => {
@@ -92,7 +93,7 @@ export function ghid(): Ghid {
   const corp = `## Ce este legea salarizării 2026 și în ce stadiu e?
 „Legea salarizării 2026” este proiectul de lege a salarizării pentru personalul plătit din fonduri publice, redactat de Ministerul Muncii, Familiei, Tineretului și Solidarității Sociale (MMFTSS). Ministerul a publicat până acum trei texte, cu grilele de coeficienți aferente: ${VARIANTE.map((x) => x.eticheta).join(", ")}. Cu coeficienții din grile se calculează salariile de bază pe funcție, în nouă anexe, de la învățământ la funcțiile de demnitate publică.
 
-Proiectul **nu a fost adoptat**. Pe 26 august 2026 partidele au anunțat că nu au ajuns la consens și s-au angajat să adopte legea până la sfârșitul anului. Până atunci salariile se plătesc pe legea în vigoare (Legea 153/2017), iar cifrele din acest ghid arată doar ce prevede fiecare variantă a proiectului.
+Proiectul **nu a fost adoptat**. ${STADIU_TEXT} Până atunci salariile se plătesc pe legea în vigoare (Legea 153/2017), iar cifrele din acest ghid arată doar ce prevede fiecare variantă a proiectului.
 
 ## Ce prevede fiecare variantă?
 Trei lucruri se schimbă de la un text la altul: valoarea de referință (cuantumul cu care se înmulțește coeficientul din grilă), data intrării în vigoare și regula diferenței tranzitorii. Parametrii, așa cum sunt în text:
@@ -137,7 +138,7 @@ Mai multe reguli de calcul nu s-au schimbat între texte. Gradațiile din vechim
 ## Ce aduce varianta din 20 august?
 Pe lângă valoarea de referință de ${lei(V3.valoareReferinta)} lei, pe care Guvernul o poate modifica prin hotărâre în 2027 (art. 38 alin. (4)), textul din august schimbă grila în mai multe locuri:
 
-- **Sănătate (Anexa II):** coeficienții din grilă sunt pentru unitățile de categoria a II-a; proiectul împarte unitățile în 6 categorii și adaugă factori de multiplicare pe grupe, stabiliți anual prin hotărâre de guvern. Fără acea hotărâre, salariile din celelalte categorii **nu pot fi calculate**. Detalii în ghidul despre [medicul rezident](/ghiduri/salariu-medic-rezident).
+- **Sănătate (Anexa II):** coeficienții din grilă sunt pentru unitățile din categoria de referință; proiectul împarte unitățile în 6 categorii și adaugă factori de multiplicare pe grupe, stabiliți anual prin hotărâre de guvern. Fără acea hotărâre, salariile din celelalte categorii **nu pot fi calculate**. Detalii în ghidul despre [medicul rezident](/ghiduri/salariu-medic-rezident).
 - **Administrație locală (Anexa VIII):** 5 trepte de populație în loc de 4 (au apărut treptele 120.001–200.000 și 50.001–120.000 de locuitori), iar funcționarii publici primesc gradele noi „superior 4/3/2”.
 - **Demnitari (Anexa IX):** coeficienți eșalonați din 2026/2027 până în 2031, iar aleșii locali sunt detaliați pe 28 de trepte de populație.
 - **Titlul de doctor:** o indemnizație fixă de 500 lei brut pe lună, în afara plafonului (art. 39). Calculatorul nu o modelează.
@@ -155,7 +156,7 @@ Cel mai simplu e [calculatorul de salarii pentru bugetari](/): alegi varianta (2
 - **Uiți de spor și gradație:** grila arată gradația 0; vechimea în muncă și sporurile se adaugă peste ea.
 - **Iei un proiect drept lege:** nicio dată de intrare în vigoare din text nu se aplică până când legea nu e adoptată și promulgată.
 
-> Atenție: legea nu a fost adoptată. Pe 26 august 2026 partidele au anunțat că nu au ajuns la consens și s-au angajat să adopte legea până la sfârșitul anului. Cifrele de mai sus arată ce prevede fiecare variantă a proiectului, nu salariile în vigoare.
+> Atenție: legea nu a fost adoptată. ${STADIU_TEXT} Cifrele de mai sus arată ce prevede fiecare variantă a proiectului, nu salariile în vigoare.
 
 Actualizat la 20 octombrie 2026.`;
 
@@ -175,7 +176,7 @@ Actualizat la 20 octombrie 2026.`;
       "Gradațiile (art. 13), plafonul de 20% al sporurilor (art. 21) și rotunjirea (art. 10) sunt aceleași în toate variantele.",
     ],
     publicat: "2026-10-20",
-    actualizat: "2026-10-20",
+    actualizat: "2026-12-24",
     corp,
     faq: [
       {
@@ -184,7 +185,7 @@ Actualizat la 20 octombrie 2026.`;
       },
       {
         q: "A fost adoptat proiectul legii salarizării 2026?",
-        a: "Nu. Pe 26 august 2026 partidele au anunțat că nu au ajuns la consens și s-au angajat să adopte legea până la sfârșitul anului. Nu există o dată sigură de adoptare.",
+        a: `Nu. ${STADIU_TEXT} Nu există o dată sigură de adoptare.`,
       },
       {
         q: "Ce valoare de referință are ultima variantă a proiectului?",

@@ -142,10 +142,9 @@ export default function Sources() {
           </h2>
           <p className="mt-2 text-slate-600">
             Toate calculele de pe acest site se bazează exclusiv pe textele și tabelele de
-            coeficienți publicate oficial pentru fiecare dintre cele trei variante ale
-            proiectului. Copiile locale sunt fișierele exacte din care au fost importați
-            coeficienții (vezi <code className="text-xs">scripts/import-coeficienti.mjs</code>{" "}
-            în depozitul GitHub).
+            coeficienți publicate pentru fiecare dintre cele trei variante ale
+            proiectului. Copiile de aici sunt fișierele din care am luat
+            coeficienții. Excepție: sporurile din sănătate din varianta din iulie, luate din presă.
           </p>
         </div>
 
@@ -157,7 +156,7 @@ export default function Sources() {
                   Varianta {v.numar} — {v.eticheta}
                 </h3>
                 <span className="text-xs text-slate-500">
-                  VR {v.valoareReferinta.toLocaleString("ro-RO")} lei · în vigoare de la{" "}
+                  Valoare de referință {v.valoareReferinta.toLocaleString("ro-RO")} lei · în vigoare de la{" "}
                   {v.intrareInVigoareText} · {v.numarArticole} articole
                   {v.id === VARIANTA_IMPLICITA ? " · varianta implicită în calculator" : ""}
                 </span>

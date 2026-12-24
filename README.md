@@ -6,11 +6,11 @@
 
 Webapp interactiv pentru calculul salariului brut/net al personalului plătit din fonduri publice conform **proiectului de lege a salarizării (MMFTSS 2026)** — în toate cele **trei variante oficiale publicate**: 25 mai, 17 iulie și 20 august 2026.
 
-> ⚠️ **Proiectul de lege NU a fost adoptat.** Pe 26 august 2026 partidele au anunțat că nu au ajuns la consens (jalonul PNRR de 770 mil. € a fost pierdut) și s-au angajat să adopte legea până la sfârșitul anului. Instrumentul este neoficial și informativ. Valoarea de referință pentru anii următori urmează a fi stabilită anual prin Hotărâre de Guvern.
+> ⚠️ **Proiectul de lege NU a fost adoptat.** Pe 26 august 2026 partidele au anunțat că nu au ajuns la consens. Pe 23 decembrie 2026, ministrul Muncii a spus că legea ar urma să fie terminată în 2027 și aplicată din 2028 (vezi `lib/stadiu.ts`). Calculatorul nu arată salariul de azi, care se plătește pe Legea 153/2017. Instrumentul este neoficial și informativ. Valoarea de referință pentru anii următori urmează a fi stabilită anual prin Hotărâre de Guvern.
 
 ## Ce face
 
-- **Trei variante ale proiectului**, selectabile din bara de sus (implicit: 20 august, ultimul text oficial). Fiecare variantă are propriul set de coeficienți, valoarea de referință, grila soldelor de grad și trimiterile la articole:
+- **Trei variante ale proiectului**, selectabile din bara de sus (implicit: 20 august, ultima variantă din calculator). Fiecare variantă are propriul set de coeficienți, valoarea de referință, grila soldelor de grad și trimiterile la articole:
 
   | Variantă | Funcții indexate | Valoarea de referință | Intrare în vigoare | Diferența tranzitorie |
   |---|---|---|---|---|

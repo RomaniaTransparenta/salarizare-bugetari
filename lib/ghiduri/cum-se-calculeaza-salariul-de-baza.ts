@@ -7,6 +7,7 @@ import { VARIANTE, VARIANTA_IMPLICITA, getVarianta } from "../variants";
 import { getFunctii } from "../variants-data";
 import { aplicaGradatie, calcBrut, GRADATII, GRADATII_APARARE, SAL_MIN_BRUT } from "../tax";
 import { SITE_URL } from "../seo";
+import { STADIU_TEXT } from "../stadiu";
 import type { Ghid } from "./tip";
 
 const lei = (n: number) => n.toLocaleString("ro-RO");
@@ -75,7 +76,7 @@ Deducerea personală se acordă doar pentru salarii brute de până la salariul 
 ## Unde intră sporurile?
 Sporurile se calculează separat, după regulile fiecărei anexe, de obicei ca procent din salariul de bază sau din tariful orar (de exemplu, 25% pentru orele lucrate noaptea, între 22:00 și 06:00, art. 17). Suma sporurilor supuse plafonului nu poate depăși 20% din suma salariilor de bază **la nivelul ordonatorului principal de credite**, nu al fiecărui angajat (art. 21 alin. (2)). Unele sporuri sunt exceptate de la plafon.
 
-> Atenție: legea nu a fost adoptată. Pe 26 august 2026 partidele au anunțat că nu au ajuns la consens și s-au angajat să adopte legea până la sfârșitul anului. Formula și cifrele arată ce prevede proiectul.`;
+> Atenție: legea nu a fost adoptată. ${STADIU_TEXT} Formula și cifrele arată ce prevede proiectul.`;
 
   return {
     slug: "cum-se-calculeaza-salariul-de-baza",
@@ -93,7 +94,7 @@ Sporurile se calculează separat, după regulile fiecărei anexe, de obicei ca p
       `Din brut rămân net aproximativ ${Math.round((r.salariuNet / r.salariuBrut) * 100)}% la un salariu de ${lei(r.salariuBrut)} lei fără deducere.`,
     ],
     publicat: "2026-09-24",
-    actualizat: "2026-09-24",
+    actualizat: "2026-12-24",
     corp,
     faq: [
       {

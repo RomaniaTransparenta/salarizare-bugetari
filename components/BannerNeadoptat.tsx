@@ -1,26 +1,27 @@
 import { AlertTriangle } from "lucide-react";
+import { LEGEA_DE_AZI, STADIU_SURSE } from "@/lib/stadiu";
 
 /**
- * Banner permanent: proiectul de lege NU a fost adoptat (26 august 2026).
- * Text stabilit împreună cu proprietarul proiectului — nu-l reformula fără sursă.
+ * Banner permanent: legea nu e adoptată. Stadiul și sursele stau în lib/stadiu.ts;
+ * textul se schimbă doar cu o sursă publică.
  */
 export default function BannerNeadoptat() {
   return (
-    <div
-      role="status"
-      className="bg-rose-50 border-b border-rose-200 text-rose-900"
-    >
+    <div role="note" aria-label="Stadiul legii" className="bg-rose-50 border-b border-rose-200 text-rose-900">
       <div className="mx-auto max-w-6xl px-4 py-3 flex items-start gap-3 text-sm leading-relaxed">
-        <AlertTriangle className="w-5 h-5 shrink-0 mt-0.5 text-rose-600" strokeWidth={2} />
+        <AlertTriangle className="w-5 h-5 shrink-0 mt-0.5 text-rose-600" strokeWidth={2} aria-hidden="true" />
         <p>
-          <strong className="font-semibold">Proiectul de lege NU a fost adoptat.</strong> Pe 26
-          august 2026 partidele au anunțat că nu au ajuns la consens (jalonul PNRR de 770 mil. €
-          a fost pierdut) și s-au angajat să adopte legea până la sfârșitul anului. Calculatorul
-          oferă cele trei variante oficiale publicate: <strong>25 mai</strong>,{" "}
-          <strong>17 iulie</strong> și <strong>20 august 2026</strong>.{" "}
-          <a href="#variante" className="underline underline-offset-2 hover:text-rose-700">
-            Ce s-a schimbat între ele
+          <strong className="font-semibold">Legea nu e adoptată.</strong> Pe 23 decembrie 2026, ministrul Muncii a
+          spus că ar urma să fie terminată în 2027 și aplicată din 2028 (
+          <a
+            href={STADIU_SURSE.minister2028.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline underline-offset-2 hover:text-rose-700"
+          >
+            Adevărul
           </a>
+          ). Azi salariile se plătesc pe {LEGEA_DE_AZI}.
         </p>
       </div>
     </div>

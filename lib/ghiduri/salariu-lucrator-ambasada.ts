@@ -9,6 +9,7 @@ import { VARIANTA_IMPLICITA, getVarianta } from "../variants";
 import { getFunctii } from "../variants-data";
 import { aplicaGradatie, FUNCTII_DIPLOMATIE_MISIUNE } from "../tax";
 import { SITE_URL } from "../seo";
+import { STADIU_TEXT } from "../stadiu";
 import type { Ghid } from "./tip";
 
 const lei = (n: number) => n.toLocaleString("ro-RO");
@@ -57,7 +58,7 @@ export function ghid(): Ghid {
   const corp = `## Cum se calculează salariul unui lucrător la ambasadă?
 Proiectul legii salarizării (Anexa IV, capitolul III, art. 4) stabilește salariul lunar în valută pe funcții, ținând seama de costul vieții și de condițiile de viață și de muncă din țara misiunii. Formula e simplă: salariul lunar net în valută = coeficientul de ierarhizare al funcției × baza de calcul a țării respective. Baza de calcul pentru coeficientul 1,00 se stabilește, pentru fiecare țară, printr-o hotărâre a Guvernului (art. 4 alin. (3)).
 
-${"> Atenție: legea nu a fost adoptată. Pe 26 august 2026 partidele au anunțat că nu au ajuns la consens și s-au angajat să adopte legea până la sfârșitul anului. Cifrele din acest ghid sunt calcule din proiect, nu salarii garantate."}
+${`> Atenție: legea nu a fost adoptată. ${STADIU_TEXT} Cifrele din acest ghid sunt calcule din proiect, nu salarii garantate.`}
 
 Salariul în valută e prevăzut în cuantum net: contribuțiile și impozitul nu se mai scad din el, ca în cazul salariilor în lei. Alte drepturi în valută și în lei ale personalului în misiune (art. 5) urmează să fie stabilite printr-un act normativ separat, la nivel de lege, în 60 de zile de la intrarea în vigoare a legii, deci nu intră în coeficient.
 
@@ -99,7 +100,7 @@ Până la adoptarea unei legi noi, salariile se plătesc pe legea în vigoare. A
 
 Pe aceeași temă, vezi și panorama din [ghidul despre salariile bugetarilor](/ghiduri/salarii-bugetari-2026) și diferențele dintre texte în [ghidul despre cele trei variante](/ghiduri/legea-salarizarii-2026-cele-trei-variante). Grila întreagă a Anexei IV, diplomație, e la [grila Anexei IV](/grila/diplomatie).
 
-> Atenție: legea nu a fost adoptată. Pe 26 august 2026 partidele au anunțat că nu au ajuns la consens și s-au angajat să adopte legea până la sfârșitul anului. Salariile de mai sus sunt calcule din proiect, nu salarii garantate.
+> Atenție: legea nu a fost adoptată. ${STADIU_TEXT} Salariile de mai sus sunt calcule din proiect, nu salarii garantate.
 
 Actualizat la 10 noiembrie 2026.`;
 
@@ -119,7 +120,7 @@ Actualizat la 10 noiembrie 2026.`;
       "Legea nu a fost adoptată.",
     ],
     publicat: "2026-11-10",
-    actualizat: "2026-11-10",
+    actualizat: "2026-12-24",
     corp,
     faq: [
       {

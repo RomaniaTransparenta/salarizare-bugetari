@@ -8,6 +8,7 @@ import { VARIANTE, VARIANTA_IMPLICITA, getVarianta, type Varianta } from "../var
 import { getFunctii, type CoefEntry } from "../variants-data";
 import { aplicaGradatie, calcBrut, GRADATII, SAL_MIN_BRUT } from "../tax";
 import { SITE_URL } from "../seo";
+import { STADIU_TEXT } from "../stadiu";
 import type { Ghid } from "./tip";
 
 const lei = (n: number) => n.toLocaleString("ro-RO");
@@ -131,10 +132,10 @@ ${comparatie}
 Rândurile sunt potrivite între variante după codul funcției din grilă; un „—” înseamnă că rândul nu există în acea variantă. ${frazaVariante}
 
 ## Ce e diferit pentru spitale în varianta din 20 august?
-În varianta din 20 august, coeficienții din grilă sunt cei pentru unitățile sanitare de **categoria a II-a**. Proiectul împarte unitățile în 6 categorii și adaugă factori de multiplicare pe grupe de personal, stabiliți prin hotărâre de guvern. Până la acea hotărâre, salariul exact într-un spital de altă categorie nu poate fi calculat: cifrele de aici sunt pentru categoria a II-a.
+În varianta din 20 august, coeficienții din grilă sunt cei pentru unitățile sanitare din **categoria de referință** (tabelul o numește categoria II, textul anexei o numește categoria III). Proiectul împarte unitățile în 6 categorii și adaugă factori de multiplicare pe grupe de personal, stabiliți prin hotărâre de guvern. Până la acea hotărâre, salariul exact într-un spital de altă categorie nu poate fi calculat: cifrele de aici sunt pentru categoria de referință.
 
 ## Ce sporuri se adaugă peste salariul de bază?
-Sporurile specifice sănătății sunt în Anexa II, capitolul II. În calculator le poți adăuga pe cele pe care le primești: munca în trei ture, orele lucrate în weekend și de sărbători, gărzile și sporurile pentru condiții de muncă (care nu se cumulează între ele).
+Sporurile specifice sănătății sunt în Anexa II, capitolul II. În calculator le poți adăuga pe cele pe care le primești: munca în ture sau, dacă nu faci toate turele, orele de noapte, orele lucrate în weekend și de sărbători, gărzile și sporurile pentru condiții de muncă (care nu se cumulează între ele).
 
 Plafonul de 20% al sporurilor se calculează pe ordonatorul principal de credite, nu pe fiecare angajat (art. 21 alin. (2)): cât timp media pe instituție nu trece de plafon, un angajat poate avea sporuri de peste 20% din salariul lui.
 
@@ -144,9 +145,9 @@ Proiectul prevede o diferență salarială tranzitorie (${v.articolDiferentaTran
 ## Cât câștigă azi o infirmieră?
 Pe legea în vigoare (Legea 153/2017), salariile reale depind de spital, de sporuri și de vechime. Salariile plătite efectiv, din listele publicate de spitalele publice, sunt pe [romaniatransparenta.eu/registre/spitale/salarii](https://romaniatransparenta.eu/registre/spitale/salarii). Pentru salariul tău pe proiect, cu gradație, sporuri și net, folosește [calculatorul](/). Pentru personalul cu studii superioare, vezi [ghidul despre salariul asistentului medical](/ghiduri/salariu-asistent-medical-noua-lege).
 
-> Atenție: legea nu a fost adoptată. Pe 26 august 2026 partidele au anunțat că nu au ajuns la consens și s-au angajat să adopte legea până la sfârșitul anului. Cifrele de mai sus arată ce prevede proiectul, nu salariile în vigoare.
+> Atenție: legea nu a fost adoptată. ${STADIU_TEXT} Cifrele de mai sus arată ce prevede proiectul, nu salariile în vigoare.
 
-Actualizat la 1 decembrie 2026.`;
+Actualizat la 24 decembrie 2026.`;
 
   return {
     slug: "salariu-infirmiera",
@@ -161,10 +162,10 @@ Actualizat la 1 decembrie 2026.`;
       `Brancardier, îngrijitoare, spălătoreasă (unități sanitare): ${lei(baza(sIng, v))} lei brut la gradația 0.`,
       `În asistență socială coeficienții sunt mai mici: infirmieră ${lei(baza(aInf, v))} lei brut, îngrijitoare ${lei(baza(aIng, v))} lei.`,
       `Cu peste 20 de ani vechime, infirmiera din unitatea sanitară ajunge la ${lei(baza(sInf, v, g5))} lei brut (gradațiile din art. 13).`,
-      `Coeficienții din ${v.eticheta} sunt pentru spitalele de categoria a II-a; celelalte categorii depind de o hotărâre de guvern.`,
+      `Coeficienții din ${v.eticheta} sunt pentru spitalele din categoria de referință; celelalte categorii depind de o hotărâre de guvern.`,
     ],
     publicat: "2026-12-01",
-    actualizat: "2026-12-01",
+    actualizat: "2026-12-24",
     corp,
     faq: [
       {

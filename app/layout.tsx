@@ -8,9 +8,10 @@ export const metadata: Metadata = {
   metadataBase: new URL(`${SITE_URL}/`),
   // Titlul și descrierea urmează căutările reale din Search Console (16.10.2026): „calculator salarii invatamant 2026”,
   // „calculator salariu”, „… profesor”, „… sanatate”, „… medici” — poziția 8–9 cu CTR aproape 0 pe vechiul titlu.
-  title: "Calculator salariu bugetari 2026: învățământ, sănătate",
+  // Din 24.12.2026 titlul spune că e vorba de un proiect: legea nu e adoptată, iar grila de azi nu e în calculator.
+  title: "Calculator salariu bugetari 2026, pe proiectul de lege",
   description:
-    "Calculează gratuit salariul brut și net pe noua lege a salarizării: profesori, medici, asistenți, funcționari, militari. Toate cele 3 variante ale proiectului.",
+    "Cât ai câștiga după proiectul noii legi a salarizării, neadoptat: brut și net pentru profesori, medici, asistenți. Nu arată salariul de azi, din Legea 153/2017.",
   keywords: [
     "salarizare bugetari",
     "calculator salariu",
@@ -20,9 +21,9 @@ export const metadata: Metadata = {
     "salariu functionar public",
   ],
   openGraph: {
-    title: "Calculator salariu bugetari 2026: învățământ, sănătate",
+    title: "Calculator salariu bugetari 2026, pe proiectul de lege",
     description:
-      "Salariul brut și net pe noua lege a salarizării, pentru profesori, medici, asistenți, funcționari și militari. Gratuit.",
+      "Cât ai câștiga după proiectul noii legi a salarizării. Legea nu e adoptată, iar calculatorul nu arată salariul de azi.",
     siteName: "România Transparentă",
     url: `${SITE_URL}/`,
     locale: "ro_RO",

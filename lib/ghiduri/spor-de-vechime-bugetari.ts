@@ -7,6 +7,7 @@ import { VARIANTE, VARIANTA_IMPLICITA, getVarianta, type Varianta } from "../var
 import { getFunctii, type CoefEntry } from "../variants-data";
 import { aplicaGradatie, calcBrut, GRADATII, GRADATII_APARARE, SAL_MIN_BRUT, type GradatieInfo } from "../tax";
 import { SITE_URL } from "../seo";
+import { STADIU_TEXT } from "../stadiu";
 import type { Ghid } from "./tip";
 
 const lei = (n: number) => n.toLocaleString("ro-RO");
@@ -14,9 +15,9 @@ const zec = (n: number, z = 2) => n.toLocaleString("ro-RO", { maximumFractionDig
 
 const EXEMPLE = [
   { nume: "Profesor, studii superioare de lungă durată, definitiv, 1–5 ani în învățământ", scurt: "Profesor definitiv", anexa: "I", cod: "11.00501003.01.6" },
-  { nume: "Asistent medical cu studii superioare (unitate de categoria a II-a)", scurt: "Asistent medical (S)", anexa: "II", cod: "21.00201027.11.1" },
+  { nume: "Asistent medical cu studii superioare (unitate din categoria de referință)", scurt: "Asistent medical (S)", anexa: "II", cod: "21.00201027.11.1" },
   { nume: "Bibliotecar cu studii superioare, gradul I", scurt: "Bibliotecar gradul I (S)", anexa: "III", cod: "32.00201001.10.2" },
-  { nume: "Infirmieră în unitate sanitară (categoria a II-a)", scurt: "Infirmieră", anexa: "II", cod: "21.00209001.02.1" },
+  { nume: "Infirmieră în unitate sanitară (categoria de referință)", scurt: "Infirmieră", anexa: "II", cod: "21.00209001.02.1" },
 ] as const;
 
 function rand(v: Varianta, anexa: string, cod: string): CoefEntry | undefined {
@@ -114,7 +115,7 @@ Aceeași cotă dă sume diferite, pentru că pornește de la coeficienți diferi
 | Funcția | Sub 3 ani | 3–5 ani | 10–15 ani | Peste 20 de ani | Diferența totală |
 ${tabelFunctii}
 
-Rândurile din grilă folosite: ${exemple.map((x) => `${x.nume} (coeficient ${zec(x.r.coeficient, 6)})`).join("; ")}. La sănătate, coeficienții publicați sunt pentru unitățile de categoria a II-a; cele 6 categorii și factorii pe grupe se stabilesc prin hotărâre a Guvernului și nu pot fi calculate acum. La profesori, rândul ales depinde și de vechimea în învățământ; tabelul ține rândul fix și schimbă numai gradația.
+Rândurile din grilă folosite: ${exemple.map((x) => `${x.nume} (coeficient ${zec(x.r.coeficient, 6)})`).join("; ")}. La sănătate, coeficienții publicați sunt pentru unitățile din categoria de referință; cele 6 categorii și factorii pe grupe se stabilesc prin hotărâre a Guvernului și nu pot fi calculate acum. La profesori, rândul ales depinde și de vechimea în învățământ; tabelul ține rândul fix și schimbă numai gradația.
 
 ## Cât înseamnă vechimea în bani net?
 Pentru aceleași rânduri, netul calculat cu regulile fiscale de azi (25% CAS, 10% CASS, 10% impozit, fără persoane în întreținere și fără deducerea pentru tineri):
@@ -166,7 +167,7 @@ Cinci confuzii de evitat:
 ## Unde calculezi vechimea pentru funcția ta?
 În [calculatorul de salarii bugetari](/) alegi funcția din grilă și vechimea în muncă, iar gradația se aplică automat, cu brut, net și sporuri. Toți coeficienții de pornire sunt în [grilele de salarizare pe domenii](/grila).
 
-> Atenție: legea nu a fost adoptată. Pe 26 august 2026 partidele au anunțat că nu au ajuns la consens și s-au angajat să adopte legea până la sfârșitul anului. Gradațiile și sumele de mai sus arată ce prevede proiectul, nu salariile în vigoare.`;
+> Atenție: legea nu a fost adoptată. ${STADIU_TEXT} Gradațiile și sumele de mai sus arată ce prevede proiectul, nu salariile în vigoare.`;
 
   return {
     slug: "spor-de-vechime-bugetari",
@@ -184,7 +185,7 @@ Cinci confuzii de evitat:
       `La conducere, gradația maximă este deja inclusă în salariu (art. 10 alin. (6)).`,
     ],
     publicat: "2026-12-04",
-    actualizat: "2026-12-04",
+    actualizat: "2026-12-24",
     corp,
     faq: [
       {

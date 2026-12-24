@@ -8,6 +8,7 @@ import { VARIANTE, VARIANTA_IMPLICITA, getVarianta, type Varianta } from "../var
 import { getFunctii, type CoefEntry } from "../variants-data";
 import { aplicaGradatie, calcBrut, GRADATII, SAL_MIN_BRUT, SPORURI_STANDARD } from "../tax";
 import { SITE_URL, de } from "../seo";
+import { STADIU_TEXT } from "../stadiu";
 import type { Ghid } from "./tip";
 
 const lei = (n: number) => n.toLocaleString("ro-RO");
@@ -152,7 +153,7 @@ Plafonul de 20% al sporurilor se calculează pe ordonatorul principal de credite
 ## Ce se întâmplă dacă noul salariu e mai mic decât cel de acum?
 Proiectul prevede o diferență salarială tranzitorie (${v.articolDiferentaTranzitorie} în varianta din ${v.eticheta}), raportată la salariul din ${v.referintaDiferentaTranzitorie}: dacă salariul pe legea nouă iese mai mic, diferența se plătește în continuare. Salariile de acum, pe Legea 153/2017, nu sunt calculate aici. Pentru salariul tău pe proiect, cu gradație, sporuri și net, folosește [calculatorul](/).
 
-> Atenție: legea nu a fost adoptată. Pe 26 august 2026 partidele au anunțat că nu au ajuns la consens și s-au angajat să adopte legea până la sfârșitul anului. Cifrele de mai sus arată ce prevede proiectul, nu salariile în vigoare.`;
+> Atenție: legea nu a fost adoptată. ${STADIU_TEXT} Cifrele de mai sus arată ce prevede proiectul, nu salariile în vigoare.`;
 
   return {
     slug: "salariu-profesor-noua-lege",
@@ -170,7 +171,7 @@ Proiectul prevede o diferență salarială tranzitorie (${v.articolDiferentaTran
       `Valoarea de referință din ${v.eticheta}: ${lei(v.valoareReferinta)} lei (${v.articolValoareReferinta}).`,
     ],
     publicat: "2026-09-29",
-    actualizat: "2026-09-29",
+    actualizat: "2026-12-24",
     corp,
     faq: [
       {

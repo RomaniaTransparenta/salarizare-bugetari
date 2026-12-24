@@ -1,5 +1,6 @@
-import { GitCompare, Ban } from "lucide-react";
+import { Ban, ChevronRight, GitCompare } from "lucide-react";
 import { VARIANTE, VARIANTA_IMPLICITA } from "@/lib/variants";
+import { STADIU_SURSE } from "@/lib/stadiu";
 
 type Rand = { criteriu: string; valori: [string, string, string]; nota?: string };
 
@@ -34,6 +35,14 @@ const RANDURI: Rand[] = [
     ],
   },
   {
+    criteriu: "Sănătate: sporuri (Anexa II cap. II)",
+    valori: [
+      "ture 10%; weekend +10%; gardă la domiciliu 15%; condiții deosebit de periculoase până la 40% (nivelul I) sau 50% (nivelul II)",
+      "ture 15%; weekend +30%; gardă la domiciliu 40%; condiții deosebit de periculoase până la 50% (nivelul I) sau 30% (nivelul II), după Digi24 și Medic24",
+      "ture 15%; weekend +40%; gardă la domiciliu 40%; condiții deosebit de periculoase 40–55%, 30–50% sau 15–30%, pe trei niveluri",
+    ],
+  },
+  {
     criteriu: "Anexa VI — solda de grad",
     valori: ["Mareșal 1,00 → Soldat 0,10", "Mareșal 1,10 · General 1,05 · Colonel 0,75 · Căpitan 0,67 · Sublocotenent 0,63 · Sergent 0,50 · Soldat 0,40", "identic cu iulie"],
   },
@@ -62,11 +71,11 @@ const RANDURI: Rand[] = [
 const NEMODELAT = [
   {
     titlu: "Sănătate — categoriile de unități și factorii pe grupe",
-    text: "Varianta din 20 august (Anexa II cap. II) împarte unitățile sanitare în 6 categorii și prevede factori de multiplicare pe grupe de personal (minimum 8/6/4/2%), stabiliți anual prin Hotărâre de Guvern. Coeficienții din xlsx sunt cei pentru „Categoria II”; fără HG nu există nicio bază de calcul, așa că nu aplicăm niciun factor.",
+    text: "Varianta din 20 august (Anexa II cap. II) împarte unitățile sanitare în 6 categorii și prevede factori de multiplicare pe grupe de personal (minimum 8/6/4/2%), stabiliți anual prin Hotărâre de Guvern. Tabelul de coeficienți scrie că e pentru „Categoria II”, dar textul anexei spune că e pentru categoria III. Fără hotărârea de Guvern nu avem din ce calcula, așa că nu aplicăm niciun factor.",
   },
   {
     titlu: "Indemnizația pentru titlul științific de doctor",
-    text: "500 lei brut/lună, sumă fixă, în afara plafonului sporurilor (art. 39 în varianta din 20 august, ca modificare a Legii 153/2017). Nu este inclusă în calcul — adaug-o manual la brut dacă te privește.",
+    text: "500 lei brut/lună, sumă fixă, în afara plafonului sporurilor (art. 39 în varianta din 20 august, ca modificare a Legii 153/2017). Nu este inclusă în calcul. Dacă o primești, adun-o tu la salariul brut.",
   },
   {
     titlu: "Premiul de performanță",
@@ -86,13 +95,25 @@ export default function Variante() {
             Ce s-a schimbat între variante
           </h2>
           <p className="mt-2 text-slate-600">
-            Trei texte oficiale au fost publicate în 2026: <strong>25 mai</strong> (MMFTSS),{" "}
+            Calculatorul are trei texte publicate în 2026: <strong>25 mai</strong> (MMFTSS),{" "}
             <strong>17 iulie</strong> (MMFTSS) și <strong>20 august</strong> (publicat de
             federațiile sindicale). Niciunul nu a fost adoptat. Formulele de calcul (gradații,
             plafon, fiscalitate) sunt identice; diferă valoarea de referință, data aplicării,
             coeficienții și câteva reguli speciale. Alegi varianta din bara de sus — implicit
             calculăm pe cea din{" "}
-            {VARIANTE.find((v) => v.id === VARIANTA_IMPLICITA)?.eticheta}, ultimul text oficial.
+            {VARIANTE.find((v) => v.id === VARIANTA_IMPLICITA)?.eticheta}.
+          </p>
+          <p className="mt-2 text-slate-600">
+            Pe 27 august 2026 Ministerul Muncii a publicat încă o formă, pe care a numit-o finală (
+            <a
+              href={STADIU_SURSE.forma27August.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-brand-700 underline underline-offset-2"
+            >
+              {STADIU_SURSE.forma27August.titlu}
+            </a>
+            ). Valoarea de referință a rămas 4.000 de lei. Forma aceea nu e în calculator.
           </p>
         </div>
 
@@ -112,7 +133,7 @@ export default function Variante() {
                       Varianta {v.numar} — {v.eticheta}
                     </span>
                     <span className="block font-normal normal-case text-[11px] text-slate-500 mt-0.5">
-                      VR {v.valoareReferinta.toLocaleString("ro-RO")} lei · {v.intrareInVigoareText}
+                      Valoare de referință {v.valoareReferinta.toLocaleString("ro-RO")} lei · {v.intrareInVigoareText}
                       {v.id === VARIANTA_IMPLICITA ? " · implicit" : ""}
                     </span>
                   </th>
@@ -142,9 +163,9 @@ export default function Variante() {
         <div className="mt-8 grid md:grid-cols-3 gap-3">
           {VARIANTE.map((v) => (
             <details key={v.id} className="rounded-2xl border border-slate-200 bg-white p-4 group">
-              <summary className="cursor-pointer text-sm font-semibold text-slate-900 list-none flex items-center justify-between">
+              <summary className="cursor-pointer text-sm font-semibold text-slate-900 list-none flex min-h-[44px] items-center justify-between gap-2">
                 <span>Note — varianta {v.numar} ({v.eticheta})</span>
-                <span className="text-slate-400 group-open:rotate-90 transition text-xs">▶</span>
+                <ChevronRight className="w-4 h-4 shrink-0 text-slate-400 transition group-open:rotate-90 motion-reduce:transition-none" aria-hidden="true" />
               </summary>
               <ul className="mt-3 space-y-2 text-xs text-slate-600 leading-snug list-disc pl-4">
                 {v.note.map((n, i) => (

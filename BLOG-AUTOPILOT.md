@@ -109,7 +109,7 @@ relevant). `publicat` = `actualizat` = data de azi. Slug fără diacritice.
 | `lib/tax.ts` | `aplicaGradatie`, `GRADATII`, `GRADATII_APARARE`, `calcBrut` (brut → net), `SAL_MIN_BRUT`, sporurile (`SPORURI_STANDARD`: denumire, procent, dacă intră în plafon, articolul din `descriere`) |
 | `lib/seo.ts` | `GRILE` (slug-urile grilelor), `salariuBaza`, `intervalAnexa`, `de()` |
 | `docs/verificare-calcule-2026-09-24.md` | articolele de lege verificate pentru fiecare regulă de calcul și fiscală |
-| `components/BannerNeadoptat.tsx` | statusul legii (26 august 2026), singura formulare permisă |
+| `lib/stadiu.ts` | stadiul legii, cu data verificării și sursele; singura formulare permisă (`STADIU_TEXT`) |
 | `public/sources/*` | textele oficiale (docx/pdf/xlsx) ale proiectului, pentru verificarea unui articol de lege |
 
 Surse externe care pot fi citate cu legătură: legislatie.just.ro (Codul fiscal: DetaliiDocument/171282;
@@ -118,7 +118,7 @@ pentru textele variantelor, cum sunt deja în `index.json`), spitale.romaniatran
 (legătură, fără cifre preluate).
 
 **INTERZIS de inventat sau de adăugat din memorie:** salarii actuale pe legea 153/2017, salariul minim
-din 2027, date sau declarații despre negocieri după 26 august 2026, „legea va fi adoptată la…”,
+din 2027, date sau declarații despre negocieri care nu sunt în `lib/stadiu.ts`, „legea va fi adoptată la…”,
 procente de creștere față de salariul actual, sporuri care nu sunt în `SPORURI_STANDARD`, cuantumuri
 din HG-uri neadoptate (categoriile de spitale), nume de persoane, sindicate sau partide, citate, cifre
 din presă. Dacă o întrebare cere asta, articolul spune că nu se poate calcula și de ce.

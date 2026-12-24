@@ -13,6 +13,7 @@ import Calculator from "./Calculator";
 import { VARIANTE, VARIANTA_IMPLICITA, esteVariantaId, getVarianta, type VariantaId } from "@/lib/variants";
 import { VariantaProvider } from "@/lib/varianta-context";
 import { cale } from "@/lib/shell";
+import { LEGEA_DE_AZI } from "@/lib/stadiu";
 import { ATRIBUIRE_TEXT, ATRIBUIRE_URL, MESAJ_INALTIME, parametriEmbed, type Mod } from "@/lib/widget";
 
 type CoefPayload = { sheets: any[]; data: any[] };
@@ -86,18 +87,18 @@ export default function EmbedCalculator() {
     <div ref={radacina} className="bg-rt-paper">
       <div className="border-b border-slate-200 bg-white">
         <div className="mx-auto max-w-5xl px-3 py-2 flex flex-wrap items-center justify-between gap-2">
-          <p className="text-sm font-bold text-rt-navy">Calculator salariu bugetari</p>
+          <p className="text-sm font-bold text-rt-navy">Calculator de salarii pentru bugetari, pe proiectul de lege</p>
           <div className="flex flex-wrap items-center gap-2">
             <select
               aria-label="Varianta proiectului de lege"
               value={variantaId}
               onChange={(e) => setVariantaId(e.target.value as VariantaId)}
-              className="min-h-[36px] rounded-full border border-brand-200 bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-800"
+              className="min-h-[44px] rounded-full border border-brand-200 bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-800"
             >
               {VARIANTE.map((v) => (
                 <option key={v.id} value={v.id}>
                   {v.eticheta}
-                  {v.id === VARIANTA_IMPLICITA ? " (ultima)" : ""} · VR {v.valoareReferinta} lei
+                  {v.id === VARIANTA_IMPLICITA ? " (cea mai nouă de aici)" : ""}
                 </option>
               ))}
             </select>
@@ -109,7 +110,7 @@ export default function EmbedCalculator() {
                   onClick={() => setMod(m)}
                   aria-pressed={mod === m}
                   className={
-                    "min-h-[30px] text-xs px-3 py-1 rounded-full font-semibold " +
+                    "min-h-[44px] text-sm px-3 py-1 rounded-full font-semibold " +
                     (mod === m ? "bg-white text-brand-700 shadow-sm" : "text-slate-600 hover:text-slate-900")
                   }
                 >
@@ -122,8 +123,8 @@ export default function EmbedCalculator() {
         <p className="mx-auto max-w-5xl px-3 pb-2 flex items-start gap-1.5 text-xs text-rose-900">
           <AlertTriangle className="w-3.5 h-3.5 shrink-0 mt-0.5 text-rose-600" aria-hidden="true" />
           <span>
-            <strong>Proiectul de lege NU a fost adoptat.</strong> Calculezi pe {varianta.etichetaLunga}, valoare de
-            referință {varianta.valoareReferinta.toLocaleString("ro-RO")} lei. Estimare informativă, nu fluturaș oficial.
+            <strong>Legea nu e adoptată.</strong> Calculezi cât ai câștiga după proiectul din {varianta.eticheta}.
+            Calculatorul nu arată dacă salariul tău de azi e corect: azi se aplică {LEGEA_DE_AZI}.
           </span>
         </p>
       </div>

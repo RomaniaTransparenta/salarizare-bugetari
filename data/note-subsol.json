@@ -1,0 +1,156 @@
+{
+ "2026-05-25": {
+  "II CI 2": {
+   "1": "Se poate utiliza numai în unităţi sanitare umane.",
+   "2": "Se aplică şi funcţiilor de asistent farmacie, asistent social şi educator-puericultor, instructor de ergoterapie, tehnician sanitar din profilurile: utilaje medicale, optician, protezare ortopedică şi protezare auditivă care au studii de acest nivel.",
+   "3": "Se aplică şi funcţiilor de tehnician sanitar din profilurile: utilaje medicale, optician, protezare ortopedică şi protezare auditivă.",
+   "4": "Se aplică şi funcţiilor de oficiant medical, laborant cu liceul sanitar, moaşă, maseur, gipsar, autopsier, instructor CFM, instructor de educaţie, instructor de ergoterapie, asistent social, educator-puericultor.",
+   "5": "Se aplică şi funcţiilor de educator-puericultor, asistent social şi cosmetician ocupate de persoane care au absolvit cu diplomă învăţământul superior de scurtă durată, cu durata studiilor de 2 - 3 ani învăţământ de zi sau de 3 - 4 ani învăţământ seral sau fără frecvenţă."
+  },
+  "II CI 3": {
+   "1": "Se aplică şi funcţiilor de asistent de fiziokinetoterapie, asistent medico-social, asistent medical generalist, tehnician de audiologie şi protezare auditivă, asistent medical de geriatrie, gerontologie şi asistenţă socială pentru vârstnici, asistent medical de igienă şi sănătate publică, fiziokinetoterapeut, nutriţionist şi dietetician, lucrător social, interpret în limbajul mimico-gestual şi al limbajului specific persoanelor cu surdocecitate, mediator social."
+  },
+  "VIII CII A 1": {
+   "1": "Aparatul de lucru al: Administraţiei Prezidenţiale, al Parlamentului, al Guvernului, al ministerelor, al Academiei Române, al Înaltei Curţi de Casaţie şi Justiţie, al Parchetului de pe lângă Înalta Curte de Casaţie şi Justiţie, al Curţii Constituţionale, al Consiliului Concurenţei, al Curţii de Conturi, al Consiliului Naţional pentru Studierea Arhivelor Securităţii, al Consiliului Naţional al Audiovizualului, al Consiliului Legislativ, al Casei Naţionale de Pensii Publice, al Casei Naţionale de Asigurări de Sănătate, al Agenţiei Naţionale pentru Ocuparea Forţei de Muncă, al Inspecţiei Muncii, al Agenţiei Naţionale pentru Plăţi şi Inspecţie Socială, al Agenţiei de Plăţi şi Intervenţie pentru Agricultură, al Institutului Naţional de Statistică, al Ministerului Sănătăţii, al Ministerului Culturii, al Autorităţii Naţionale pentru Protecţia Consumatorilor, al Autorităţii pentru Reformă Feroviară, al Agenţiei Naţionale de Administrare Fiscală, al Avocatului Poporului, al Autorităţii Naţionale de Supraveghere a Prelucrării Datelor cu Caracter Personal, al Agenţiei Naţionale de Presă AGERPRES, al Consiliului Economic şi Social, al Autorităţii Electorale Permanente, al organismelor intermediare pentru programe operaţionale, altor organe centrale de specialitate.",
+   "2": "Personalul de specialitate din instituţiile publice sanitare veterinare şi pentru siguranţa alimentelor care este încadrat şi îşi desfăşoară activitatea în specialitatea funcţiilor specifice prevăzute în prezenta anexă beneficiază şi de următoarele categorii de sporuri şi drepturi:",
+   "3": "Specialitatea funcţiei de inginer este cea care se regăseşte în activitatea de bază a unităţii (medicină veterinară, industrie alimentară, agronomie, horticultură, zootehnie şi altele).Cu acelaşi nivel sunt salarizate şi funcţiile de medic, biolog, chimist, dacă persoanele încadrate pe aceste funcţii desfăşoară activitate în specialitatea funcţiei.",
+   "4": "Specialitatea funcţiei de tehnician este cea care se regăseşte în activitatea de bază a unităţii (medicină veterinară, industrie alimentară, agronomie, horticultură, zootehnie şi altele).Cu acelaşi nivel sunt salarizate şi funcţiile de tehnician, asistent, laborant, conductor tehnic în medicină, biologie sau chimie dacă persoanele încadrate pe aceste funcţii desfăşoară activitate în specialitatea funcţiei.",
+   "5": "Nivelul minim şi maxim al salariilor de bază se stabilesc şi se aprobă prin hotărâre a Birourilor permanente reunite ale Camerei Deputaţilor şi Senatului, având ca limită minimă salariul minim brut pe ţară garantat în plată, iar ca limită maximă salariul de bază al funcţiei echivalente utilizate în cabinetul demnitarului."
+  },
+  "VIII CII A 2": {
+   "*": "Instituţia prefectului, serviciile publice deconcentrate ale ministerelor şi ale celorlalte organe ale administraţiei publice centrale din unităţile administrativ-teritoriale, instituţiile cu atribuţii în domeniul administrării, gestionării, expertizării şi restaurării monumentelor istorice din subordinea Ministerului Culturii, structurile teritoriale ale Academiei Române."
+  },
+  "VIII CII B": {
+   "*": "Coeficientul de salarizare prevăzut pentru această funcţie se utilizează şi la funcţia de desenator tehnic cartograf."
+  },
+  "VIII CII D": {
+   "*": "Nivelul studiilor şi condiţiile de ocupare a funcţiilor se stabilesc prin ordin al ministrului tineretului şi sportului.",
+   "**": "Se poate utiliza şi la cluburile sportive, cu aprobarea ministrului tineretului şi sportului.",
+   "***": "Categoria de clasificare de antrenor corespunde gradului profesional."
+  },
+  "VIII CII F": {
+   "*": "Nivelul studiilor şi condiţiile de ocupare a funcţiilor se stabilesc prin ordin al ministrului transporturilor"
+  },
+  "VIII CII G": {
+   "*": "Specialitatea funcţiei de inginer este cea care se regăseşte în activitatea de bază a unităţii ( industrie alimentară,",
+   "**": "Specialitatea funcţiei de tehnician este cea care se regăseşte în activitatea de bază a unităţii ( industrie alimentară,"
+  },
+  "VIII CII H": {
+   "**": "Specialitatea funcţiei de inginer este cea care se regăseşte în activitatea de bază a unităţii. Cu acelaşi nivel pot fi salarizate, în activitatea de bază, şi funcţiile de biolog, chimist, fizician şi altele, dacă persoanele încadrate pe aceste funcţii desfăşoară activitate în specialitatea funcţiei."
+  },
+  "IX D": {
+   "*": "Instituţiile publice şi denumirile funcţiilor de conducere utilizate se stabilesc prin hotărâre a Guvernului."
+  }
+ },
+ "2026-07-17": {
+  "II CI 1": {
+   "*": "Funcțiile de președinte și vicepreședinte din unitațile subordonate Ministerului Sănătații se salarizează la nivelul funcției de director general, respectiv director general adjunct.",
+   "**": "Personalul încadrat pe funcția de asistent medical șef care la data intrării în vigoare a prezentei legi nu îndeplinește condițiile de studii superioare poate exercita această funcție cu condiția absolvirii studiilor necesare în termen de 5 ani."
+  },
+  "II CI 2": {
+   "1": "Se poate utiliza numai în unităţi sanitare umane.",
+   "2": "Se aplică şi funcţiilor de asistent farmacie, asistent social şi educator-puericultor, instructor de ergoterapie, tehnician sanitar din profilurile: utilaje medicale, optician, protezare ortopedică şi protezare auditivă care au studii de acest nivel.",
+   "3": "Se aplică şi funcţiilor de tehnician sanitar din profilurile: utilaje medicale, optician, protezare ortopedică şi protezare auditivă.",
+   "4": "Se aplică şi funcţiilor de oficiant medical, laborant cu liceul sanitar, moaşă, maseur, gipsar, autopsier, instructor CFM, instructor de educaţie, instructor de ergoterapie, asistent social, educator-puericultor.",
+   "5": "Se aplică şi funcţiilor de educator-puericultor, asistent social şi cosmetician ocupate de persoane care au absolvit cu diplomă învăţământul superior de scurtă durată, cu durata studiilor de 2-3 ani învăţământ de zi sau de 3-4 ani învăţământ seral sau fără frecvenţă.",
+   "6": "Se aplică nivelurile I şi II pentru salarizarea şoferilor autosanitarelor din serviciile de ambulanţă judeţene şi al municipiului Bucureşti - Ilfov, iar nivelurile de salarizare II şi III, şoferilor autosanitarelor din alte unităţi sanitare."
+  },
+  "II CI 3": {
+   "1": "Se aplică şi funcţiilor de asistent de fiziokinetoterapie, asistent medico-social, asistent medical generalist, tehnician de audiologie şi protezare auditivă, asistent medical de geriatrie, gerontologie şi asistenţă socială pentru vârstnici, asistent medical de igienă şi sănătate publică, fiziokinetoterapeut, nutriţionist şi dietetician, lucrător social, interpret în limbajul mimico-gestual şi al limbajului specific persoanelor cu surdocecitate, mediator social."
+  },
+  "VII CI": {
+   "*": "Se utilizează numai pentru Autoritatea de Supraveghere Financiară şi Autoritatea Naţională de Reglementare în Domeniul Energiei"
+  },
+  "VIII CII A 1": {
+   "1": "Personalul de specialitate din instituţiile publice sanitare veterinare şi pentru siguranţa alimentelor care este încadrat şi îşi desfăşoară activitatea în specialitatea funcţiilor specifice prevăzute în prezenta anexă beneficiază şi de următoarele categorii de sporuri şi drepturi:",
+   "2": "Specialitatea funcţiei de inginer este cea care se regăseşte în activitatea de bază a unităţii (medicină veterinară, industrie alimentară, agronomie, horticultură, zootehnie şi altele).Cu acelaşi nivel sunt salarizate şi funcţiile de medic, biolog, chimist, dacă persoanele încadrate pe aceste funcţii desfăşoară activitate în specialitatea funcţiei.",
+   "3": "Specialitatea funcţiei de tehnician este cea care se regăseşte în activitatea de bază a unităţii (medicină veterinară, industrie alimentară, agronomie, horticultură, zootehnie şi altele).Cu acelaşi nivel sunt salarizate şi funcţiile de tehnician, asistent, laborant, conductor tehnic în medicină, biologie sau chimie dacă persoanele încadrate pe aceste funcţii desfăşoară activitate în specialitatea funcţiei.",
+   "4": "Nivelul minim şi maxim al salariilor de bază se stabilesc şi se aprobă prin hotărâre a Birourilor permanente reunite ale Camerei Deputaţilor şi Senatului, având ca limită minimă salariul minim brut pe ţară garantat în plată, iar ca limită maximă salariul de bază al funcţiei echivalente utilizate în cabinetul demnitarului."
+  },
+  "VIII CII A 2": {
+   "*": "Instituţia prefectului, serviciile publice deconcentrate ale ministerelor şi ale celorlalte organe ale administraţiei publice centrale din unităţile administrativ-teritoriale, instituţiile cu atribuţii în domeniul administrării, gestionării, expertizării şi restaurării monumentelor istorice din subordinea Ministerului Culturii, structurile teritoriale ale Academiei Române."
+  },
+  "VIII CII B": {
+   "*": "Coeficientul de salarizare prevăzut pentru această funcţie se utilizează şi la funcţia de desenator tehnic cartograf."
+  },
+  "VIII CII D": {
+   "*": "Nivelul studiilor şi condiţiile de ocupare a funcţiilor se stabilesc prin ordin al președintelui Agenției Naționale pentru Sport.",
+   "**": "Se poate utiliza şi la cluburile sportive, cu aprobarea președintelui Agenției Naționale pentru Sport.",
+   "***": "Categoria de clasificare de antrenor corespunde gradului profesional."
+  },
+  "VIII CII F": {
+   "*": "Nivelul studiilor şi condiţiile de ocupare a funcţiilor se stabilesc prin ordin al ministrului transporturilor"
+  },
+  "VIII CII G": {
+   "*": "Specialitatea funcţiei de inginer este cea care se regăseşte în activitatea de bază a unităţii ( industrie alimentară,",
+   "**": "Specialitatea funcţiei de tehnician este cea care se regăseşte în activitatea de bază a unităţii ( industrie alimentară,"
+  },
+  "VIII CII H": {
+   "**": "Specialitatea funcţiei de inginer este cea care se regăseşte în activitatea de bază a unităţii. Cu acelaşi nivel pot fi salarizate, în activitatea de bază, şi funcţiile de biolog, chimist, fizician şi altele, dacă persoanele încadrate pe aceste funcţii desfăşoară activitate în specialitatea funcţiei."
+  },
+  "IX B": {
+   "*": "Prin excepție de la prevederile art. 7 lit. q), membrii Curții de Conturi beneficiază de o indemnizație de ședință în cuantum de 20 % din indemnizația președintelui Curții de Conturi a României."
+  },
+  "IX D": {
+   "*": "Instituţiile publice şi denumirile funcţiilor de conducere utilizate se stabilesc prin hotărâre a Guvernului."
+  }
+ },
+ "2026-08-20": {
+  "II CI 1": {
+   "*": "Funcțiile de președinte și vicepreședinte din unitațile subordonate Ministerului Sănătații se salarizează la nivelul funcției de director general, respectiv director general adjunct.",
+   "**": "Personalul încadrat pe funcția de asistent medical șef care la data intrării în vigoare a prezentei legi nu îndeplinește condițiile de studii superioare poate exercita această funcție cu condiția absolvirii studiilor necesare în termen de 5 ani."
+  },
+  "II CI 2": {
+   "1": "Se aplică și funcțiilor de medic și medic rezident din domeniul medicină dentară.",
+   "2": "Se poate utiliza numai în unităţi sanitare umane.",
+   "3": "Se aplică și funcțiilor de tehnician de radiologie şi imagistică licenţiat; asistent medical de laborator clinic licenţiat; tehnician dentar licenţiat; asistent medical dentar licenţiat; tehnician de farmacie licenţiat; tehnician de audiologie şi protezare auditivă licenţiat; asistent medical de profilaxie dentară licenţiat; dietetician; asistent medical comunitar",
+   "4": "Se aplică și funcțiilor de asistent medical specialist, tehnician superior de imagistică, radiologie, radioterapie şi radiodiagnostic, cosmetician medical specialist, asistent medical specializat, tehnician de laborator clinic, tehnician de farmacie, asistent de fiziokinetoterapie, asistent medical de urgenţe medico-chirurgicale, asistent medico-social, tehnician dentar specializat, asistent de profilaxie stomatologică, asistent igienist pentru cabinet stomatologic, asistent pentru stomatologie, asistent medical generalist, tehnician de radiologie şi imagistică, tehnician de audiologie şi protezare auditivă, tehnician de protezare oculară, asistent medical de geriatrie, gerontologie şi asistenţă socială pentru vârstnici, asistent medical de igienă şi sănătate publică, fiziokinetoterapeut, cosmetician medical, asistent medical nutriţionist şi dietetician, tehnician dentar specialist, asistent dentar; asistent medical comunitar",
+   "5": "Se aplică şi funcţiilor de asistent farmacie, asistent medical comunitar, asistent social şi educator-puericultor, instructor de ergoterapie, tehnician sanitar din profilurile: utilaje medicale, optician, protezare ortopedică şi protezare auditivă, care au studii de acest nivel.",
+   "6": "Se aplică şi funcţiilor de oficiant medical, laborant cu liceul sanitar, moaşă, maseur, gipsar, instructor CFM, instructor de educaţie, mediator sanitar",
+   "7": "Se aplică şi funcţiilor de educator-puericultor, asistent social şi cosmetician ocupate de persoane care au absolvit cu diplomă învăţământul superior de scurtă durată, cu durata studiilor de 2 - 3 ani învăţământ de zi sau de 3 - 4 ani învăţământ seral sau fără frecvenţă.",
+   "8": "Se aplică şi funcţiilor din cadrul structurilor de managementul calității în sănătate, cu excepția funcțiilor de medic. Personalul din cadrul acestor structuri se reîncadrează pe funcția de expert în calitatea serviciilor de sănătate pentru care gradul profesional superior este de expert în calitate. Ocuparea funcției de expert în calitatea serviciilor de sănătate, grad profesional expert în calitate se face cu condiția certificării ca auditor de calitate.",
+   "9": "Se ocupă prin concurs sau prin examen de promovare de personalul care ocupă una din funcțiile de şofer autosanitară I, conducător de şalupă medicală, motorist sau marinar, cu respectarea condițiilor stabilite prin ordin al ministrului sănătății .",
+   "10": "Se aplică nivelurile I şi II pentru salarizarea şoferilor autosanitarelor din serviciile de ambulanţă judeţene şi al municipiului Bucureşti - Ilfov, iar nivelurile de salarizare II şi III, şoferilor autosanitarelor din alte unităţi sanitare."
+  },
+  "II CI 3": {
+   "1": "Se aplică şi funcţiilor de asistent de fiziokinetoterapie, asistent medico-social, asistent medical generalist, tehnician de audiologie şi protezare auditivă, asistent medical de geriatrie, gerontologie şi asistenţă socială pentru vârstnici, asistent medical de igienă şi sănătate publică, fiziokinetoterapeut, nutriţionist şi dietetician, lucrător social, interpret în limbajul mimico-gestual şi al limbajului specific persoanelor cu surdocecitate, mediator social."
+  },
+  "VII CI": {
+   "*": "Se utilizează numai pentru Autoritatea de Supraveghere Financiară şi Autoritatea Naţională de Reglementare în Domeniul Energiei"
+  },
+  "VIII CII A 1": {
+   "1": "Personalul de specialitate din instituţiile publice sanitare veterinare şi pentru siguranţa alimentelor care este încadrat şi îşi desfăşoară activitatea în specialitatea funcţiilor specifice prevăzute în prezenta anexă beneficiază şi de următoarele categorii de sporuri şi drepturi:",
+   "2": "Specialitatea funcţiei de inginer este cea care se regăseşte în activitatea de bază a unităţii (medicină veterinară, industrie alimentară, agronomie, horticultură, zootehnie şi altele).Cu acelaşi nivel sunt salarizate şi funcţiile de medic, biolog, chimist, dacă persoanele încadrate pe aceste funcţii desfăşoară activitate în specialitatea funcţiei.",
+   "3": "Specialitatea funcţiei de tehnician este cea care se regăseşte în activitatea de bază a unităţii (medicină veterinară, industrie alimentară, agronomie, horticultură, zootehnie şi altele).Cu acelaşi nivel sunt salarizate şi funcţiile de tehnician, asistent, laborant, conductor tehnic în medicină, biologie sau chimie dacă persoanele încadrate pe aceste funcţii desfăşoară activitate în specialitatea funcţiei.",
+   "4": "Nivelul minim şi maxim al salariilor de bază se stabilesc şi se aprobă prin hotărâre a Birourilor permanente reunite ale Camerei Deputaţilor şi Senatului, având ca limită minimă salariul minim brut pe ţară garantat în plată, iar ca limită maximă salariul de bază al funcţiei echivalente utilizate în cabinetul demnitarului."
+  },
+  "VIII CII A 2": {
+   "*": "Instituţia prefectului, serviciile publice deconcentrate ale ministerelor şi ale celorlalte organe ale administraţiei publice centrale din unităţile administrativ-teritoriale, instituţiile cu atribuţii în domeniul administrării, gestionării, expertizării şi restaurării monumentelor istorice din subordinea Ministerului Culturii, structurile teritoriale ale Academiei Române."
+  },
+  "VIII CII B": {
+   "*": "Coeficientul de salarizare prevăzut pentru această funcţie se utilizează şi la funcţia de desenator tehnic cartograf."
+  },
+  "VIII CII D": {
+   "*": "Nivelul studiilor şi condiţiile de ocupare a funcţiilor se stabilesc prin ordin al președintelui Agenției Naționale pentru Sport.",
+   "**": "Se poate utiliza şi la cluburile sportive, cu aprobarea președintelui Agenției Naționale pentru Sport.",
+   "***": "Categoria de clasificare de antrenor corespunde gradului profesional."
+  },
+  "VIII CII F": {
+   "*": "Nivelul studiilor şi condiţiile de ocupare a funcţiilor se stabilesc prin ordin al ministrului transporturilor"
+  },
+  "VIII CII G": {
+   "*": "Specialitatea funcţiei de inginer este cea care se regăseşte în activitatea de bază a unităţii ( industrie alimentară,",
+   "**": "Specialitatea funcţiei de tehnician este cea care se regăseşte în activitatea de bază a unităţii ( industrie alimentară,"
+  },
+  "VIII CII H": {
+   "**": "Specialitatea funcţiei de inginer este cea care se regăseşte în activitatea de bază a unităţii. Cu acelaşi nivel pot fi salarizate, în activitatea de bază, şi funcţiile de biolog, chimist, fizician şi altele, dacă persoanele încadrate pe aceste funcţii desfăşoară activitate în specialitatea funcţiei."
+  },
+  "IX B": {
+   "*": "Prin excepție de la prevederile art. 7 lit. q), membrii Curții de Conturi beneficiază de o indemnizație de ședință în cuantum de 20 % din indemnizația președintelui Curții de Conturi a României.",
+   "**": "Prin excepție de la prevederile art. 7 lit. q), membrii Consiliului Concurenţei beneficiază de o indemnizație de ședință în cuantum de 20 % din indemnizația președintelui Consiliului Concurenţei."
+  },
+  "IX D": {
+   "*": "Instituţiile publice şi denumirile funcţiilor de conducere utilizate se stabilesc prin hotărâre a Guvernului."
+  }
+ }
+}

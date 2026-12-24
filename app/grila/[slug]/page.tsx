@@ -1,9 +1,11 @@
+import { numeCurat, studiiInCuvinte } from "@/lib/denumiri";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import BannerNeadoptat from "@/components/BannerNeadoptat";
 import { getVarianta, VARIANTA_IMPLICITA } from "@/lib/variants";
 import { gradatiiForAnexa } from "@/lib/tax";
+import { STADIU_TEXT } from "@/lib/stadiu";
 import {
   GRILE,
   OG_IMAGE,
@@ -79,7 +81,7 @@ export default async function GrilaPage({ params }: { params: Promise<{ slug: st
     ],
     [
       "A fost adoptată noua lege a salarizării?",
-      "Nu. Pe 26 august 2026 partidele au anunțat că nu au ajuns la consens (jalonul PNRR de 770 mil. € a fost pierdut) și s-au angajat să adopte legea până la sfârșitul anului. Tabelul arată ce prevede proiectul, nu salariile în vigoare.",
+      `Nu. ${STADIU_TEXT} Tabelul arată ce prevede proiectul, nu salariile în vigoare.`,
     ],
   ];
   const solde = g.anexa === "VI" ? v.soldeGrad : [];
@@ -160,10 +162,10 @@ export default async function GrilaPage({ params }: { params: Promise<{ slug: st
                 <tbody>
                   {rs.map((e, k) => (
                     <tr key={`${e.cod}-${e.nrCrt}-${k}`} className="border-t border-slate-100">
-                      <td className="px-3 py-1.5">{e.functie}</td>
-                      <td className="px-3 py-1.5 text-slate-600">{e.studii}</td>
-                      <td className="px-3 py-1.5 text-slate-600">{e.grad}</td>
-                      <td className="px-3 py-1.5 text-slate-600">{e.vechime}</td>
+                      <td className="px-3 py-1.5">{numeCurat(e.functie)}</td>
+                      <td className="px-3 py-1.5 text-slate-600">{studiiInCuvinte(e.studii)}</td>
+                      <td className="px-3 py-1.5 text-slate-600">{numeCurat(e.grad)}</td>
+                      <td className="px-3 py-1.5 text-slate-600">{numeCurat(e.vechime)}</td>
                       <td className="px-3 py-1.5 text-right tabular-nums">{e.coeficient.toLocaleString("ro-RO", { maximumFractionDigits: 4 })}</td>
                       <td className="px-3 py-1.5 text-right tabular-nums font-medium">{lei(salariuBaza(e, v))}</td>
                     </tr>

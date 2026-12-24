@@ -71,7 +71,7 @@ export const VARIANTE: Varianta[] = (index.variante as VariantaJson[]).map((v) =
   return { ...rest, id: v.id, soldeGrad: SOLDE[v.id] };
 });
 
-/** Varianta afișată implicit — ultimul text oficial publicat. */
+/** Varianta afișată implicit — ultima din calculator (forma din 27 august 2026 nu e inclusă). */
 export const VARIANTA_IMPLICITA: VariantaId = esteVariantaId(index.implicit)
   ? index.implicit
   : "2026-08-20";

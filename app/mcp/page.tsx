@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 
 export const metadata = {
-  title: "MCP — Calculator Salariu Bugetari ca tool pentru AI",
+  title: "MCP — calculatorul de salarii pentru bugetari, folosit din AI",
   description:
     "Conectează acest calculator la Claude.ai, ChatGPT sau orice asistent AI prin Model Context Protocol (MCP). Endpoint public, gratis.",
   alternates: { canonical: "/mcp" },
@@ -26,7 +26,7 @@ const TOOLS = [
   },
   {
     name: "calculate_salary",
-    desc: "Calculează salariul brut și net pentru o funcție, cu gradații de vechime, sporuri și impozitare (CAS/CASS/impozit). Parametrul opțional `varianta` alege textul proiectului (implicit 20 august 2026, VR 4.000 lei).",
+    desc: "Calculează salariul brut și net pentru o funcție, cu gradații de vechime, sporuri și impozitare (CAS/CASS/impozit). Parametrul opțional `varianta` alege textul proiectului (implicit 20 august 2026, valoarea de referință de 4.000 de lei).",
   },
   {
     name: "list_anexe",
