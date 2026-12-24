@@ -4,12 +4,13 @@
 
 // „*3)", „**)", „*)", „* 6)", „1*)", „1)", „2)" lipite de un cuvânt sau după spațiu.
 // „(minim)", „(categoria I)" nu se potrivesc: acolo paranteza se deschide înainte.
-const RE_NOTA = /\*+\s?\d*\s?\)|\*+\s?\d+(?![\d.,])|\b\d\*+\s?\)|(?<=[a-zăâîșțşţ]\s?)\d\)|\*+(?=\s|$)/giu;
+// Fără lookbehind: iPhone-urile cu iOS sub 16.4 nu îl știu și ar pica toată pagina.
+const RE_NOTA = /\*+\s?\d*\s?\)|\*+\s?\d+(?![\d.,])|\b\d\*+\s?\)|([a-zăâîșțşţ]\s?)\d\)|\*+(?=\s|$)/giu;
 
 /** Denumirea fără semnele notelor de subsol. */
 export function numeCurat(text: string): string {
   return text
-    .replace(RE_NOTA, " ")
+    .replace(RE_NOTA, (_, litera?: string) => `${litera ?? ""} `)
     .replace(/\s+([,;.)])/g, "$1")
     .replace(/([,;])(?=\S)/g, "$1 ")
     .replace(/(\d), (\d)/g, "$1,$2")
