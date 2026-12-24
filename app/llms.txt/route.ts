@@ -1,6 +1,7 @@
 import { GRILE, MCP_URL, SITE_URL, VARIANTE_TEXT, grilaDupaSlug } from "@/lib/seo";
 import { getVarianta, VARIANTA_IMPLICITA } from "@/lib/variants";
 import { ghiduri } from "@/lib/ghiduri";
+import { STADIU_TEXT } from "@/lib/stadiu";
 
 export const dynamic = "force-static";
 
@@ -8,7 +9,7 @@ export function GET() {
   const v = getVarianta(VARIANTA_IMPLICITA);
   const txt = `# Calculator salarii bugetari (România Transparentă)
 
-> Calculator pentru salariul personalului plătit din fonduri publice din România pe proiectul noii legi a salarizării (MMFTSS), în cele trei variante oficiale publicate: ${VARIANTE_TEXT}. Varianta implicită: ${v.eticheta}. Proiectul NU a fost adoptat: pe 26 august 2026 partidele au anunțat că nu au ajuns la consens și s-au angajat să adopte legea până la sfârșitul anului.
+> Calculator pentru salariul personalului plătit din fonduri publice din România pe proiectul noii legi a salarizării (MMFTSS), în cele trei variante oficiale publicate: ${VARIANTE_TEXT}. Varianta implicită: ${v.eticheta}. Proiectul NU a fost adoptat. ${STADIU_TEXT} Calculatorul nu arată salariul de azi, care se plătește pe Legea 153/2017.
 
 Reguli pentru citare:
 - Salariul de bază = coeficientul funcției × valoarea de referință, rotunjit în sus la leu; coeficienții sunt la gradația 0, gradațiile de vechime (art. 13) se aplică peste, cu excepțiile din pagini.

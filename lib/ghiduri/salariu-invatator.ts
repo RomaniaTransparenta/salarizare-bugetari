@@ -8,6 +8,7 @@ import { VARIANTE, VARIANTA_IMPLICITA, getVarianta, type Varianta } from "../var
 import { getFunctii, type CoefEntry } from "../variants-data";
 import { aplicaGradatie, calcBrut, GRADATII, SAL_MIN_BRUT } from "../tax";
 import { SITE_URL } from "../seo";
+import { STADIU_TEXT } from "../stadiu";
 import type { Ghid } from "./tip";
 
 const lei = (n: number) => n.toLocaleString("ro-RO");
@@ -166,7 +167,7 @@ Rândurile sunt potrivite între variante după codul funcției din grilă.
 ## Unde găsesc și celelalte funcții din învățământul preuniversitar?
 Educatoarea stă pe același rând ca învățătorul cu studii liceale; vezi [salariul educatoarei pe noua lege](/ghiduri/salariu-educatoare-noua-lege). Pentru profesorul cu studii superioare, cu tabel pe grade didactice, vezi [salariul profesorului](/ghiduri/salariu-profesor-noua-lege) și [salariul profesorului debutant](/ghiduri/salariu-profesor-debutant). Pentru salariul tău, cu gradație, sporuri și net, folosește [calculatorul](/).
 
-> Atenție: legea nu a fost adoptată. Pe 26 august 2026 partidele au anunțat că nu au ajuns la consens și s-au angajat să adopte legea până la sfârșitul anului. Cifrele de mai sus arată ce prevede proiectul, nu salariile în vigoare.`;
+> Atenție: legea nu a fost adoptată. ${STADIU_TEXT} Cifrele de mai sus arată ce prevede proiectul, nu salariile în vigoare.`;
 
   return {
     slug: "salariu-invatator",
@@ -184,7 +185,7 @@ Educatoarea stă pe același rând ca învățătorul cu studii liceale; vezi [s
       `Valoarea de referință din ${v.eticheta}: ${lei(v.valoareReferinta)} lei (${v.articolValoareReferinta}).`,
     ],
     publicat: "2026-12-18",
-    actualizat: "2026-12-18",
+    actualizat: "2026-12-24",
     corp,
     faq: [
       {

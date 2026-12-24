@@ -8,6 +8,7 @@ import { VARIANTA_IMPLICITA, getVarianta } from "../variants";
 import { getFunctii } from "../variants-data";
 import { aplicaGradatie, calcBrut, GRADATII, SAL_MIN_BRUT } from "../tax";
 import { SITE_URL } from "../seo";
+import { STADIU_TEXT } from "../stadiu";
 import type { Ghid } from "./tip";
 
 const lei = (n: number) => n.toLocaleString("ro-RO");
@@ -81,7 +82,7 @@ ${tabelConsilier}
 
 Netul e calculat cu regulile fiscale din calculator, fără sporuri și fără deduceri personale suplimentare. Cifra din fluturaș depinde de spor, de locul de muncă și de situația personală.
 
-> Atenție: legea nu a fost adoptată. Pe 26 august 2026 partidele au anunțat că nu au ajuns la consens și s-au angajat să adopte legea până la sfârșitul anului. Cifrele de mai jos sunt calcule din proiect, nu salarii garantate.
+> Atenție: legea nu a fost adoptată. ${STADIU_TEXT} Cifrele de mai jos sunt calcule din proiect, nu salarii garantate.
 
 ## Exemplu de calcul: salariul unui consilier superior
 Un exemplu pas cu pas, pentru funcția de consilier, grad superior, cu studii superioare:
@@ -121,7 +122,7 @@ Până la adoptarea unei legi noi, funcționarii publici sunt plătiți pe Legea
 
 Dacă salariul de bază din grilă iese sub salariul minim brut pe țară (${lei(SAL_MIN_BRUT)} lei), se plătește salariul minim (art. 10 alin. (8)). ${subMinim === 0 ? "Toate salariile de bază din tabelele de mai sus depășesc acest prag." : `${lei(subMinim)} dintre valorile de salariu de bază din tabelele de mai sus sunt sub această sumă.`} Vezi și panorama pe toate domeniile, în [ghidul despre salariile bugetarilor](/ghiduri/salarii-bugetari-2026), și diferențele dintre texte, în [ghidul despre cele trei variante](/ghiduri/legea-salarizarii-2026-cele-trei-variante).
 
-> Atenție: legea nu a fost adoptată. Pe 26 august 2026 partidele au anunțat că nu au ajuns la consens și s-au angajat să adopte legea până la sfârșitul anului. Salariile de mai sus sunt calcule din proiect, nu salarii garantate.
+> Atenție: legea nu a fost adoptată. ${STADIU_TEXT} Salariile de mai sus sunt calcule din proiect, nu salarii garantate.
 
 Actualizat la 15 decembrie 2026.`;
 
@@ -140,7 +141,7 @@ Actualizat la 15 decembrie 2026.`;
       "Legea nu a fost adoptată; în 2026 salariile se plătesc pe Legea 153/2017.",
     ],
     publicat: "2026-11-03",
-    actualizat: "2026-12-15",
+    actualizat: "2026-12-24",
     corp,
     faq: [
       {

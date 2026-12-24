@@ -7,6 +7,7 @@ import { VARIANTE, VARIANTA_IMPLICITA, getVarianta } from "../variants";
 import { getFunctii } from "../variants-data";
 import { aplicaGradatie, calcBrut, GRADATII, SAL_MIN_BRUT } from "../tax";
 import { GRILE, SITE_URL, intervalAnexa } from "../seo";
+import { STADIU_TEXT } from "../stadiu";
 import type { Ghid } from "./tip";
 
 const lei = (n: number) => n.toLocaleString("ro-RO");
@@ -15,7 +16,7 @@ const zec = (n: number) => n.toLocaleString("ro-RO", { maximumFractionDigits: 1 
 const EX = [
   { cod: "11.00501004.01.1", nume: "Profesor debutant (studii superioare de lungă durată)" },
   { cod: "11.00501003.01.6", nume: "Profesor cu grad didactic definitiv, vechime 1–5 ani" },
-  { cod: "21.00201003.01.1", nume: "Medic specialist (spital de categoria a II-a)" },
+  { cod: "21.00201003.01.1", nume: "Medic specialist (spital din categoria de referință)" },
   { cod: "81.20108002.04.1", nume: "Consilier, funcționar public superior (administrație)" },
 ] as const;
 
@@ -62,7 +63,7 @@ ${tabelDomenii}
 
 Intervalele sunt late pentru că fiecare anexă cuprinde de la funcții de execuție, fără studii superioare, până la funcții de conducere. Pentru Anexa VI (militari, polițiști, penitenciare) sunt luate în calcul doar solda de funcție, fără solda de grad, care se adaugă separat. Funcțiile de demnitate publică (Anexa IX) nu sunt în tabel: au coeficienți eșalonați pe ani, 2027–2031, și se tratează separat în [grila demnitarilor](/grila/demnitate-publica).
 
-> Atenție: legea nu a fost adoptată. Pe 26 august 2026 partidele au anunțat că nu au ajuns la consens și s-au angajat să adopte legea până la sfârșitul anului. Cifrele din acest ghid arată ce prevede proiectul, nu ce se plătește azi.
+> Atenție: legea nu a fost adoptată. ${STADIU_TEXT} Cifrele din acest ghid arată ce prevede proiectul, nu ce se plătește azi.
 
 ## Ce salarii se plătesc acum, în 2026?
 Până la adoptarea unei legi noi, bugetarii sunt plătiți pe Legea 153/2017, cu grilele și valoarea de referință în vigoare. Acest ghid nu publică salarii pe legea actuală: nu le calculăm și nu le comparăm cu proiectul, pentru că nu avem în date grila în vigoare. Pentru o cifră exactă pe legea actuală, singura sursă sigură este statul de funcții al instituției sau decizia de salarizare primită de angajat.
@@ -89,7 +90,7 @@ Pentru funcționarii publici de execuție (inspector, consilier, referent) grila
 ## Care variantă a proiectului e cea bună?
 Există trei variante publicate de minister, din 25 mai, 17 iulie și 20 august 2026. Valorile de referință diferă: ${VARIANTE.map((x) => `${lei(x.valoareReferinta)} lei (${x.eticheta})`).join(", ")}. Acest ghid folosește varianta din ${v.eticheta}, cea mai recentă. Diferențele dintre texte, pe anexe, sunt în [ghidul despre cele trei variante](/ghiduri/legea-salarizarii-2026-cele-trei-variante).
 
-Pentru sănătate, varianta din 20 august calculează coeficienții pentru unitățile de categoria a II-a; cele 6 categorii și factorii pe grupe se stabilesc prin hotărâre de guvern și nu pot fi calculați. Cifrele din Anexa II sunt deci doar pentru acea categorie.
+Pentru sănătate, varianta din 20 august calculează coeficienții pentru unitățile din categoria de referință; cele 6 categorii și factorii pe grupe se stabilesc prin hotărâre de guvern și nu pot fi calculați. Cifrele din Anexa II sunt deci doar pentru acea categorie.
 
 ## Greșeli frecvente când citești salariile bugetarilor
 - **Iei brutul drept net:** coeficientul înmulțit cu valoarea de referință dă salariul de bază brut, nu banii primiți în mână.
@@ -97,7 +98,7 @@ Pentru sănătate, varianta din 20 august calculează coeficienții pentru unit�
 - **Uiți gradația și sporul:** grila arată gradația 0; vechimea în muncă și sporurile se adaugă peste ea.
 - **Confunzi proiectul cu legea:** nicio dată de intrare în vigoare din proiect nu se aplică până nu e adoptat și promulgat.
 
-> Atenție: legea nu a fost adoptată. Pe 26 august 2026 partidele au anunțat că nu au ajuns la consens și s-au angajat să adopte legea până la sfârșitul anului. Salariile de mai sus sunt calcule din proiect, nu salarii garantate.
+> Atenție: legea nu a fost adoptată. ${STADIU_TEXT} Salariile de mai sus sunt calcule din proiect, nu salarii garantate.
 
 Actualizat la 23 octombrie 2026.`;
 
@@ -116,7 +117,7 @@ Actualizat la 23 octombrie 2026.`;
       "Legea nu a fost adoptată; în 2026 salariile se plătesc pe Legea 153/2017.",
     ],
     publicat: "2026-10-23",
-    actualizat: "2026-10-23",
+    actualizat: "2026-12-24",
     corp,
     faq: [
       {

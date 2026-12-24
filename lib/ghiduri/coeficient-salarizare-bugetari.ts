@@ -8,6 +8,7 @@ import { VARIANTE, VARIANTA_IMPLICITA, getVarianta } from "../variants";
 import { getFunctii, type CoefEntry } from "../variants-data";
 import { aplicaGradatie, SAL_MIN_BRUT } from "../tax";
 import { GRILE, SITE_URL } from "../seo";
+import { STADIU_TEXT } from "../stadiu";
 import type { Ghid } from "./tip";
 
 const lei = (n: number) => n.toLocaleString("ro-RO");
@@ -128,7 +129,7 @@ Atenție la comparația în lei: valoarea de referință a coborât de la ${lei(
 2. Cauți funcția, apoi rândul cu studiile, gradul și vechimea tale.
 3. Înmulțești coeficientul cu ${lei(VR)} (sau cu valoarea variantei care te interesează) sau introduci funcția în [calculator](/), care o face pentru toate cele trei variante.
 
-> Atenție: legea nu a fost adoptată. Pe 26 august 2026 partidele au anunțat că nu au ajuns la consens și s-au angajat să adopte legea până la sfârșitul anului. Coeficienții din acest ghid sunt cei din proiect; salariile de azi se calculează încă pe Legea 153/2017.`;
+> Atenție: legea nu a fost adoptată. ${STADIU_TEXT} Coeficienții din acest ghid sunt cei din proiect; salariile de azi se calculează încă pe Legea 153/2017.`;
 
   return {
     slug: "coeficient-salarizare-bugetari",
@@ -146,7 +147,7 @@ Atenție la comparația în lei: valoarea de referință a coborât de la ${lei(
       `Proiectul nu a fost adoptat: salariile de azi se calculează pe Legea 153/2017.`,
     ],
     publicat: "2026-10-27",
-    actualizat: "2026-10-27",
+    actualizat: "2026-12-24",
     corp,
     faq: [
       {

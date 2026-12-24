@@ -1,4 +1,4 @@
-import { Calendar, ChevronRight, FileCheck, ExternalLink, Heart, Coffee } from "lucide-react";
+import { ChevronRight, CircleHelp, FileCheck, ExternalLink, Heart, Coffee } from "lucide-react";
 
 // Moștenire: îndemnul la donații („Buy me a coffee") și textul la persoana întâi.
 // Calculatorul apare acum ca parte din România Transparentă; se reactivează la build cu
@@ -9,6 +9,7 @@ import Sources from "@/components/Sources";
 import BannerNeadoptat from "@/components/BannerNeadoptat";
 import Variante from "@/components/Variante";
 import { VARIANTE, VARIANTA_IMPLICITA } from "@/lib/variants";
+import { LEGEA_DE_AZI, STADIU_SURSE } from "@/lib/stadiu";
 import { numarFunctii } from "@/lib/variants-data";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -29,17 +30,17 @@ export default function HomePage() {
             {
               "@type": "WebApplication",
               "@id": `${SITE_URL}/#aplicatie`,
-              name: "Calculator Salariu Bugetari",
+              name: "Calculator de salarii pentru bugetari",
               url: `${SITE_URL}/`,
               applicationCategory: "FinanceApplication",
               operatingSystem: "Any",
               inLanguage: "ro",
               isAccessibleForFree: true,
               offers: { "@type": "Offer", price: "0", priceCurrency: "RON" },
-              description: `Calculează salariul brut și net al personalului plătit din fonduri publice pe proiectul noii legi a salarizării, în variantele: ${VARIANTE_TEXT}. Proiect neadoptat.`,
+              description: `Calculează cât ar fi salariul brut și net al personalului plătit din fonduri publice după proiectul noii legi a salarizării, în variantele: ${VARIANTE_TEXT}. Proiectul nu e adoptat. Nu calculează salariul de azi, care se plătește pe ${LEGEA_DE_AZI}.`,
               publisher: RT_ORGANIZATIE,
             },
-            { "@type": "WebPage", "@id": `${SITE_URL}/#webpage`, name: "Calculator Salariu Bugetari", url: `${SITE_URL}/`, inLanguage: "ro", isPartOf: RT_SITE, publisher: RT_ORGANIZATIE, mainEntity: { "@id": `${SITE_URL}/#aplicatie` } },
+            { "@type": "WebPage", "@id": `${SITE_URL}/#webpage`, name: "Calculator de salarii pentru bugetari", url: `${SITE_URL}/`, inLanguage: "ro", isPartOf: RT_SITE, publisher: RT_ORGANIZATIE, mainEntity: { "@id": `${SITE_URL}/#aplicatie` } },
           ],
         })}
       />
@@ -64,41 +65,58 @@ export default function HomePage() {
               </li>
             </ol>
           </nav>
-          <div className="inline-flex flex-wrap items-center gap-2 rounded-full bg-white/12 px-3 py-1 text-[13px] font-medium tracking-[.14em] uppercase">
-            <Calendar className="w-3.5 h-3.5" />
-            Proiect lege salarizare 2026 — 3 variante oficiale
-            <span className="mx-1 text-white/60">·</span>
-            25 mai · 17 iul · 20 aug
-            <span className="mx-1 text-white/60">·</span>
-            neadoptat
-          </div>
-          <h1 className="mt-4 text-3xl md:text-5xl font-black tracking-[-0.015em] leading-[1.05]">
-            Calculator Salariu Bugetari
+          <h1 className="text-3xl md:text-5xl font-black tracking-[-0.015em] leading-[1.05]">
+            Calculator de salarii pentru bugetari
           </h1>
           <p className="mt-2 max-w-2xl text-sm md:text-base text-white/90 leading-relaxed">
-            Află în 1 minut cât ai avea salariul conform noii legi a salarizării personalului
-            plătit din fonduri publice — pe oricare dintre cele trei variante publicate ale
-            proiectului (implicit: {implicita.eticheta}, valoare de referință{" "}
-            {implicita.valoareReferinta.toLocaleString("ro-RO")} lei).
+            Afli cât ai câștiga după proiectul noii legi a salarizării, dacă ar fi adoptat așa cum e
+            scris. Pornim de la varianta din {implicita.eticheta}. Poți alege și alta.
           </p>
-          <div className="mt-4 flex flex-wrap gap-4 text-sm text-white/85">
+          <div className="mt-4 flex max-w-2xl items-start gap-3 rounded-2xl bg-white p-4 text-slate-800">
+            <CircleHelp className="mt-0.5 h-5 w-5 shrink-0 text-rt-navy" strokeWidth={2} aria-hidden="true" />
+            <div className="text-sm leading-relaxed">
+              <p>
+                <strong className="text-slate-900">E corect salariul tău de azi?</strong> Calculatorul nu poate
+                răspunde. Azi salariile se plătesc pe {LEGEA_DE_AZI}, iar grila ei nu e aici.
+              </p>
+              <p className="mt-1.5">
+                Caută-ți funcția în lista de salarii a instituției tale. Trebuie s-o publice pe site, la 31 martie și
+                la 30 septembrie (
+                <a
+                  href={STADIU_SURSE.listaObligatorie.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-brand-700 underline underline-offset-2"
+                >
+                  Inspecția Muncii
+                </a>
+                ). Lucrezi într-un spital public?{" "}
+                <a href={STADIU_SURSE.salariiSpitale.url} className="font-semibold text-brand-700 underline underline-offset-2">
+                  Vezi salariile din listele spitalelor
+                </a>
+                .
+              </p>
+            </div>
+          </div>
+          <div className="mt-3 flex flex-wrap items-center gap-x-4 text-sm text-white/85">
             <span className="inline-flex items-center gap-1.5">
               <FileCheck className="w-4 h-4" />
-              {functii.map((f) => f.n.toLocaleString("ro")).join(" / ")} funcții indexate (pe variantă)
+              {functii.map((f) => `${f.n.toLocaleString("ro-RO")} (${f.eticheta})`).join(", ")}: rânduri din grilă, pentru
+              fiecare variantă a legii
             </span>
             <a
               href="#variante"
-              className="inline-flex min-h-[24px] items-center gap-1.5 underline-offset-2 hover:underline"
+              className="inline-flex min-h-[44px] items-center gap-1.5 underline-offset-2 hover:underline"
             >
-              <ExternalLink className="w-4 h-4" />
+              <ChevronRight className="w-4 h-4" aria-hidden="true" />
               Ce s-a schimbat între variante
             </a>
             <a
               href="#sources"
-              className="inline-flex min-h-[24px] items-center gap-1.5 underline-offset-2 hover:underline"
+              className="inline-flex min-h-[44px] items-center gap-1.5 underline-offset-2 hover:underline"
             >
-              <ExternalLink className="w-4 h-4" />
-              Documentele oficiale
+              <ChevronRight className="w-4 h-4" aria-hidden="true" />
+              Documentele folosite
             </a>
           </div>
         </div>
@@ -176,8 +194,8 @@ export default function HomePage() {
             <>
               <p className="mt-3 text-sm md:text-base text-slate-600 leading-relaxed max-w-2xl mx-auto">
                 Calculatorul e făcut pentru cei circa 1,3 milioane de bugetari din România care vor să
-                înțeleagă cum îi afectează noua lege a salarizării — fără să citească zeci de articole
-                și 9 anexe Excel, de trei ori. Proiect independent, open-source, neafiliat cu vreo
+                înțeleagă ce le-ar aduce proiectul noii legi a salarizării, fără să citească zeci de articole
+                și 9 anexe. Proiect independent, open-source, neafiliat cu vreo
                 instituție publică.
               </p>
               <a

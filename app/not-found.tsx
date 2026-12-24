@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Pagina nu există — Calculator Salariu Bugetari",
+  title: "Pagina nu există — Calculator de salarii pentru bugetari",
   robots: { index: false, follow: true },
 };
 

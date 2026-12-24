@@ -10,6 +10,7 @@ import { VARIANTE, VARIANTA_IMPLICITA, getVarianta, type Varianta } from "../var
 import { getFunctii, type CoefEntry } from "../variants-data";
 import { aplicaGradatie, calcBrut, GRADATII, SAL_MIN_BRUT } from "../tax";
 import { SITE_URL } from "../seo";
+import { STADIU_TEXT } from "../stadiu";
 import type { Ghid } from "./tip";
 
 const lei = (n: number) => n.toLocaleString("ro-RO");
@@ -141,7 +142,7 @@ Tabelele arată doar salariul de bază din grilă. Sporurile se adaugă separat;
 
 Regulile specifice personalului din cultură sunt într-un capitol separat al Anexei III, a cărui copie locală e la sursele de mai jos. Pentru funcțiile din muzee și teatre, vezi [grila culturii](/grila/cultura).
 
-> Atenție: legea nu a fost adoptată. Pe 26 august 2026 partidele au anunțat că nu au ajuns la consens și s-au angajat să adopte legea până la sfârșitul anului. Cifrele de mai sus arată ce prevede proiectul, nu salariile în vigoare.`;
+> Atenție: legea nu a fost adoptată. ${STADIU_TEXT} Cifrele de mai sus arată ce prevede proiectul, nu salariile în vigoare.`;
 
   return {
     slug: "salariu-bibliotecar",
@@ -159,7 +160,7 @@ Regulile specifice personalului din cultură sunt într-un capitol separat al An
       `Valoarea de referință din ${v.eticheta}: ${lei(v.valoareReferinta)} lei (${v.articolValoareReferinta}).`,
     ],
     publicat: "2026-11-17",
-    actualizat: "2026-11-17",
+    actualizat: "2026-12-24",
     corp,
     faq: [
       {

@@ -3,6 +3,7 @@ import { zodToJsonSchema } from "zod-to-json-schema";
 import { TOOL_DEFINITIONS } from "@/lib/tools";
 import { VARIANTE, VARIANTA_IMPLICITA, getVarianta } from "@/lib/variants";
 import { rateLimit, getClientIp, redact } from "@/lib/rate-limit";
+import { STADIU_TEXT } from "@/lib/stadiu";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -26,7 +27,7 @@ const VARIANTA_IMPLICITA_META = getVarianta(VARIANTA_IMPLICITA);
 const SYSTEM_PROMPT = `Ești un asistent virtual specializat pe proiectul de lege a salarizării personalului bugetar din România (MMFTSS, 2026).
 
 CONTEXT IMPORTANT:
-- Proiectul de lege NU a fost adoptat. Pe 26 august 2026 partidele au anunțat că nu au ajuns la consens (jalonul PNRR de 770 mil. € a fost pierdut) și s-au angajat să adopte legea până la sfârșitul anului.
+- Proiectul de lege NU a fost adoptat. ${STADIU_TEXT} Azi salariile se plătesc pe Legea 153/2017, iar grila ei nu e în date: la întrebarea „sunt plătit corect?” răspunsul e că unealta nu poate verifica salariul de azi și că sumele se găsesc în lista de salarii publicată de instituție.
 - Există TREI variante oficiale publicate. Calculele se fac IMPLICIT pe ultima (${VARIANTA_IMPLICITA_META.eticheta}). Dacă utilizatorul cere explicit altă variantă, transmite parametrul "varianta" tool-urilor:
 ${VARIANTE.map(
   (v) =>

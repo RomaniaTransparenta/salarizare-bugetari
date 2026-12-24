@@ -10,6 +10,7 @@ import { VARIANTE, VARIANTA_IMPLICITA, getVarianta, type Varianta } from "../var
 import { getFunctii } from "../variants-data";
 import { GRADATII_APARARE, aplicaGradatie, calcBrut, soldaGradByKey, soldaGradPentruFunctie, SAL_MIN_BRUT } from "../tax";
 import { SITE_URL } from "../seo";
+import { STADIU_TEXT } from "../stadiu";
 import type { Ghid } from "./tip";
 
 const lei = (n: number) => n.toLocaleString("ro-RO");
@@ -111,7 +112,7 @@ export function ghid(): Ghid {
 
   const raspuns = `În proiectul legii salarizării din ${v.eticheta}, solda lunară a unui soldat ar fi de ${lei(sol.brut)} lei brut, iar a unui colonel, de la ${lei(col.brut)} lei brut, cu o valoare de referință de ${lei(VR)} lei. Solda înseamnă soldă de funcție plus soldă de grad. Proiectul nu a fost adoptat.`;
 
-  const atentie = `> Atenție: legea nu a fost adoptată. Pe 26 august 2026 partidele au anunțat că nu au ajuns la consens și s-au angajat să adopte legea până la sfârșitul anului. Cifrele din acest ghid arată ce prevede proiectul, nu ce se plătește azi.`;
+  const atentie = `> Atenție: legea nu a fost adoptată. ${STADIU_TEXT} Cifrele din acest ghid arată ce prevede proiectul, nu ce se plătește azi.`;
 
   const corp = `## Cât ar câștiga un militar pe noua lege?
 În varianta din ${v.eticheta} a proiectului, solda lunară brută a unui soldat ar fi de ${lei(sol.brut)} lei, a unui sergent de la ${lei(sergentG0.brut)} lei, a unui căpitan de la ${lei(brutNet(capitan.cMin, v, capitan.coefGrad).brut)} lei, a unui colonel de la ${lei(col.brut)} lei, iar a unui general-maior de la ${lei(gen.brut)} lei. Netul calculat (fără sporuri) este de ${lei(sol.net)} lei la soldat și de ${lei(col.net)} lei la colonel, pe prima treaptă a funcției.
@@ -177,7 +178,7 @@ Actualizat la 27 noiembrie 2026.`;
       "Legea nu a fost adoptată; sporurile și primele din Anexa VI nu sunt incluse în tabele.",
     ],
     publicat: "2026-11-27",
-    actualizat: "2026-11-27",
+    actualizat: "2026-12-24",
     corp,
     faq: [
       {
