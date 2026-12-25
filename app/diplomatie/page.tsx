@@ -67,7 +67,11 @@ export default function DiplomatiePage() {
           <Link href="/ghiduri/salariu-lucrator-ambasada" className="text-brand-700 underline underline-offset-2">
             salariu lucrător ambasada României
           </Link>
-          , cu coeficienții pe funcții în proiectul noii legi.
+          , cu coeficienții pe funcții în proiectul noii legi. Pentru personalul militar, vezi{" "}
+          <Link href="/ghiduri/salariu-militar" className="text-brand-700 underline underline-offset-2">
+            calculul salariului militar pe noua lege
+          </Link>
+          , cu solda pe grade, gradațiile și netul.
         </p>
         {/* Avertisment cheie */}
         <div className="flex items-start gap-3 rounded-2xl border-2 border-amber-300 bg-amber-50 px-5 py-4 text-sm text-amber-900">
