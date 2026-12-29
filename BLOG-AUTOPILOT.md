@@ -306,3 +306,4 @@ Ultima linie a răspunsului, mereu: `PUBLICAT: https://romaniatransparenta.eu/re
 | 2026-12-15 | actualizare: grila administrației publice locale în salarii-functionari-publici-2026 | grila salarizare administratie publica locala 2026 |
 | 2026-12-18 | salariu-invatator | salariu invatator |
 | 2026-12-25 | actualizare: link din /diplomatie spre salariu-militar | calculator salariu militar |
+| 2026-12-29 | salariu-minim-net-bugetari | salariul minim net pe economie 2026 |
