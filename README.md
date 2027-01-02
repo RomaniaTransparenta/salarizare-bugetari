@@ -181,4 +181,4 @@ Setul din 25 mai (`data/coefficients.min.json`) este cel importat inițial și e
 
 ## Licență
 
-[MIT](LICENSE) — © 2026 Alex Mantello (ZED-ZEN). Folosește, modifică, redistribuie. Datele oficiale aparțin Guvernului României.
+[MIT](LICENSE) — © 2027 Alex Mantello (ZED-ZEN). Folosește, modifică, redistribuie. Datele oficiale aparțin Guvernului României.
